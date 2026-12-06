@@ -1,5 +1,5 @@
 {
-  "rotationCursor": 125,
+  "rotationCursor": 250,
   "marketCapThreshold": 20000000000,
   "tierSettings": {
     "unusualPrem": 100000,
@@ -4820,9 +4820,9 @@
     }
   ],
   "lastUniverseSync": "2026-12-06T00:31:32.825Z",
-  "lastScanTime": "2026-12-05 18:31:31 CT",
-  "lastScanNote": "Scanned 7/125 companies · 0 new flow rows · 25 active contracts (baselineRun=false)",
-  "totalScanCount": 1,
+  "lastScanTime": "2026-12-05 18:34:30 CT",
+  "lastScanNote": "Scanned 12/131 companies · 0 new flow rows · 26 active contracts (baselineRun=false)",
+  "totalScanCount": 2,
   "baselineDate": null,
   "baselineTime": null,
   "baselineCoverage": null,
