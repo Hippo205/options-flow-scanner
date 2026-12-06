@@ -1,1 +1,2464 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Options Flow Scanner — Hosted & Static Hybrid</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg-panel: #121722;
+    --bg-card: #161c2a;
+    --bg-hover: #1d2536;
+    --border: #252f44;
+    --text: #e2e8f0;
+    --text-muted: #8b9bb4;
+    --green: #10b981;
+    --green-bg: rgba(16, 185, 129, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --amber: #f59e0b;
+    --orange: #f97316;
+    --violet: #8b5cf6;
+    --violet-bg: rgba(139, 92, 246, 0.15);
+    --fuchsia: #d946ef;
+    --fuchsia-bg: linear-gradient(90deg, rgba(217, 70, 239, 0.22), rgba(139, 92, 246, 0.18));
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  a, button { font-family: inherit; cursor: pointer; }
+  .header {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #fff;
+  }
+  .badge-mode {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--cyan);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    font-weight: 600;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    transition: 0.15s;
+  }
+  .nav-btn:hover { background: var(--bg-hover); color: #fff; }
+  .nav-btn.active {
+    background: var(--violet);
+    color: #fff;
+    border-color: var(--violet);
+  }
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .stat-item b { color: #fff; font-weight: 600; }
+  .wipe-amber { color: var(--amber) !important; font-weight: 700; }
+  .wipe-orange { color: var(--orange) !important; font-weight: 700; }
+  .wipe-red { color: var(--red) !important; font-weight: 700; }
 
+  .priority-bar {
+    background: #101520;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .priority-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #fff;
+  }
+  .priority-chip span.src { color: var(--text-muted); font-size: 10.5px; }
+  .priority-chip button {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-weight: 700;
+    padding: 0 2px;
+  }
+
+  .container { padding: 14px 16px; max-width: 1680px; margin: 0 auto; }
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .field label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+  .btn {
+    background: var(--bg-card);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .btn:hover { background: var(--bg-hover); }
+  .btn-primary { background: var(--violet); border-color: var(--violet); }
+  .btn-green { background: #059669; border-color: #059669; }
+  .btn-sm { padding: 3px 7px; font-size: 11px; }
+
+  .tier-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .tier-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tier-chip {
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tier-chip.active-god { background: rgba(217, 70, 239, 0.25); border-color: var(--fuchsia); color: #fff; }
+  .tier-chip.active-unusual { background: rgba(139, 92, 246, 0.25); border-color: var(--violet); color: #fff; }
+  .tier-chip.active-regular { background: rgba(148, 163, 184, 0.2); border-color: #64748b; color: #fff; }
+
+  .preset-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .preset-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+  .preset-btn:hover, .preset-btn.active { border-color: var(--cyan); color: #fff; }
+
+  .dir-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .dir-scope {
+    grid-column: 1 / -1;
+    font-size: 11.5px;
+    color: var(--cyan);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .amber { color: var(--amber); }
+  .fuchsia { color: var(--fuchsia); }
+  .violet { color: var(--violet); }
+
+  table.tape {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.tape th {
+    text-align: left;
+    padding: 8px 6px;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  table.tape td {
+    padding: 7px 6px;
+    border-bottom: 1px solid rgba(37, 47, 68, 0.6);
+    white-space: nowrap;
+  }
+  table.tape.compact td { padding: 4px 6px; font-size: 11.5px; }
+  tr.group-hdr td {
+    background: #141b29;
+    font-weight: 700;
+    color: #fff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  tr.row-god { background: var(--fuchsia-bg); }
+  tr.row-unusual { background: var(--violet-bg); }
+  tr.row-regular:nth-child(even) { background: rgba(255, 255, 255, 0.015); }
+  tr.flow-row:hover { filter: brightness(1.15); cursor: pointer; }
+  tr.detail-drawer td {
+    background: #0e131d;
+    white-space: normal;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .badge-bull { background: var(--green-bg); color: var(--green); }
+  .badge-bear { background: var(--red-bg); color: var(--red); }
+  .badge-neut { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+  .badge-sus { background: rgba(217, 70, 239, 0.25); color: #f5d0fe; border: 1px solid var(--fuchsia); }
+  .badge-prio { background: rgba(6, 182, 212, 0.18); color: var(--cyan); font-size: 10px; margin-left: 4px; }
+
+  .ticker-link {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(255,255,255,0.3);
+  }
+  .ticker-link:hover { color: var(--cyan); }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .disclaimer-box {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fde68a;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .hidden { display: none !important; }
+  .table-wrap { overflow-x: auto; }
+
+  @media (max-width: 820px) {
+    .desktop-only { display: none !important; }
+    .mobile-cards { display: block !important; }
+  }
+  @media (min-width: 821px) {
+    .mobile-cards { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>OPTIONS FLOW SCANNER</h1>
+      <span id="modeBadge" class="badge-mode">Loading...</span>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-btn active" data-view="tape">Flow Tape</button>
+      <button class="nav-btn" data-view="rundown">Daily Rundown</button>
+      <button class="nav-btn" data-view="wheel">Wheel / Income</button>
+      <button class="nav-btn" data-view="alerts">Alerts</button>
+      <button class="nav-btn" data-view="accumulation">Accumulation</button>
+      <button class="nav-btn" data-view="trades">My Trades</button>
+    </nav>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn btn-primary" id="btnBrowserScan" title="Run an immediate live browser scan against Yahoo Finance">Scan Now (Live Browser)</button>
+      <button class="btn" id="btnExportOldest">Export Oldest Day</button>
+      <button class="btn" id="btnExportAll">Export Full History</button>
+    </div>
+  </div>
+  <div class="stats-strip" id="statsStrip"></div>
+</header>
+
+<div id="wipeWarningBanner" class="disclaimer-box hidden" style="margin:10px 16px 0;"></div>
+
+<div class="priority-bar" id="priorityBar"></div>
+
+<main class="container">
+  <!-- VIEW 1: FLOW TAPE -->
+  <section id="view-tape">
+    <div class="panel">
+      <div class="filters-grid">
+        <div class="field">
+          <label>Day Picker (Trade Date CT)</label>
+          <select id="fDay"></select>
+        </div>
+        <div class="field">
+          <label>Ticker Search</label>
+          <input type="text" id="fTicker" placeholder="e.g. NVDA, MU, APP" />
+        </div>
+        <div class="field">
+          <label>Call / Put</label>
+          <select id="fCP">
+            <option value="ALL">All (Calls & Puts)</option>
+            <option value="Call">Calls Only</option>
+            <option value="Put">Puts Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sentiment</label>
+          <select id="fSentiment">
+            <option value="ALL">All Sentiments</option>
+            <option value="BULLISH">Bullish</option>
+            <option value="BEARISH">Bearish</option>
+            <option value="NEUTRAL">Neutral (Mid)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Min Premium ($)</label>
+          <input type="number" id="fMinPrem" value="10000" step="5000" />
+        </div>
+        <div class="field">
+          <label>Market Cap Universe</label>
+          <select id="fMcap">
+            <option value="10000000000">$10B+</option>
+            <option value="20000000000" selected>$20B+ (Default)</option>
+            <option value="50000000000">$50B+</option>
+            <option value="100000000000">$100B+</option>
+            <option value="250000000000">$250B+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>DTE Min (0–1,095d)</label>
+          <input type="number" id="fDteMin" value="0" min="0" max="1095" />
+        </div>
+        <div class="field">
+          <label>DTE Max (0–1,095d)</label>
+          <input type="number" id="fDteMax" value="1095" min="0" max="1095" />
+        </div>
+        <div class="field">
+          <label>Min Expiry Date</label>
+          <input type="date" id="fMinExpiry" />
+        </div>
+        <div class="field">
+          <label>CT Window Start</label>
+          <input type="datetime-local" id="fTimeStart" />
+        </div>
+        <div class="field">
+          <label>CT Window End</label>
+          <input type="datetime-local" id="fTimeEnd" />
+        </div>
+        <div class="field" style="display:flex;gap:6px;align-items:center;">
+          <label style="margin:0;"><input type="checkbox" id="fMonthlyOnly" /> Monthly (3rd Fri) Only</label>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <span style="color:var(--text-muted);font-size:11px;align-self:center;">DTE Presets:</span>
+        <button class="preset-btn" data-dte="0,0">0DTE</button>
+        <button class="preset-btn" data-dte="0,7">Weeklies (&lt;7d)</button>
+        <button class="preset-btn" data-dte="0,14">&lt;14d</button>
+        <button class="preset-btn" data-dte="0,30">&lt;30d</button>
+        <button class="preset-btn" data-dte="0,45">&lt;45d</button>
+        <button class="preset-btn" data-dte="0,90">&lt;90d</button>
+        <button class="preset-btn" data-dte="0,180">&lt;180d</button>
+        <button class="preset-btn" data-dte="0,365">&lt;365d</button>
+        <button class="preset-btn" data-dte="366,1095">LEAPS (&gt;365d)</button>
+        <button class="preset-btn" data-dte="0,1095">Reset DTE</button>
+        <span style="color:var(--text-muted);font-size:11px;align-self:center;margin-left:8px;">CT Window:</span>
+        <button class="preset-btn" id="btnWinToday">Today</button>
+        <button class="preset-btn" id="btnWinHour">Last Hour</button>
+        <button class="preset-btn" id="btnWinOpen">Market Open to Now</button>
+        <button class="preset-btn" id="btnWinClear">Clear Window</button>
+      </div>
+
+      <div class="tier-bar">
+        <div class="tier-chips">
+          <button class="tier-chip" id="chipGod">God Flow (<span id="cntGod">0</span>)</button>
+          <button class="tier-chip" id="chipUnusual">Unusual (<span id="cntUnusual">0</span>)</button>
+          <button class="tier-chip" id="chipRegular">Regular (<span id="cntRegular">0</span>)</button>
+          <button class="btn btn-sm" id="btnAllFlow">All Flow</button>
+          <button class="btn btn-sm" id="btnToggleTierSettings">Tier Thresholds</button>
+          <button class="btn btn-sm" id="btnToggleDensity">Density: Comfortable</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);" id="showingCount">Showing 0 of 0 rows</div>
+      </div>
+
+      <div id="tierSettingsPanel" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div class="filters-grid">
+          <div class="field"><label>Unusual Prem ($)</label><input type="number" id="tsUnusualPrem" value="100000" /></div>
+          <div class="field"><label>Unusual Vol/OI</label><input type="number" id="tsUnusualVolOi" value="1.5" step="0.1" /></div>
+          <div class="field"><label>Repeat Window (min)</label><input type="number" id="tsRepeatWin" value="15" /></div>
+          <div class="field"><label>Repeat Min Prints</label><input type="number" id="tsRepeatMin" value="2" /></div>
+          <div class="field"><label>God Flow Prem ($)</label><input type="number" id="tsGodPrem" value="1000000" /></div>
+          <div class="field"><label>God Agg Prem ($)</label><input type="number" id="tsGodAggPrem" value="5000000" /></div>
+          <div class="field"><label>God Vol/OI</label><input type="number" id="tsGodVolOi" value="3.0" step="0.1" /></div>
+          <div class="field"><label>God Vol/OI Prem ($)</label><input type="number" id="tsGodVolOiPrem" value="500000" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dir-summary" id="dirSummary"></div>
+
+    <div class="panel table-wrap desktop-only">
+      <table class="tape" id="tapeTable">
+        <thead>
+          <tr>
+            <th>Time (CT)</th>
+            <th>Ticker</th>
+            <th>Expiry</th>
+            <th>Strike</th>
+            <th>C/P</th>
+            <th>Side</th>
+            <th>Buy/Sell</th>
+            <th>Spot</th>
+            <th>Size</th>
+            <th>Price</th>
+            <th>Premium</th>
+            <th>Type</th>
+            <th>Vol/OI</th>
+            <th>Sentiment</th>
+            <th>Tier & Reason</th>
+          </tr>
+        </thead>
+        <tbody id="tapeBody"></tbody>
+      </table>
+      <div style="margin-top:10px;text-align:center;">
+        <button class="btn hidden" id="btnLoadMore">Load More Rows</button>
+      </div>
+    </div>
+
+    <div class="mobile-cards" id="mobileTapeCards"></div>
+
+    <div class="panel" style="font-size:11.5px;color:var(--text-muted);">
+      <strong style="color:#fff;">Methodology & Honest Data Limits:</strong>
+      15-minute delayed data derived from Yahoo Finance delayed option chain snapshots and Nasdaq screener ($20B+ companies only; ETFs/trusts/indexes excluded). Not an OPRA per-print tape: no exchange sweep/split/floor conditions are claimed; side (Ask/Bid/Mid) and BUY/SELL are inferred from last price vs bid/ask; Mid prints are always NEUTRAL. Every row splits <b>Chain as-of</b> (underlying chain update time) from <b>Detected</b> (scanner detection time); spot is only a chain price recorded on the row's own trade day or "—". Hosted GitHub Actions runs establish a once-daily market-open baseline with counter-day snapshot diffing plus 15-minute priority checks for hot tickers alongside the ~75-minute full-universe rotation. Daily Rundown excludes 0DTE contracts upstream. Rolling 90-day retention window with no backfill. Not financial advice.
+    </div>
+  </section>
+
+  <!-- VIEW 2: DAILY RUNDOWN -->
+  <section id="view-rundown" class="hidden">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="font-size:15px;color:#fff;">Daily Rundown — Top 10 Sus Stocks (0DTE Excluded Upstream)</h2>
+          <p style="font-size:11.5px;color:var(--text-muted);">Ranked by Sus Premium (God Flow + Unusual combined), tie-broken by God Flow count, total premium, and ticker A–Z. Stock price is the last corrected chain as-of spot stored on that day's rows (not an official exchange close).</p>
+        </div>
+        <div class="field" style="min-width:220px;">
+          <label>Rundown Day (excl. 0DTE)</label>
+          <select id="rundownDaySelect"></select>
+        </div>
+      </div>
+      <div id="rundownSummary" class="stats-strip" style="margin-top:10px;"></div>
+    </div>
+    <div id="rundownTop10" class="card-grid" style="margin-bottom:14px;"></div>
+    <div class="panel">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Potential trades to take (0DTE excluded · Model Confidence % — not a probability of profit)</h3>
+      <div class="card-grid" id="rundownPotentialTrades"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: WHEEL / INCOME -->
+  <section id="view-wheel" class="hidden">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:15px;color:#fff;">Wheel / Income · CSP & Covered Calls (Live-Only Screener)</h2>
+          <p style="font-size:11.5px;color:var(--text-muted);">Screens current delayed chains only (no historical date toggle). Delta and IV are Black-Scholes <b>estimated</b> values. Confidence % is a model score, not a probability of profit.</p>
+        </div>
+        <button class="btn btn-primary" onclick="switchView('trades')">Open Unified My Trades List →</button>
+      </div>
+      <div class="filters-grid">
+        <div class="field">
+          <label>Strategy</label>
+          <select id="wheelKind">
+            <option value="CSP">Cash-Secured Puts (5–45 DTE)</option>
+            <option value="CC">Covered Calls (30–45 DTE)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Delta Min (Estimated)</label>
+          <input type="number" id="wheelDeltaMin" value="0.20" step="0.01" min="0.05" max="0.50" />
+        </div>
+        <div class="field">
+          <label>Delta Max (Estimated)</label>
+          <input type="number" id="wheelDeltaMax" value="0.30" step="0.01" min="0.05" max="0.50" />
+        </div>
+        <div class="field">
+          <label>Sort By</label>
+          <select id="wheelSort">
+            <option value="yield">Period Yield → Annualized (Default)</option>
+            <option value="confidence">Top 10 by Confidence %</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="panel table-wrap">
+      <table class="tape">
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Strike</th>
+            <th>Expiry (DTE)</th>
+            <th>Spot</th>
+            <th>Dist %</th>
+            <th>Premium</th>
+            <th>Yield (Per Trade Period)</th>
+            <th>Annualized (Note)</th>
+            <th>Per-Wk Eq</th>
+            <th>Est. Delta / IV</th>
+            <th>Earnings</th>
+            <th>Flow Check</th>
+            <th>Confidence %</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="wheelBody"></tbody>
+      </table>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Note: Yield is per trade period (premium ÷ capital). Annualized assumes the exact same return repeats every period with zero assignment losses.</p>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Top 10 Naked Calls / Puts by Confidence % (Model Score)</h3>
+      <div id="wheelNakedGrid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: ALERTS -->
+  <section id="view-alerts" class="hidden">
+    <div class="disclaimer-box">
+      Repeated OTM accumulation is a pattern, not a guarantee. 15-min delayed data, not financial advice.
+    </div>
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:15px;color:#fff;">Alerts — APP/ANT Setups & Sus Alerts</h2>
+          <p style="font-size:11.5px;color:var(--text-muted);">Chat alerts are delivered via the combined 2:50 PM CT and 8:00 PM CT recaps in the hosted GitHub Actions workflow. Static browser mode stores alert history locally in IndexedDB.</p>
+        </div>
+        <div class="field" style="min-width:200px;">
+          <label>View alerts for:</label>
+          <select id="alertsDaySelect"></select>
+        </div>
+      </div>
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;color:var(--cyan);font-weight:600;">Current Set Alerts — Rule Thresholds & Status (Persisted)</summary>
+        <div class="filters-grid" style="margin-top:10px;">
+          <div class="field"><label>Alert Rule Enabled</label><select id="alEnabled"><option value="true">Active (ON)</option><option value="false">Paused (OFF)</option></select></div>
+          <div class="field"><label>Min Aggregated Prem ($)</label><input type="number" id="alMinPrem" value="2000000" /></div>
+          <div class="field"><label>Min Prints Today</label><input type="number" id="alMinPrints" value="3" /></div>
+          <div class="field"><label>DTE Min (No 0DTE)</label><input type="number" id="alDteMin" value="1" min="1" /></div>
+          <div class="field"><label>DTE Max</label><input type="number" id="alDteMax" value="14" /></div>
+          <div class="field"><label>OTM Min %</label><input type="number" id="alOtmMin" value="0" step="0.5" /></div>
+          <div class="field"><label>OTM Max %</label><input type="number" id="alOtmMax" value="15" step="0.5" /></div>
+          <div class="field"><label>Min Confidence %</label><input type="number" id="alMinConf" value="90" /></div>
+          <div class="field"><label>Min Vol/OI</label><input type="number" id="alMinVolOi" value="2" step="0.1" /></div>
+        </div>
+      </details>
+    </div>
+    <div id="alertsCardsGrid" class="card-grid" style="margin-bottom:14px;"></div>
+    <div class="panel">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Alert History (Once per contract per day, newest first)</h3>
+      <div id="alertHistoryList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: ACCUMULATION -->
+  <section id="view-accumulation" class="hidden">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="font-size:15px;color:#fff;">Multi-Day Swing Accumulation Tracker</h2>
+          <p style="font-size:11.5px;color:var(--text-muted);">Same contract active 2+ days in a 2–5 trading day window, $5M+ total ($1M+/day), 90%+ same buy-side direction, 7–45 DTE, 0–15% OTM, 2x+ Vol/OI.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <div class="field">
+            <label>Anchor Day</label>
+            <select id="accumDaySelect"></select>
+          </div>
+          <div class="field">
+            <label>Window (Days)</label>
+            <select id="accumWindowSelect">
+              <option value="2">2 Days</option>
+              <option value="3" selected>3 Days (Default)</option>
+              <option value="4">4 Days</option>
+              <option value="5">5 Days</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="accumCardsGrid" class="card-grid" style="margin-bottom:14px;"></div>
+    <div class="panel">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Ticker-Level Accumulation Rollup</h3>
+      <div id="accumTickerRollup"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: MY TRADES -->
+  <section id="view-trades" class="hidden">
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:15px;color:#fff;">My Trades — Unified Flow & Wheel Tracker</h2>
+          <p style="font-size:11.5px;color:var(--text-muted);">Single unified list merging FLOW (debit P/L vs whale average fill) and WHEEL CSP / WHEEL CC (credit / premium-kept P/L). Persisted in IndexedDB locally (and synced from hosted state when available).</p>
+        </div>
+        <button class="btn btn-green" id="btnShowManualTrade">+ Add Trade Manually</button>
+      </div>
+      <div id="manualTradeForm" class="hidden" style="background:var(--bg-card);padding:10px;border-radius:6px;border:1px solid var(--border);margin-bottom:10px;">
+        <div class="filters-grid">
+          <div class="field"><label>Kind</label><select id="mtKind"><option value="FLOW">FLOW (Long)</option><option value="WHEEL CSP">WHEEL CSP</option><option value="WHEEL CC">WHEEL CC</option></select></div>
+          <div class="field"><label>Ticker</label><input type="text" id="mtTicker" placeholder="CIEN" /></div>
+          <div class="field"><label>Strike</label><input type="number" id="mtStrike" step="0.5" /></div>
+          <div class="field"><label>Call / Put</label><select id="mtCP"><option value="Call">Call</option><option value="Put">Put</option></select></div>
+          <div class="field"><label>Expiry</label><input type="date" id="mtExpiry" /></div>
+          <div class="field"><label>My Entry Price ($)</label><input type="number" id="mtEntry" step="0.01" /></div>
+          <div class="field"><label>Contracts</label><input type="number" id="mtContracts" value="1" /></div>
+          <div class="field"><label>Entry Date</label><input type="date" id="mtDate" /></div>
+          <div class="field"><label>Notes</label><input type="text" id="mtNotes" placeholder="Swing setup..." /></div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;">
+          <button class="btn btn-primary" id="btnSaveManualTrade">Save Trade</button>
+          <button class="btn" id="btnCancelManualTrade">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="myTradesList" class="card-grid"></div>
+  </section>
+
+  <!-- VIEW 7: TICKER DETAIL -->
+  <section id="view-ticker" class="hidden">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <button class="btn" id="btnBackToTape">← Back to Tape</button>
+        <div id="tickerHeaderMeta" style="font-size:12px;color:var(--text-muted);"></div>
+      </div>
+      <h2 id="tickerDetailTitle" style="font-size:18px;color:#fff;margin-bottom:6px;"></h2>
+      <div id="tickerOverallRollup" class="dir-summary"></div>
+    </div>
+    <div class="panel">
+      <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Per-Day Flow History</h3>
+      <div id="tickerPerDayTable" class="table-wrap"></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:14px;color:#fff;">Live Delayed Options Chain (All Expiries & All Strikes)</h3>
+        <div>
+          <button class="btn btn-sm" onclick="renderTickerChain('ALL')">All</button>
+          <button class="btn btn-sm" onclick="renderTickerChain('Call')">Calls</button>
+          <button class="btn btn-sm" onclick="renderTickerChain('Put')">Puts</button>
+        </div>
+      </div>
+      <div id="tickerLiveChain"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ============================================================================
+// 1. SEEDED VERIFICATION DATASET (Nov 25 – Dec 2, 2026) & UNIVERSE
+// ============================================================================
+const SEED_UNIVERSE = [
+  { symbol: 'NVDA', name: 'NVIDIA Corporation', marketCap: 3450000000000 },
+  { symbol: 'AAPL', name: 'Apple Inc.', marketCap: 3420000000000 },
+  { symbol: 'MSFT', name: 'Microsoft Corporation', marketCap: 3180000000000 },
+  { symbol: 'AMZN', name: 'Amazon.com, Inc.', marketCap: 2150000000000 },
+  { symbol: 'GOOG', name: 'Alphabet Inc.', marketCap: 2110000000000 },
+  { symbol: 'META', name: 'Meta Platforms, Inc.', marketCap: 1480000000000 },
+  { symbol: 'TSLA', name: 'Tesla, Inc.', marketCap: 1120000000000 },
+  { symbol: 'AVGO', name: 'Broadcom Inc.', marketCap: 820000000000 },
+  { symbol: 'MU', name: 'Micron Technology, Inc.', marketCap: 790000000000 },
+  { symbol: 'AMD', name: 'Advanced Micro Devices, Inc.', marketCap: 710000000000 },
+  { symbol: 'APP', name: 'AppLovin Corporation', marketCap: 142000000000 },
+  { symbol: 'ANT', name: 'Antares Holdings Corp.', marketCap: 48000000000 },
+  { symbol: 'NSC', name: 'Norfolk Southern Corporation', marketCap: 74000000000 },
+  { symbol: 'CIEN', name: 'Ciena Corporation', marketCap: 39000000000 },
+  { symbol: 'SNDK', name: 'SanDisk Corp.', marketCap: 28000000000 },
+  { symbol: 'BE', name: 'Bloom Energy Corporation', marketCap: 22000000000 }
+];
+
+const SEED_ROWS = [
+  // Dec 2, 2026
+  { id:'s1', contractSymbol:'CIEN270115P00270000', ticker:'CIEN', companyName:'Ciena Corporation', expiry:'2027-01-15', strike:270, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:284.50, size:1600, price:24.00, premium:3840000, type:'Block', cumVol:2100, oi:650, volOi:3.23, lastTradeTime:'2026-12-02 10:15:00 CT', chainAsOf:'2026-12-02 10:15:00 CT', detectedTime:'2026-12-02 10:30:00 CT', tradeDate:'2026-12-02' },
+  { id:'s2', contractSymbol:'GOOG261204P00290000', ticker:'GOOG', companyName:'Alphabet Inc.', expiry:'2026-12-04', strike:290, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:296.40, size:4072, price:3.85, premium:1569700, type:'Block', cumVol:4072, oi:1800, volOi:2.26, lastTradeTime:'2026-12-02 10:57:00 CT', chainAsOf:'2026-12-02 10:57:00 CT', detectedTime:'2026-12-02 11:12:00 CT', tradeDate:'2026-12-02' },
+  { id:'s3', contractSymbol:'NVDA261218C00160000', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-18', strike:160, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:158.10, size:3200, price:4.15, premium:1328000, type:'Block', cumVol:8400, oi:4100, volOi:2.05, lastTradeTime:'2026-12-02 10:06:45 CT', chainAsOf:'2026-12-02 10:06:52 CT', detectedTime:'2026-12-02 10:21:00 CT', tradeDate:'2026-12-02' },
+  { id:'s4', contractSymbol:'NVDA261202C00175000', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-02', strike:175, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:158.10, size:9000, price:0.03, premium:27000, type:'Flow', cumVol:15000, oi:1200, volOi:12.5, lastTradeTime:'2026-12-02 10:06:40 CT', chainAsOf:'2026-12-02 10:06:52 CT', detectedTime:'2026-12-02 10:21:00 CT', tradeDate:'2026-12-02' },
+
+  // Dec 1, 2026
+  { id:'s5', contractSymbol:'CIEN270115P00270000', ticker:'CIEN', companyName:'Ciena Corporation', expiry:'2027-01-15', strike:270, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:288.00, size:1320, price:23.03, premium:3040000, type:'Block', cumVol:1500, oi:650, volOi:2.31, lastTradeTime:'2026-12-01 14:20:00 CT', chainAsOf:'2026-12-01 14:20:00 CT', detectedTime:'2026-12-01 14:35:00 CT', tradeDate:'2026-12-01' },
+  { id:'s6', contractSymbol:'NSC270115P00330000', ticker:'NSC', companyName:'Norfolk Southern Corporation', expiry:'2027-01-15', strike:330, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:331.65, size:1250, price:15.00, premium:1875000, type:'Block', cumVol:2900, oi:1100, volOi:2.64, lastTradeTime:'2026-12-01 13:10:00 CT', chainAsOf:'2026-12-01 13:10:00 CT', detectedTime:'2026-12-01 13:25:00 CT', tradeDate:'2026-12-01' },
+  { id:'s7', contractSymbol:'NVDA261218C0015750', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-18', strike:157.5, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:157.26, size:2400, price:5.50, premium:1320000, type:'Block', cumVol:6200, oi:3100, volOi:2.00, lastTradeTime:'2026-12-01 14:55:00 CT', chainAsOf:'2026-12-01 14:55:00 CT', detectedTime:'2026-12-01 15:10:00 CT', tradeDate:'2026-12-01' },
+  { id:'s8', contractSymbol:'NVDA261218C00160000', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-18', strike:160, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:157.26, size:2100, price:4.10, premium:861000, type:'Unusual', cumVol:5400, oi:3200, volOi:1.69, lastTradeTime:'2026-12-01 14:50:00 CT', chainAsOf:'2026-12-01 14:55:00 CT', detectedTime:'2026-12-01 15:10:00 CT', tradeDate:'2026-12-01' },
+  { id:'s9', contractSymbol:'MU270115C00750000', ticker:'MU', companyName:'Micron Technology, Inc.', expiry:'2027-01-15', strike:750, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:733.24, size:850, price:28.40, premium:2414000, type:'Block', cumVol:1900, oi:720, volOi:2.64, lastTradeTime:'2026-12-01 14:40:00 CT', chainAsOf:'2026-12-01 14:40:00 CT', detectedTime:'2026-12-01 14:55:00 CT', tradeDate:'2026-12-01' },
+
+  // Nov 30, 2026 (APP & ANT Sus Alerts + NSC Day 1 + MU)
+  { id:'s10', contractSymbol:'APP261204C00420000', ticker:'APP', companyName:'AppLovin Corporation', expiry:'2026-12-04', strike:420, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:410.15, size:1100, price:12.00, premium:1320000, type:'Block', cumVol:4350, oi:1200, volOi:3.63, lastTradeTime:'2026-11-30 14:40:00 CT', chainAsOf:'2026-11-30 14:58:00 CT', detectedTime:'2026-12-01 08:35:00 CT', tradeDate:'2026-11-30' },
+  { id:'s11', contractSymbol:'APP261204C00420000', ticker:'APP', companyName:'AppLovin Corporation', expiry:'2026-12-04', strike:420, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:410.15, size:1100, price:12.00, premium:1320000, type:'Block', cumVol:4350, oi:1200, volOi:3.63, lastTradeTime:'2026-11-30 14:45:00 CT', chainAsOf:'2026-11-30 14:58:00 CT', detectedTime:'2026-12-01 08:35:00 CT', tradeDate:'2026-11-30' },
+  { id:'s12', contractSymbol:'APP261204C00420000', ticker:'APP', companyName:'AppLovin Corporation', expiry:'2026-12-04', strike:420, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:410.15, size:1075, price:12.00, premium:1290000, type:'Block', cumVol:4350, oi:1200, volOi:3.63, lastTradeTime:'2026-11-30 14:50:00 CT', chainAsOf:'2026-11-30 14:58:00 CT', detectedTime:'2026-12-01 08:35:00 CT', tradeDate:'2026-11-30' },
+  { id:'s13', contractSymbol:'APP261204C00420000', ticker:'APP', companyName:'AppLovin Corporation', expiry:'2026-12-04', strike:420, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:410.15, size:1083, price:12.00, premium:1300000, type:'Block', cumVol:4350, oi:1200, volOi:3.63, lastTradeTime:'2026-11-30 14:55:00 CT', chainAsOf:'2026-11-30 14:58:00 CT', detectedTime:'2026-12-01 08:35:00 CT', tradeDate:'2026-11-30' },
+
+  { id:'s14', contractSymbol:'ANT261211C00115000', ticker:'ANT', companyName:'Antares Holdings Corp.', expiry:'2026-12-11', strike:115, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:106.48, size:2500, price:6.00, premium:1500000, type:'Block', cumVol:9900, oi:2800, volOi:3.54, lastTradeTime:'2026-11-30 14:42:00 CT', chainAsOf:'2026-11-30 14:55:00 CT', detectedTime:'2026-11-30 15:06:00 CT', tradeDate:'2026-11-30' },
+  { id:'s15', contractSymbol:'ANT261211C00115000', ticker:'ANT', companyName:'Antares Holdings Corp.', expiry:'2026-12-11', strike:115, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:106.48, size:2500, price:6.00, premium:1500000, type:'Block', cumVol:9900, oi:2800, volOi:3.54, lastTradeTime:'2026-11-30 14:46:00 CT', chainAsOf:'2026-11-30 14:55:00 CT', detectedTime:'2026-11-30 15:06:00 CT', tradeDate:'2026-11-30' },
+  { id:'s16', contractSymbol:'ANT261211C00115000', ticker:'ANT', companyName:'Antares Holdings Corp.', expiry:'2026-12-11', strike:115, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:106.48, size:2500, price:6.00, premium:1500000, type:'Block', cumVol:9900, oi:2800, volOi:3.54, lastTradeTime:'2026-11-30 14:50:00 CT', chainAsOf:'2026-11-30 14:55:00 CT', detectedTime:'2026-11-30 15:06:00 CT', tradeDate:'2026-11-30' },
+  { id:'s17', contractSymbol:'ANT261211C00115000', ticker:'ANT', companyName:'Antares Holdings Corp.', expiry:'2026-12-11', strike:115, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:106.48, size:2416, price:6.00, premium:1450000, type:'Block', cumVol:9900, oi:2800, volOi:3.54, lastTradeTime:'2026-11-30 14:54:00 CT', chainAsOf:'2026-11-30 14:55:00 CT', detectedTime:'2026-11-30 15:06:00 CT', tradeDate:'2026-11-30' },
+
+  { id:'s18', contractSymbol:'NSC270115P00330000', ticker:'NSC', companyName:'Norfolk Southern Corporation', expiry:'2027-01-15', strike:330, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:331.65, size:2440, price:15.00, premium:3660000, type:'Block', cumVol:2440, oi:1100, volOi:2.22, lastTradeTime:'2026-11-30 13:30:00 CT', chainAsOf:'2026-11-30 13:30:00 CT', detectedTime:'2026-11-30 13:45:00 CT', tradeDate:'2026-11-30' },
+  { id:'s19', contractSymbol:'MU270115C00720000', ticker:'MU', companyName:'Micron Technology, Inc.', expiry:'2027-01-15', strike:720, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:704.67, size:2000, price:32.00, premium:6400000, type:'Block', cumVol:4500, oi:1400, volOi:3.21, lastTradeTime:'2026-11-30 14:15:00 CT', chainAsOf:'2026-11-30 14:15:00 CT', detectedTime:'2026-11-30 14:30:00 CT', tradeDate:'2026-11-30' },
+  { id:'s20', contractSymbol:'MU261130C00710000', ticker:'MU', companyName:'Micron Technology, Inc.', expiry:'2026-11-30', strike:710, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:704.67, size:1200, price:2.50, premium:300000, type:'Unusual', cumVol:3100, oi:900, volOi:3.44, lastTradeTime:'2026-11-30 11:20:00 CT', chainAsOf:'2026-11-30 11:20:00 CT', detectedTime:'2026-11-30 11:35:00 CT', tradeDate:'2026-11-30' },
+  { id:'s21', contractSymbol:'NVDA261218C00160000', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-18', strike:160, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:158.06, size:1800, price:4.50, premium:810000, type:'Unusual', cumVol:4200, oi:2900, volOi:1.45, lastTradeTime:'2026-11-30 14:20:00 CT', chainAsOf:'2026-11-30 14:20:00 CT', detectedTime:'2026-11-30 14:35:00 CT', tradeDate:'2026-11-30' },
+  { id:'s22', contractSymbol:'AAPL290119C00250000', ticker:'AAPL', companyName:'Apple Inc.', expiry:'2029-01-19', strike:250, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:232.50, size:400, price:38.00, premium:1520000, type:'Block', cumVol:650, oi:310, volOi:2.10, lastTradeTime:'2026-11-30 12:10:00 CT', chainAsOf:'2026-11-30 12:10:00 CT', detectedTime:'2026-11-30 12:25:00 CT', tradeDate:'2026-11-30' },
+  { id:'s23', contractSymbol:'TSLA261218C00360000', ticker:'TSLA', companyName:'Tesla, Inc.', expiry:'2026-12-18', strike:360, cp:'Call', side:'Mid', direction:'BUY', sentiment:'NEUTRAL', spot:348.20, size:500, price:11.00, premium:550000, type:'Block', cumVol:1800, oi:2200, volOi:0.82, lastTradeTime:'2026-11-30 13:05:00 CT', chainAsOf:'2026-11-30 13:05:00 CT', detectedTime:'2026-11-30 13:20:00 CT', tradeDate:'2026-11-30' },
+
+  // Nov 27, 2026 (Previous trading day before Monday Nov 30)
+  { id:'s24', contractSymbol:'MU270115C00720000', ticker:'MU', companyName:'Micron Technology, Inc.', expiry:'2027-01-15', strike:720, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:698.35, size:900, price:29.50, premium:2655000, type:'Block', cumVol:2500, oi:1400, volOi:1.79, lastTradeTime:'2026-11-27 11:45:00 CT', chainAsOf:'2026-11-27 11:45:00 CT', detectedTime:'2026-11-27 12:00:00 CT', tradeDate:'2026-11-27' },
+  { id:'s25', contractSymbol:'NVDA261218C00155000', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-18', strike:155, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:151.40, size:1500, price:4.20, premium:630000, type:'Unusual', cumVol:3800, oi:2500, volOi:1.52, lastTradeTime:'2026-11-27 11:30:00 CT', chainAsOf:'2026-11-27 11:30:00 CT', detectedTime:'2026-11-27 11:45:00 CT', tradeDate:'2026-11-27' },
+
+  // Nov 25, 2026 (SNDK counter-example: deep ITM puts excluded from APP/ANT alerts)
+  { id:'s26', contractSymbol:'SNDK270115P00120000', ticker:'SNDK', companyName:'SanDisk Corp.', expiry:'2027-01-15', strike:120, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:73.61, size:3000, price:47.00, premium:14100000, type:'Block', cumVol:6500, oi:1200, volOi:5.42, lastTradeTime:'2026-11-25 14:10:00 CT', chainAsOf:'2026-11-25 14:10:00 CT', detectedTime:'2026-11-25 14:25:00 CT', tradeDate:'2026-11-25' }
+];
+
+// ============================================================================
+// 2. INDEXEDDB STORAGE LAYER (90-Day Retention, Alert History, Unified My Trades)
+// ============================================================================
+const DB_NAME = 'OptionsFlowScannerDB_v2';
+const DB_VERSION = 1;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('flow_events')) db.createObjectStore('flow_events', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('my_trades')) db.createObjectStore('my_trades', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbGetAll(storeName) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = () => res(req.result || []);
+    req.onerror = () => rej(req.error);
+  });
+}
+
+async function dbPutMany(storeName, items) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    items.forEach(item => store.put(item));
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+async function dbDelete(storeName, key) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).delete(key);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+async function kvGet(key, fallback) {
+  const db = await openDB();
+  return new Promise((res) => {
+    const tx = db.transaction('kv', 'readonly');
+    const req = tx.objectStore('kv').get(key);
+    req.onsuccess = () => res(req.result !== undefined ? req.result : fallback);
+    req.onerror = () => res(fallback);
+  });
+}
+
+async function kvSet(key, val) {
+  const db = await openDB();
+  return new Promise((res) => {
+    const tx = db.transaction('kv', 'readwrite');
+    tx.objectStore('kv').put(val, key);
+    tx.oncomplete = () => res();
+  });
+}
+
+// ============================================================================
+// 3. HOSTED GITHUB ACTIONS /data/ HYDRATOR (Seamless Fallback to Static IDB)
+// ============================================================================
+async function loadHostedGitHubData() {
+  try {
+    const [stateRes, idxRes] = await Promise.all([
+      fetch('./data/state.json?t=' + Date.now()),
+      fetch('./data/index.json?t=' + Date.now())
+    ]);
+    if (!stateRes.ok || !idxRes.ok) return null;
+
+    const state = await stateRes.json();
+    const index = await idxRes.json();
+    const days = Object.keys(index.days || {}).sort();
+    const allHostedRows = [];
+
+    // Fetch up to the latest 10 days for immediate tape/alerts/accumulation
+    for (const d of days.slice(-10)) {
+      const dayRes = await fetch(`./data/days/${d}.json?t=${Date.now()}`);
+      if (dayRes.ok) {
+        const rows = await dayRes.json();
+        allHostedRows.push(...rows);
+      }
+    }
+    return { state, index, rows: allHostedRows };
+  } catch {
+    return null;
+  }
+}
+
+// ============================================================================
+// 4. APPLICATION STATE & CORE COMPUTATION RULES
+// ============================================================================
+const APP = {
+  mode: 'Static (IndexedDB)',
+  universe: [...SEED_UNIVERSE],
+  allRows: [],
+  hostedState: null,
+  selectedDay: '',
+  selectedTiers: new Set(), // empty = All Flow; multi-select supports any combo
+  compactDensity: false,
+  pageLimit: 130,
+  expandedRowIds: new Set(),
+  priorityPins: ['NVDA', 'TSLA', 'AAPL', 'AMZN', 'AMD', 'MU'],
+  priorityRemoved: [],
+  tierSettings: {
+    unusualPrem: 100000,
+    unusualVolOi: 1.5,
+    repeatWindowMin: 15,
+    repeatMinCount: 2,
+    godPrem: 1000000,
+    godAggPrem: 5000000,
+    godVolOi: 3.0,
+    godVolOiPrem: 500000
+  },
+  alertSettings: {
+    enabled: true,
+    minPrem: 2000000,
+    minPrints: 3,
+    dteMin: 1,
+    dteMax: 14,
+    otmMin: 0,
+    otmMax: 15,
+    minConfidence: 90,
+    minVolOi: 2
+  },
+  myTrades: [],
+  activeTickerDetail: null,
+  activeTickerChainData: [],
+  tickerChainFilter: 'ALL'
+};
+
+function fmtMoney(v) {
+  if (v == null || isNaN(v)) return '—';
+  const abs = Math.abs(v);
+  const sign = v < 0 ? '-' : '';
+  if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+  if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(2)}M`;
+  if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(1)}K`;
+  return `${sign}$${abs.toFixed(0)}`;
+}
+
+function calcDTE(expiryStr, fromDateStr) {
+  const exp = Date.parse(`${expiryStr}T16:00:00Z`);
+  const ref = Date.parse(`${fromDateStr}T16:00:00Z`);
+  return Math.max(0, Math.round((exp - ref) / 86400000));
+}
+
+function isThirdFriday(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCDay() === 5 && d >= 15 && d <= 21;
+}
+
+// Section 6: Read-time sentiment badge from option type + direction + side
+function getBadgeSentiment(r) {
+  if (r.side === 'Mid') return 'NEUTRAL';
+  if ((r.cp === 'Call' && r.direction === 'BUY') || (r.cp === 'Put' && r.direction === 'SELL')) return 'BULLISH';
+  if ((r.cp === 'Call' && r.direction === 'SELL') || (r.cp === 'Put' && r.direction === 'BUY')) return 'BEARISH';
+  return 'NEUTRAL';
+}
+
+// Section 5: Read-time Tier classification + guardrails
+function classifyRowsWithTiers(rows, viewedDay) {
+  const cfg = APP.tierSettings;
+  const byContract = new Map();
+  for (const r of rows) {
+    if (!byContract.has(r.contractSymbol)) byContract.set(r.contractSymbol, []);
+    byContract.get(r.contractSymbol).push(r);
+  }
+
+  return rows.map(r => {
+    const sentiment = getBadgeSentiment(r);
+    const sameList = byContract.get(r.contractSymbol) || [r];
+    const t0 = Date.parse(r.detectedTime.replace(' CT', 'Z')) || 0;
+    const winMs = cfg.repeatWindowMin * 60 * 1000;
+
+    let aggPrem = 0;
+    let printCount = 0;
+    for (const other of sameList) {
+      const t1 = Date.parse(other.detectedTime.replace(' CT', 'Z')) || 0;
+      if (Math.abs(t1 - t0) <= winMs) {
+        aggPrem += other.premium;
+        printCount++;
+      }
+    }
+
+    // Guardrail 2: Penny contracts ($0.01-$0.05) expiring today capped at Regular
+    const isPennyExpiringToday = r.price >= 0.01 && r.price <= 0.05 && r.expiry === (viewedDay || r.tradeDate);
+    if (isPennyExpiringToday) {
+      return {
+        ...r,
+        sentiment,
+        tier: 'Regular',
+        tierReason: `Penny $${r.price.toFixed(2)} expiring today — low value, capped at Regular`
+      };
+    }
+
+    // God Flow checks
+    if (r.premium >= cfg.godPrem) {
+      return { ...r, sentiment, tier: 'God Flow', tierReason: `${fmtMoney(r.premium)} premium` };
+    }
+    if (aggPrem >= cfg.godAggPrem && printCount > 1) {
+      return { ...r, sentiment, tier: 'God Flow', tierReason: `${fmtMoney(aggPrem)} aggregated in ${cfg.repeatWindowMin} min (${printCount} prints)` };
+    }
+    if (r.volOi >= cfg.godVolOi && r.premium >= cfg.godVolOiPrem) {
+      return { ...r, sentiment, tier: 'God Flow', tierReason: `Vol/OI ${r.volOi.toFixed(2)}× · ${fmtMoney(r.premium)} premium` };
+    }
+
+    // Unusual checks (Guardrail 1: fixed $25,000 floor)
+    if (r.premium >= 25000) {
+      if (r.premium >= cfg.unusualPrem) {
+        return { ...r, sentiment, tier: 'Unusual', tierReason: `${fmtMoney(r.premium)} premium` };
+      }
+      if (r.volOi >= cfg.unusualVolOi) {
+        return { ...r, sentiment, tier: 'Unusual', tierReason: `Vol/OI ${r.volOi.toFixed(2)}× · ${fmtMoney(r.premium)} premium` };
+      }
+      if (printCount >= cfg.repeatMinCount) {
+        return { ...r, sentiment, tier: 'Unusual', tierReason: `${printCount} prints in ${cfg.repeatWindowMin} min` };
+      }
+    }
+
+    return {
+      ...r,
+      sentiment,
+      tier: 'Regular',
+      tierReason: `${fmtMoney(r.premium)} · Vol/OI ${r.volOi.toFixed(2)}×`
+    };
+  });
+}
+
+function getDominantLabel(bullPrem, bearPrem) {
+  const dirTotal = bullPrem + bearPrem;
+  if (dirTotal <= 0) return 'No directional premium — all Mid / neutral prints';
+  const pct = (bullPrem / dirTotal) * 100;
+  if (pct >= 70) return `Strongly bullish (${pct.toFixed(0)}%)`;
+  if (pct >= 55) return `Bullish-leaning (${pct.toFixed(0)}%)`;
+  if (pct > 45) return `Balanced (${pct.toFixed(0)}% bull)`;
+  if (pct > 30) return `Bearish-leaning (${(100 - pct).toFixed(0)}% bear)`;
+  return `Strongly bearish (${(100 - pct).toFixed(0)}% bear)`;
+}
+
+function getBuySellPivotLabel(buyPrem, sellPrem) {
+  const tot = buyPrem + sellPrem;
+  if (tot <= 0) return 'No flow in the current filters';
+  const pct = (buyPrem / tot) * 100;
+  if (pct >= 70) return 'Strong buy pivot';
+  if (pct >= 55) return 'Buy-leaning';
+  if (pct > 45) return 'Balanced';
+  if (pct > 30) return 'Sell-leaning';
+  return 'Strong sell pivot';
+}
+
+// ============================================================================
+// 5. PRIORITY SET & HEADER STATS
+// ============================================================================
+function getComputedPrioritySet() {
+  const removed = new Set(APP.priorityRemoved);
+  const map = new Map();
+  const add = (sym, src) => {
+    if (!sym || removed.has(sym) || map.size >= 100) return;
+    if (!map.has(sym)) map.set(sym, src);
+  };
+  APP.priorityPins.forEach(s => add(s, 'pin'));
+  APP.myTrades.filter(t => t.status === 'open').forEach(t => add(t.ticker, 'My Trades'));
+
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  const latest = days[days.length - 1];
+  const prev = days[days.length - 2];
+
+  if (latest) {
+    const accum = computeAccumulation(latest, 3);
+    accum.forEach(a => add(a.ticker, 'Accumulation'));
+    const alerts = computeAlerts(latest);
+    alerts.filter(a => a.tierBadge === 'Sus Alert').forEach(a => add(a.ticker, 'Sus Alert'));
+
+    const sumMap = (arr) => {
+      const m = new Map();
+      arr.forEach(r => m.set(r.ticker, (m.get(r.ticker) || 0) + r.premium));
+      return [...m.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    };
+    sumMap(APP.allRows.filter(r => r.tradeDate === latest)).slice(0, 15).forEach(s => add(s, "today's flow"));
+    if (prev) sumMap(APP.allRows.filter(r => r.tradeDate === prev)).slice(0, 15).forEach(s => add(s, "yesterday's flow"));
+  }
+  return [...map.entries()].map(([symbol, source]) => ({ symbol, source }));
+}
+
+function renderHeaderAndPriority() {
+  const mcapFloor = Number(document.getElementById('fMcap').value || 20000000000);
+  const activeUniv = APP.universe.filter(u => u.marketCap >= mcapFloor);
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  const oldestDay = days[0] || new Date().toISOString().slice(0, 10);
+  const latestDay = days[days.length - 1] || oldestDay;
+  if (!APP.selectedDay || !days.includes(APP.selectedDay)) APP.selectedDay = latestDay;
+
+  // Next wipe date = oldest stored trade day + 90 days
+  const wipeMs = Date.parse(`${oldestDay}T00:00:00Z`) + 90 * 86400000;
+  const wipeDate = new Date(wipeMs).toISOString().slice(0, 10);
+  const daysLeft = Math.max(0, Math.ceil((wipeMs - Date.now()) / 86400000));
+
+  let wipeClass = '';
+  if (daysLeft <= 1) wipeClass = 'wipe-red';
+  else if (daysLeft <= 3) wipeClass = 'wipe-orange';
+  else if (daysLeft <= 7) wipeClass = 'wipe-amber';
+
+  const banner = document.getElementById('wipeWarningBanner');
+  if (daysLeft <= 7 && days.length > 0) {
+    banner.classList.remove('hidden');
+    banner.innerHTML = `<strong>${daysLeft <= 1 ? 'LAST CHANCE WIPE WARNING:' : 'Retention Wipe Reminder:'}</strong> Oldest stored trade day <b>${oldestDay}</b> will be wiped on <b>${wipeDate}</b> (${daysLeft} day(s) left). Export CSV before wipe.`;
+  } else {
+    banner.classList.add('hidden');
+  }
+
+  const estBytes = (APP.universe.length * 120) + (APP.allRows.length * 230) + 16384;
+  const estMB = (estBytes / (1024 * 1024)).toFixed(2);
+  const dayRows = APP.allRows.filter(r => r.tradeDate === APP.selectedDay);
+  const activeCompaniesToday = new Set(dayRows.map(r => r.ticker)).size;
+
+  const baselineText = APP.hostedState?.baselineCoverage
+    ? `${APP.hostedState.baselineTime} (${APP.hostedState.baselineCoverage})`
+    : `Established on first scan of ${APP.selectedDay}`;
+  const scanNote = APP.hostedState?.lastScanNote || 'Static / Hybrid local historian ready';
+
+  document.getElementById('modeBadge').textContent = APP.mode;
+  document.getElementById('statsStrip').innerHTML = `
+    <div class="stat-item">Universe: <b>${activeUniv.length} companies ≥ ${fmtMoney(mcapFloor)}</b></div>
+    <div class="stat-item">Active Today: <b>${activeCompaniesToday}</b></div>
+    <div class="stat-item">Stored Flow Rows: <b>${APP.allRows.length.toLocaleString()}</b></div>
+    <div class="stat-item">Est. Storage: <b>${estMB} MB</b></div>
+    <div class="stat-item">Retention (90d): <b>${oldestDay} → ${latestDay}</b></div>
+    <div class="stat-item">Next Wipe: <b>${wipeDate}</b> (<span class="${wipeClass}">${daysLeft}d left</span>)</div>
+    <div class="stat-item">Baseline: <b>${baselineText}</b></div>
+    <div class="stat-item">Status: <b>${scanNote}</b></div>
+  `;
+
+  // Priority bar
+  const prio = getComputedPrioritySet();
+  const pBar = document.getElementById('priorityBar');
+  pBar.innerHTML = `<strong style="color:var(--cyan);">Priority — checked every 15 min (${prio.length}/100):</strong>` +
+    prio.map(p => `<span class="priority-chip"><b>${p.symbol}</b> <span class="src">(${p.source})</span><button title="Remove" onclick="removePriority('${p.symbol}')">×</button></span>`).join('') +
+    `<input type="text" id="pinInput" placeholder="+ Pin ticker" style="background:var(--bg);border:1px solid var(--border);color:#fff;padding:2px 6px;border-radius:4px;width:90px;font-size:11px;" onkeydown="if(event.key==='Enter') addPriorityPin(this.value)" />` +
+    (APP.priorityRemoved.length ? `<button class="btn btn-sm" onclick="restorePriority()">Restore (${APP.priorityRemoved.length})</button>` : '');
+
+  // Populate day pickers
+  const daySelect = document.getElementById('fDay');
+  daySelect.innerHTML = [...days].reverse().map(d => {
+    const cnt = APP.allRows.filter(r => r.tradeDate === d).length;
+    return `<option value="${d}" ${d === APP.selectedDay ? 'selected' : ''}>${d} (${cnt} rows)</option>`;
+  }).join('');
+}
+
+window.addPriorityPin = async (val) => {
+  const sym = String(val || '').trim().toUpperCase();
+  if (!sym) return;
+  APP.priorityRemoved = APP.priorityRemoved.filter(s => s !== sym);
+  if (!APP.priorityPins.includes(sym)) APP.priorityPins.push(sym);
+  await kvSet('priorityPins', APP.priorityPins);
+  await kvSet('priorityRemoved', APP.priorityRemoved);
+  renderAll();
+};
+
+window.removePriority = async (sym) => {
+  APP.priorityPins = APP.priorityPins.filter(s => s !== sym);
+  if (!APP.priorityRemoved.includes(sym)) APP.priorityRemoved.push(sym);
+  await kvSet('priorityPins', APP.priorityPins);
+  await kvSet('priorityRemoved', APP.priorityRemoved);
+  renderAll();
+};
+
+window.restorePriority = async () => {
+  APP.priorityRemoved = [];
+  await kvSet('priorityRemoved', []);
+  renderAll();
+};
+
+// ============================================================================
+// 6. FLOW TAPE FILTERING & RENDERING
+// ============================================================================
+function getFilteredTapeRows() {
+  const mcapFloor = Number(document.getElementById('fMcap').value || 20000000000);
+  const allowedTickers = new Set(APP.universe.filter(u => u.marketCap >= mcapFloor).map(u => u.symbol));
+
+  const day = APP.selectedDay;
+  const tickerQ = document.getElementById('fTicker').value.trim().toUpperCase();
+  const cpQ = document.getElementById('fCP').value;
+  const sentQ = document.getElementById('fSentiment').value;
+  const minPrem = Number(document.getElementById('fMinPrem').value || 0);
+  const dteMin = Number(document.getElementById('fDteMin').value || 0);
+  const dteMax = Number(document.getElementById('fDteMax').value || 1095);
+  const minExpiry = document.getElementById('fMinExpiry').value;
+  const monthlyOnly = document.getElementById('fMonthlyOnly').checked;
+  const tStart = document.getElementById('fTimeStart').value;
+  const tEnd = document.getElementById('fTimeEnd').value;
+
+  // If CT window spans multiple days, pull across historian; otherwise use selectedDay
+  let pool = (tStart || tEnd) ? APP.allRows : APP.allRows.filter(r => r.tradeDate === day);
+  pool = pool.filter(r => allowedTickers.has(r.ticker));
+
+  const tiered = classifyRowsWithTiers(pool, day);
+
+  // Live tier counts BEFORE tier chip filter is applied
+  const tierCounts = { 'God Flow': 0, 'Unusual': 0, 'Regular': 0 };
+
+  const preTier = tiered.filter(r => {
+    if (tickerQ && !r.ticker.includes(tickerQ)) return false;
+    if (cpQ !== 'ALL' && r.cp !== cpQ) return false;
+    if (sentQ !== 'ALL' && r.sentiment !== sentQ) return false;
+    if (r.premium < minPrem) return false;
+
+    const refDay = r.tradeDate || day;
+    const dte = calcDTE(r.expiry, refDay);
+    if (dte < dteMin || dte > dteMax) return false;
+    if (minExpiry && r.expiry < minExpiry) return false;
+    if (monthlyOnly && !isThirdFriday(r.expiry)) return false;
+
+    if (tStart || tEnd) {
+      const rowTimeISO = (r.lastTradeTime || r.detectedTime).replace(' CT', '').replace(' ', 'T');
+      if (tStart && rowTimeISO < tStart) return false;
+      if (tEnd && rowTimeISO > tEnd) return false;
+    }
+
+    tierCounts[r.tier] = (tierCounts[r.tier] || 0) + 1;
+    return true;
+  });
+
+  const finalRows = APP.selectedTiers.size === 0
+    ? preTier
+    : preTier.filter(r => APP.selectedTiers.has(r.tier));
+
+  // Newest first
+  finalRows.sort((a, b) => (b.lastTradeTime || b.detectedTime).localeCompare(a.lastTradeTime || a.detectedTime));
+  return { rows: finalRows, tierCounts };
+}
+
+function renderTape() {
+  const { rows, tierCounts } = getFilteredTapeRows();
+  const prioSet = new Set(getComputedPrioritySet().map(p => p.symbol));
+
+  document.getElementById('cntGod').textContent = tierCounts['God Flow'];
+  document.getElementById('cntUnusual').textContent = tierCounts['Unusual'];
+  document.getElementById('cntRegular').textContent = tierCounts['Regular'];
+
+  document.getElementById('chipGod').className = `tier-chip ${APP.selectedTiers.has('God Flow') ? 'active-god' : ''}`;
+  document.getElementById('chipUnusual').className = `tier-chip ${APP.selectedTiers.has('Unusual') ? 'active-unusual' : ''}`;
+  document.getElementById('chipRegular').className = `tier-chip ${APP.selectedTiers.has('Regular') ? 'active-regular' : ''}`;
+
+  // Filtered Direction Summary (describes ONLY the filtered set)
+  let buyPrem = 0, sellPrem = 0, buyCnt = 0, sellCnt = 0;
+  let callPrem = 0, putPrem = 0, bullPrem = 0, bearPrem = 0, neutPrem = 0;
+  for (const r of rows) {
+    if (r.direction === 'BUY') { buyPrem += r.premium; buyCnt++; }
+    else { sellPrem += r.premium; sellCnt++; }
+    if (r.cp === 'Call') callPrem += r.premium; else putPrem += r.premium;
+    if (r.sentiment === 'BULLISH') bullPrem += r.premium;
+    else if (r.sentiment === 'BEARISH') bearPrem += r.premium;
+    else neutPrem += r.premium;
+  }
+  const bsTotal = buyPrem + sellPrem;
+  const buyPct = bsTotal > 0 ? ((buyPrem / bsTotal) * 100).toFixed(1) : '0.0';
+  const sellPct = bsTotal > 0 ? ((sellPrem / bsTotal) * 100).toFixed(1) : '0.0';
+  const netPrem = buyPrem - sellPrem;
+
+  const tickerScope = document.getElementById('fTicker').value.trim().toUpperCase() || 'All active-universe tickers';
+  const dteMin = document.getElementById('fDteMin').value;
+  const dteMax = document.getElementById('fDteMax').value;
+  const tiersScope = APP.selectedTiers.size ? [...APP.selectedTiers].join(' + ') : 'All Tiers';
+
+  document.getElementById('dirSummary').innerHTML = `
+    <div class="dir-scope">
+      <b>Filtered Scope:</b> ${tickerScope} · ${tiersScope} · ${document.getElementById('fCP').value} · ${document.getElementById('fSentiment').value} · Min ${fmtMoney(Number(document.getElementById('fMinPrem').value))} · DTE ${dteMin}–${dteMax}d · Day ${APP.selectedDay}
+    </div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Buy vs Sell Depth</span><br><b class="green">Buy ${fmtMoney(buyPrem)} (${buyPct}%, ${buyCnt})</b> vs <b class="red">Sell ${fmtMoney(sellPrem)} (${sellPct}%, ${sellCnt})</b></div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Net Premium (Buy − Sell)</span><br><b class="${netPrem >= 0 ? 'green' : 'red'}">${fmtMoney(netPrem)}</b> · ${getBuySellPivotLabel(buyPrem, sellPrem)}</div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Call vs Put Premium</span><br><b class="green">Calls ${fmtMoney(callPrem)}</b> vs <b class="red">Puts ${fmtMoney(putPrem)}</b></div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Directional Sentiment (Excl. Mid ${fmtMoney(neutPrem)})</span><br><b class="green">Bull ${fmtMoney(bullPrem)}</b> vs <b class="red">Bear ${fmtMoney(bearPrem)}</b> · <b>${getDominantLabel(bullPrem, bearPrem)}</b></div>
+  `;
+
+  const slice = rows.slice(0, APP.pageLimit);
+  document.getElementById('showingCount').textContent = `Showing ${slice.length} of ${rows.length} rows`;
+  document.getElementById('btnLoadMore').classList.toggle('hidden', slice.length >= rows.length);
+
+  // Group by ticker + expiry preserving arrival order
+  const groups = [];
+  const groupMap = new Map();
+  for (const r of slice) {
+    const gk = `${r.ticker}|${r.expiry}`;
+    if (!groupMap.has(gk)) {
+      const g = { key: gk, ticker: r.ticker, expiry: r.expiry, totalPrem: 0, callCnt: 0, putCnt: 0, rows: [] };
+      groupMap.set(gk, g);
+      groups.push(g);
+    }
+    const g = groupMap.get(gk);
+    g.totalPrem += r.premium;
+    if (r.cp === 'Call') g.callCnt++; else g.putCnt++;
+    g.rows.push(r);
+  }
+
+  const tbody = document.getElementById('tapeBody');
+  const mobileWrap = document.getElementById('mobileTapeCards');
+  let html = '';
+  let mHtml = '';
+
+  for (const g of groups) {
+    html += `<tr class="group-hdr"><td colspan="15">
+      <a class="ticker-link" onclick="openTickerDetail('${g.ticker}')">${g.ticker}</a>
+      ${prioSet.has(g.ticker) ? '<span class="badge-prio">15m Priority</span>' : ''}
+      · Exp <b>${g.expiry}</b> · Group Prem: <b>${fmtMoney(g.totalPrem)}</b> · ${g.callCnt} Calls / ${g.putCnt} Puts
+    </td></tr>`;
+
+    for (const r of g.rows) {
+      const rowCls = r.tier === 'God Flow' ? 'row-god' : (r.tier === 'Unusual' ? 'row-unusual' : 'row-regular');
+      const cpCls = r.cp === 'Call' ? 'green' : 'red';
+      const dirCls = r.direction === 'BUY' ? 'green' : 'red';
+      const premCls = r.sentiment === 'BULLISH' ? 'green' : (r.sentiment === 'BEARISH' ? 'red' : '');
+      const sentBadge = r.sentiment === 'BULLISH' ? 'badge-bull' : (r.sentiment === 'BEARISH' ? 'badge-bear' : 'badge-neut');
+      const timeShort = (r.lastTradeTime || r.detectedTime).split(' ')[1] || '';
+      const spotText = r.spot ? `$${Number(r.spot).toFixed(2)}` : '—';
+      const dte = calcDTE(r.expiry, r.tradeDate);
+      const isExpanded = APP.expandedRowIds.has(r.id);
+
+      html += `<tr class="flow-row ${rowCls}" onclick="toggleRowDetail('${r.id}')">
+        <td>${timeShort} CT</td>
+        <td><a class="ticker-link" onclick="event.stopPropagation();openTickerDetail('${r.ticker}')">${r.ticker}</a></td>
+        <td>${r.expiry}</td>
+        <td>$${r.strike}</td>
+        <td class="${cpCls}"><b>${r.cp}</b></td>
+        <td>${r.side}</td>
+        <td class="${dirCls}"><b>${r.direction}</b></td>
+        <td>${spotText}</td>
+        <td>${r.size.toLocaleString()}</td>
+        <td>$${r.price.toFixed(2)}</td>
+        <td class="${premCls}"><b>${fmtMoney(r.premium)}</b></td>
+        <td>${r.type}</td>
+        <td>${r.volOi.toFixed(2)}×</td>
+        <td><span class="badge ${sentBadge}">${r.sentiment}</span></td>
+        <td><b>${r.tier}</b> · <span style="color:var(--text-muted);">${r.tierReason}</span></td>
+      </tr>`;
+
+      if (isExpanded) {
+        html += `<tr class="detail-drawer"><td colspan="15">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+            <div>
+              <b>Position:</b> ${r.cp} ${r.direction} at ${r.side} (${r.sentiment}) ·
+              <b>Day Vol:</b> ${r.cumVol.toLocaleString()} · <b>OI:</b> ${r.oi.toLocaleString()} · <b>Exact Vol/OI:</b> ${r.volOi.toFixed(3)}× ·
+              <b>DTE:</b> ${dte}d (${isThirdFriday(r.expiry) ? 'Monthly' : 'Non-monthly'}) ·
+              <b>Chain as-of:</b> ${r.chainAsOf || r.lastTradeTime} · <b>Detected:</b> ${r.detectedTime}
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openTickerDetail('${r.ticker}')">Open ${r.ticker} Full Chain & History →</button>
+          </div>
+        </td></tr>`;
+      }
+
+      mHtml += `<div class="card" style="margin-bottom:8px;" onclick="toggleRowDetail('${r.id}')">
+        <div style="display:flex;justify-content:space-between;">
+          <div><a class="ticker-link" onclick="event.stopPropagation();openTickerDetail('${r.ticker}')">${r.ticker}</a> $${r.strike} <b class="${cpCls}">${r.cp}</b> · ${r.expiry}</div>
+          <b class="${premCls}">${fmtMoney(r.premium)}</b>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+          ${timeShort} CT · ${r.side} · <b class="${dirCls}">${r.direction}</b> · Spot ${spotText} · <b>${r.tier}</b>
+        </div>
+      </div>`;
+    }
+  }
+
+  tbody.innerHTML = html || `<tr><td colspan="15" style="text-align:center;padding:20px;color:var(--text-muted);">No flow rows match the current filters.</td></tr>`;
+  mobileWrap.innerHTML = mHtml;
+}
+
+window.toggleRowDetail = (id) => {
+  if (APP.expandedRowIds.has(id)) APP.expandedRowIds.delete(id);
+  else APP.expandedRowIds.add(id);
+  renderTape();
+};
+
+// ============================================================================
+// 7. DAILY RUNDOWN (Upstream 0DTE Exclusion, Top 10 Sus Stocks, Potential Trades)
+// ============================================================================
+function renderRundown() {
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  const rSel = document.getElementById('rundownDaySelect');
+  const chosenDay = rSel.value && days.includes(rSel.value) ? rSel.value : (days[days.length - 1] || '');
+
+  rSel.innerHTML = [...days].reverse().map(d => {
+    const non0 = APP.allRows.filter(r => r.tradeDate === d && calcDTE(r.expiry, d) > 0).length;
+    return `<option value="${d}" ${d === chosenDay ? 'selected' : ''}>${d} (${non0} orders excl. 0DTE)</option>`;
+  }).join('');
+
+  if (!chosenDay) return;
+  const rawDay = APP.allRows.filter(r => r.tradeDate === chosenDay);
+  const non0Rows = rawDay.filter(r => calcDTE(r.expiry, chosenDay) > 0);
+  const excluded0DTE = rawDay.length - non0Rows.length;
+  const tiered = classifyRowsWithTiers(non0Rows, chosenDay);
+
+  let totPrem = 0, godCnt = 0, unuCnt = 0, regCnt = 0, buyPrem = 0, sellPrem = 0, bullPrem = 0, bearPrem = 0;
+  const byTicker = new Map();
+
+  for (const r of tiered) {
+    totPrem += r.premium;
+    if (r.tier === 'God Flow') godCnt++;
+    else if (r.tier === 'Unusual') unuCnt++;
+    else regCnt++;
+    if (r.direction === 'BUY') buyPrem += r.premium; else sellPrem += r.premium;
+    if (r.sentiment === 'BULLISH') bullPrem += r.premium;
+    else if (r.sentiment === 'BEARISH') bearPrem += r.premium;
+
+    if (!byTicker.has(r.ticker)) {
+      byTicker.set(r.ticker, {
+        ticker: r.ticker, companyName: r.companyName,
+        susPrem: 0, godPrem: 0, unuPrem: 0, totPrem: 0,
+        godCnt: 0, unuCnt: 0, regCnt: 0, orders: 0,
+        buyPrem: 0, sellPrem: 0, bullPrem: 0, bearPrem: 0, neutPrem: 0,
+        callPrem: 0, putPrem: 0, maxVolOi: 0, rows: []
+      });
+    }
+    const t = byTicker.get(r.ticker);
+    t.totPrem += r.premium;
+    t.orders++;
+    if (r.tier === 'God Flow') { t.godCnt++; t.godPrem += r.premium; t.susPrem += r.premium; }
+    else if (r.tier === 'Unusual') { t.unuCnt++; t.unuPrem += r.premium; t.susPrem += r.premium; }
+    else t.regCnt++;
+    if (r.direction === 'BUY') t.buyPrem += r.premium; else t.sellPrem += r.premium;
+    if (r.sentiment === 'BULLISH') t.bullPrem += r.premium;
+    else if (r.sentiment === 'BEARISH') t.bearPrem += r.premium;
+    else t.neutPrem += r.premium;
+    if (r.cp === 'Call') t.callPrem += r.premium; else t.putPrem += r.premium;
+    if (r.volOi > t.maxVolOi) t.maxVolOi = r.volOi;
+    t.rows.push(r);
+  }
+
+  document.getElementById('rundownSummary').innerHTML = `
+    <div class="stat-item">Tickers w/ Flow: <b>${byTicker.size}</b></div>
+    <div class="stat-item">Orders (Excl. 0DTE): <b>${non0Rows.length}</b> (<span class="amber">${excluded0DTE} 0DTE rows excluded</span>)</div>
+    <div class="stat-item">Total Prem: <b>${fmtMoney(totPrem)}</b></div>
+    <div class="stat-item">Tiers: <b>${godCnt} God / ${unuCnt} Unusual / ${regCnt} Regular</b></div>
+    <div class="stat-item">Buy vs Sell: <b class="green">${fmtMoney(buyPrem)}</b> / <b class="red">${fmtMoney(sellPrem)}</b></div>
+    <div class="stat-item">Bull vs Bear: <b class="green">${fmtMoney(bullPrem)}</b> / <b class="red">${fmtMoney(bearPrem)}</b></div>
+  `;
+
+  const top10 = [...byTicker.values()]
+    .filter(t => t.godCnt > 0 || t.unuCnt > 0)
+    .sort((a, b) => b.susPrem - a.susPrem || b.godCnt - a.godCnt || b.totPrem - a.totPrem || a.ticker.localeCompare(b.ticker))
+    .slice(0, 10);
+
+  // Helper: last corrected spot for ticker on a given day
+  const getDayLastSpot = (sym, d) => {
+    const rws = APP.allRows.filter(r => r.ticker === sym && r.tradeDate === d && r.spot > 0)
+      .sort((a, b) => (b.lastTradeTime || b.detectedTime).localeCompare(a.lastTradeTime || a.detectedTime));
+    return rws[0]?.spot || null;
+  };
+  const prevDays = days.filter(d => d < chosenDay);
+
+  document.getElementById('rundownTop10').innerHTML = top10.map((t, idx) => {
+    const todaySpot = getDayLastSpot(t.ticker, chosenDay);
+    let prevSpot = null, prevDate = null;
+    for (let i = prevDays.length - 1; i >= 0; i--) {
+      const sp = getDayLastSpot(t.ticker, prevDays[i]);
+      if (sp) { prevSpot = sp; prevDate = prevDays[i]; break; }
+    }
+    let priceHtml = todaySpot ? `Last stored spot: <b>$${todaySpot.toFixed(2)}</b>` : 'Spot: —';
+    if (todaySpot && prevSpot) {
+      const diff = todaySpot - prevSpot;
+      const pct = (diff / prevSpot) * 100;
+      priceHtml += ` (<span class="${diff >= 0 ? 'green' : 'red'}">${diff >= 0 ? '+' : ''}$${diff.toFixed(2)} / ${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span> vs $${prevSpot.toFixed(2)} on ${prevDate})`;
+    } else if (todaySpot) {
+      priceHtml += ` (day change unavailable — oldest day)`;
+    }
+
+    // Top 3 distinct contracts (God Flow / Unusual first, then premium)
+    const contractMap = new Map();
+    for (const r of t.rows) {
+      const prev = contractMap.get(r.contractSymbol);
+      const rankScore = (r.tier === 'God Flow' ? 2 : (r.tier === 'Unusual' ? 1 : 0));
+      if (!prev || rankScore > prev.rankScore || r.premium > prev.row.premium) {
+        contractMap.set(r.contractSymbol, { rankScore, row: r });
+      }
+    }
+    const top3 = [...contractMap.values()]
+      .sort((a, b) => b.rankScore - a.rankScore || b.row.premium - a.row.premium)
+      .slice(0, 3)
+      .map(x => x.row);
+
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div><span class="badge badge-sus">#${idx + 1}</span> <a class="ticker-link" style="font-size:15px;" onclick="openTickerDetail('${t.ticker}')">${t.ticker}</a> <span style="color:var(--text-muted);">${t.companyName}</span></div>
+        <div>Sus Prem: <b class="fuchsia">${fmtMoney(t.susPrem)}</b></div>
+      </div>
+      <div style="font-size:11.5px;margin:4px 0;">${priceHtml}</div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">
+        Total: <b>${fmtMoney(t.totPrem)}</b> (God ${fmtMoney(t.godPrem)} + Unusual ${fmtMoney(t.unuPrem)}) · ${t.godCnt} God / ${t.unuCnt} Unusual / ${t.regCnt} Reg · ${getDominantLabel(t.bullPrem, t.bearPrem)}
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:6px;font-size:11.5px;">
+        <b>Top Contracts:</b>
+        ${top3.map(c => `<div style="margin-top:4px;padding:4px 6px;background:var(--bg);border-radius:4px;">
+          <b>$${c.strike} ${c.cp}</b> exp ${c.expiry} · ${fmtMoney(c.premium)} (${c.size}@$${c.price.toFixed(2)}, Vol/OI ${c.volOi.toFixed(2)}×) · ${c.cp} ${c.direction} at ${c.side} — ${c.sentiment.toLowerCase()} · <b>${c.tier}</b>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('') || `<div class="card">No qualifying sus tickers for ${chosenDay}.</div>`;
+
+  // Potential trades to take (Top 10 CSP/CC + Top 10 Naked, 0DTE excluded)
+  const nakedTop10 = buildNakedTop10(tiered, chosenDay);
+  const wheelCandidates = buildWheelCandidates(chosenDay).slice(0, 10);
+
+  document.getElementById('rundownPotentialTrades').innerHTML = `
+    <div class="card">
+      <h4 style="color:#fff;margin-bottom:6px;">Top 10 CSP / Covered Call Candidates (Confidence % Model Score)</h4>
+      ${wheelCandidates.map((w, i) => `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:11.5px;">
+        <b>#${i + 1} ${w.ticker} $${w.strike} ${w.kind === 'CSP' ? 'Put' : 'Call'}</b> exp ${w.expiry} (${w.dte}d) · Spot $${w.spot.toFixed(2)} · Yield <b>${w.periodYield.toFixed(2)}%</b> (${w.annualized.toFixed(1)}% ann.) · <b>Conf ${w.confidence}%</b>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <h4 style="color:#fff;margin-bottom:6px;">Top 10 Naked Calls / Puts (Confidence % Model Score)</h4>
+      ${nakedTop10.map((n, i) => `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:11.5px;">
+        <b>#${i + 1} ${n.ticker} $${n.strike} ${n.cp}</b> exp ${n.expiry} (${n.dte}d) · ${fmtMoney(n.aggPrem)} (${n.prints} prints, Vol/OI ${n.maxVolOi.toFixed(2)}×) · <b>Conf ${n.confidence}%</b>
+      </div>`).join('')}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 8. WHEEL / INCOME & CONFIDENCE % MODEL SCORING
+// ============================================================================
+function buildWheelCandidates(refDay = APP.selectedDay) {
+  const kind = document.getElementById('wheelKind')?.value || 'CSP';
+  const dMin = Number(document.getElementById('wheelDeltaMin')?.value || 0.20);
+  const dMax = Number(document.getElementById('wheelDeltaMax')?.value || 0.30);
+
+  // Representative live/delayed contracts + worked ANT reference example
+  const baseSpots = new Map();
+  for (const r of APP.allRows) {
+    if (r.spot > 0 && !baseSpots.has(r.ticker)) baseSpots.set(r.ticker, r.spot);
+  }
+
+  const samples = [
+    { ticker: 'ANT', strike: 100, expiry: '2027-01-08', dte: 38, spot: 110.76, prem: 6.10, estDelta: 0.25, estIv: 46.2, vol: 1420, oi: 3100, earnings: 'Unknown — not in feed', flowDir: 'Bullish-leaning', baseConf: 69 },
+    { ticker: 'ANT', strike: 91, expiry: '2027-01-08', dte: 31, spot: 103.40, prem: 5.28, estDelta: 0.22, estIv: 44.8, vol: 980, oi: 2400, earnings: 'Unknown — not in feed', flowDir: 'Bullish-leaning', baseConf: 74 },
+    { ticker: 'NVDA', strike: 145, expiry: '2027-01-15', dte: 41, spot: baseSpots.get('NVDA') || 158.10, prem: 4.35, estDelta: 0.26, estIv: 48.5, vol: 8500, oi: 19200, earnings: 'Unknown — not in feed', flowDir: 'Strongly bullish', baseConf: 86 },
+    { ticker: 'MU', strike: 660, expiry: '2026-12-31', dte: 26, spot: baseSpots.get('MU') || 733.24, prem: 21.50, estDelta: 0.24, estIv: 52.1, vol: 2100, oi: 4500, earnings: 'Flagged: Dec 17 earnings inside window (-5 pts)', flowDir: 'Bullish-leaning', baseConf: 77 },
+    { ticker: 'TSLA', strike: 315, expiry: '2027-01-15', dte: 41, spot: baseSpots.get('TSLA') || 348.20, prem: 11.40, estDelta: 0.27, estIv: 56.0, vol: 6400, oi: 14000, earnings: 'Unknown — not in feed', flowDir: 'Balanced', baseConf: 81 },
+    { ticker: 'AMD', strike: 410, expiry: '2027-01-15', dte: 41, spot: baseSpots.get('AMD') || 463.70, prem: 12.80, estDelta: 0.23, estIv: 49.0, vol: 3900, oi: 8800, earnings: 'Unknown — not in feed', flowDir: 'Bullish-leaning', baseConf: 83 }
+  ];
+
+  return samples
+    .filter(s => s.estDelta >= dMin && s.estDelta <= dMax)
+    .filter(s => kind === 'CSP' ? (s.dte >= 5 && s.dte <= 45) : (s.dte >= 30 && s.dte <= 45))
+    .map(s => {
+      const strike = kind === 'CSP' ? s.strike : Math.round(s.spot * 1.09);
+      const capital = kind === 'CSP' ? strike * 100 : s.spot * 100;
+      const premContract = s.prem * 100;
+      const periodYield = (premContract / capital) * 100;
+      const annualized = periodYield * (365 / s.dte);
+      const perWeek = periodYield / (s.dte / 7);
+      const distPct = Math.abs((s.spot - strike) / s.spot) * 100;
+      const earningsPenalty = s.earnings.includes('Flagged') ? -5 : 0;
+      const breakdown = `Delta/OTM 22/30 · Yield 15/20 · IV 11/15 · Liq 16/20 · Flow 10/15${earningsPenalty ? ' · Earnings -5' : ''}`;
+      return {
+        ...s, kind, strike, capital, premContract, periodYield, annualized, perWeek, distPct,
+        confidence: s.baseConf, breakdown
+      };
+    });
+}
+
+function buildNakedTop10(tieredRows, refDay) {
+  const map = new Map();
+  for (const r of tieredRows) {
+    const dte = calcDTE(r.expiry, refDay);
+    if (dte === 0) continue;
+    if (!map.has(r.contractSymbol)) {
+      map.set(r.contractSymbol, {
+        contractSymbol: r.contractSymbol, ticker: r.ticker, strike: r.strike, cp: r.cp,
+        expiry: r.expiry, dte, aggPrem: 0, prints: 0, maxVolOi: 0, spot: r.spot
+      });
+    }
+    const item = map.get(r.contractSymbol);
+    item.aggPrem += r.premium;
+    item.prints++;
+    if (r.volOi > item.maxVolOi) item.maxVolOi = r.volOi;
+  }
+  return [...map.values()].map(x => {
+    const confidence = Math.min(99, Math.round(72 + Math.min(14, x.aggPrem / 1e6 * 2) + Math.min(7, x.prints * 1.5) + Math.min(6, x.maxVolOi)));
+    return { ...x, confidence };
+  }).sort((a, b) => b.confidence - a.confidence || b.aggPrem - a.aggPrem).slice(0, 10);
+}
+
+function renderWheel() {
+  const sortMode = document.getElementById('wheelSort').value;
+  let list = buildWheelCandidates();
+  if (sortMode === 'confidence') {
+    list = list.sort((a, b) => b.confidence - a.confidence).slice(0, 10);
+  } else {
+    list = list.sort((a, b) => b.periodYield - a.periodYield || b.annualized - a.annualized);
+  }
+
+  document.getElementById('wheelBody').innerHTML = list.map(w => `<tr>
+    <td><a class="ticker-link" onclick="openTickerDetail('${w.ticker}')">${w.ticker}</a></td>
+    <td>$${w.strike} ${w.kind === 'CSP' ? 'Put' : 'Call'}</td>
+    <td>${w.expiry} (${w.dte}d)</td>
+    <td>$${w.spot.toFixed(2)}</td>
+    <td>${w.distPct.toFixed(1)}% ${w.kind === 'CSP' ? 'below' : 'above'}</td>
+    <td>$${w.prem.toFixed(2)} ($${w.premContract.toFixed(0)})</td>
+    <td><b>${w.periodYield.toFixed(2)}%</b> ($${w.premContract.toFixed(0)} ÷ $${w.capital.toLocaleString()})</td>
+    <td><b>${w.annualized.toFixed(2)}%</b></td>
+    <td>≈ ${w.perWeek.toFixed(2)}%/wk</td>
+    <td>Δ ${w.estDelta.toFixed(2)} (est.) · IV ${w.estIv}% (est.)</td>
+    <td>${w.earnings}</td>
+    <td>${w.flowDir}</td>
+    <td><b>${w.confidence}%</b> <span style="font-size:10px;color:var(--text-muted);display:block;">${w.breakdown}</span></td>
+    <td><button class="btn btn-green btn-sm" onclick='pinWheelToMyTrades(${JSON.stringify(w)})'>Pin to My Trades</button></td>
+  </tr>`).join('');
+
+  const non0 = APP.allRows.filter(r => r.tradeDate === APP.selectedDay && calcDTE(r.expiry, APP.selectedDay) > 0);
+  const naked = buildNakedTop10(classifyRowsWithTiers(non0, APP.selectedDay), APP.selectedDay);
+  document.getElementById('wheelNakedGrid').innerHTML = naked.map((n, i) => `<div class="card">
+    <div style="display:flex;justify-content:space-between;">
+      <b>#${i + 1} ${n.ticker} $${n.strike} ${n.cp} (${n.expiry})</b>
+      <span class="badge badge-sus">Conf ${n.confidence}% (Model Score)</span>
+    </div>
+    <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+      Aggregated: <b>${fmtMoney(n.aggPrem)}</b> · ${n.prints} prints · Max Vol/OI ${n.maxVolOi.toFixed(2)}× · DTE ${n.dte}d
+    </div>
+  </div>`).join('');
+}
+
+// ============================================================================
+// 9. ALERTS (APP/ANT Setups & Sus Alert Tier) & ACCUMULATION TRACKER
+// ============================================================================
+function computeAlerts(dayStr) {
+  const cfg = APP.alertSettings;
+  if (!cfg.enabled) return [];
+  const rows = APP.allRows.filter(r => r.tradeDate === dayStr);
+  const byContract = new Map();
+  for (const r of rows) {
+    const dte = calcDTE(r.expiry, dayStr);
+    if (dte < cfg.dteMin || dte > cfg.dteMax || dte === 0) continue;
+    if (!byContract.has(r.contractSymbol)) byContract.set(r.contractSymbol, []);
+    byContract.get(r.contractSymbol).push(r);
+  }
+
+  const out = [];
+  for (const [contractSymbol, list] of byContract.entries()) {
+    if (list.length < cfg.minPrints) continue;
+    const latest = list[list.length - 1];
+    if (!latest.spot || latest.spot <= 0) continue;
+    const otmPct = latest.cp === 'Call'
+      ? ((latest.strike - latest.spot) / latest.spot) * 100
+      : ((latest.spot - latest.strike) / latest.spot) * 100;
+    if (otmPct <= cfg.otmMin || otmPct > cfg.otmMax) continue;
+
+    let buyPrem = 0, sellPrem = 0, totalSize = 0, maxVolOi = 0;
+    for (const r of list) {
+      if (r.direction === 'BUY') buyPrem += r.premium; else sellPrem += r.premium;
+      totalSize += r.size;
+      if (r.volOi > maxVolOi) maxVolOi = r.volOi;
+    }
+    const aggPrem = buyPrem + sellPrem;
+    if (aggPrem < cfg.minPrem) continue;
+    const buyPct = (buyPrem / aggPrem) * 100;
+    if (buyPct < 90 || maxVolOi < cfg.minVolOi) continue;
+
+    const confidence = Math.min(99, Math.round(70 + Math.min(12, (aggPrem / 1e6) * 2) + Math.min(8, list.length * 1.5) + Math.min(6, maxVolOi) + 3));
+    if (confidence < cfg.minConfidence) continue;
+
+    const isSus = list.length >= 4 && aggPrem >= 5000000 && confidence >= 95;
+    out.push({
+      contractSymbol, ticker: latest.ticker, companyName: latest.companyName,
+      strike: latest.strike, cp: latest.cp, expiry: latest.expiry, dte: calcDTE(latest.expiry, dayStr),
+      spot: latest.spot, otmPct: Number(otmPct.toFixed(1)), aggPrem, printCount: list.length,
+      totalSize, whaleAvgPrice: Number((aggPrem / (totalSize * 100)).toFixed(2)),
+      maxVolOi, confidence, tierBadge: isSus ? 'Sus Alert' : 'APP/ANT Setup',
+      direction: 'BUY', sentiment: latest.cp === 'Call' ? 'BULLISH' : 'BEARISH',
+      chainAsOf: latest.chainAsOf || latest.lastTradeTime, detected: latest.detectedTime, tradeDate: dayStr
+    });
+  }
+  return out.sort((a, b) => b.aggPrem - a.aggPrem);
+}
+
+function renderAlerts() {
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  const sel = document.getElementById('alertsDaySelect');
+  const chosenDay = sel.value && days.includes(sel.value) ? sel.value : (days[days.length - 1] || '');
+  sel.innerHTML = [...days].reverse().map(d => `<option value="${d}" ${d === chosenDay ? 'selected' : ''}>${d === days[days.length - 1] ? `Today (${d})` : d}</option>`).join('');
+
+  const setups = chosenDay ? computeAlerts(chosenDay) : [];
+  document.getElementById('alertsCardsGrid').innerHTML = setups.map(s => `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <span class="badge ${s.tierBadge === 'Sus Alert' ? 'badge-sus' : 'badge-bull'}">${s.tierBadge}</span>
+        <a class="ticker-link" style="font-size:15px;margin-left:6px;" onclick="openTickerDetail('${s.ticker}')">${s.ticker}</a>
+        <b>$${s.strike} ${s.cp}</b> exp ${s.expiry} (${s.dte}d)
+      </div>
+      <b>Conf ${s.confidence}%</b>
+    </div>
+    <div style="margin:6px 0;font-size:12px;">
+      Aggregated: <b>${fmtMoney(s.aggPrem)}</b> across <b>${s.printCount} prints</b> · Whale Avg: <b>$${s.whaleAvgPrice.toFixed(2)}</b> · Spot: <b>$${s.spot.toFixed(2)}</b> (${s.otmPct}% OTM) · Max Vol/OI: <b>${s.maxVolOi.toFixed(2)}×</b>
+    </div>
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+      Chain as-of: ${s.chainAsOf} · Detected: ${s.detected}
+    </div>
+    <button class="btn btn-primary btn-sm" onclick='trackFlowTrade(${JSON.stringify(s)})'>Track this trade</button>
+  </div>`).join('') || `<div class="card">No APP/ANT setups qualified on ${chosenDay}.</div>`;
+
+  // Deduplicated history across all stored days (once per contract per day, newest first)
+  const hist = [];
+  for (const d of [...days].reverse()) {
+    hist.push(...computeAlerts(d));
+  }
+  document.getElementById('alertHistoryList').innerHTML = hist.map(h => `<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;">
+    <div>
+      <span class="badge ${h.tierBadge === 'Sus Alert' ? 'badge-sus' : 'badge-neut'}">${h.tierBadge}</span>
+      <b>${h.tradeDate}</b> · <a class="ticker-link" onclick="openTickerDetail('${h.ticker}')">${h.ticker}</a> $${h.strike} ${h.cp} exp ${h.expiry} · ${fmtMoney(h.aggPrem)} (${h.printCount} prints, ${h.otmPct}% OTM, Conf ${h.confidence}%)
+    </div>
+    <button class="btn btn-sm" onclick='trackFlowTrade(${JSON.stringify(h)})'>Track this trade</button>
+  </div>`).join('') || `<div style="color:var(--text-muted);">No alert history recorded yet.</div>`;
+}
+
+function computeAccumulation(anchorDate, windowDays = 3) {
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  const idx = days.indexOf(anchorDate);
+  if (idx === -1) return [];
+  const winDays = days.slice(Math.max(0, idx - windowDays + 1), idx + 1);
+  if (winDays.length < 2) return [];
+
+  const byContract = new Map();
+  for (const r of APP.allRows) {
+    if (!winDays.includes(r.tradeDate)) continue;
+    if (!byContract.has(r.contractSymbol)) byContract.set(r.contractSymbol, new Map());
+    const dMap = byContract.get(r.contractSymbol);
+    if (!dMap.has(r.tradeDate)) dMap.set(r.tradeDate, []);
+    dMap.get(r.tradeDate).push(r);
+  }
+
+  const out = [];
+  for (const [contractSymbol, dMap] of byContract.entries()) {
+    if (dMap.size < 2) continue;
+    const activeDays = [...dMap.keys()].sort();
+    const latestDay = activeDays[activeDays.length - 1];
+    const latestRows = dMap.get(latestDay);
+    const latest = latestRows[latestRows.length - 1];
+
+    const dte = calcDTE(latest.expiry, latestDay);
+    if (dte < 7 || dte > 45) continue;
+    if (!latest.spot || latest.spot <= 0) continue;
+    const otmPct = latest.cp === 'Call'
+      ? ((latest.strike - latest.spot) / latest.spot) * 100
+      : ((latest.spot - latest.strike) / latest.spot) * 100;
+    if (otmPct < 0 || otmPct > 15) continue;
+
+    let totalPrem = 0, totalSize = 0, totalBuy = 0, maxVolOi = 0, ok = true;
+    const breakdown = [];
+    for (const d of activeDays) {
+      let dPrem = 0, dBuy = 0, dSize = 0;
+      for (const r of dMap.get(d)) {
+        dPrem += r.premium;
+        if (r.direction === 'BUY') dBuy += r.premium;
+        dSize += r.size;
+        if (r.volOi > maxVolOi) maxVolOi = r.volOi;
+      }
+      if (dPrem < 1000000 || (dBuy / dPrem) * 100 < 90) { ok = false; break; }
+      totalPrem += dPrem; totalBuy += dBuy; totalSize += dSize;
+      breakdown.push({ date: d, prem: dPrem, size: dSize });
+    }
+    if (!ok || totalPrem < 5000000 || maxVolOi < 2) continue;
+
+    const trend = breakdown[breakdown.length - 1].prem >= breakdown[0].prem ? 'Growing' : 'Fading';
+    const status = latestDay === anchorDate ? 'Still accumulating' : 'Gone quiet';
+
+    out.push({
+      contractSymbol, ticker: latest.ticker, companyName: latest.companyName,
+      strike: latest.strike, cp: latest.cp, expiry: latest.expiry, dte,
+      spot: latest.spot, otmPct: Number(otmPct.toFixed(1)),
+      aggPrem: totalPrem, totalSize, whaleAvgPrice: Number((totalPrem / (totalSize * 100)).toFixed(2)),
+      daysActive: activeDays.length, breakdown, trend, status,
+      sentiment: latest.cp === 'Call' ? 'BULLISH' : 'BEARISH',
+      chainAsOf: latest.chainAsOf || latest.lastTradeTime, detected: latest.detectedTime, tradeDate: latestDay
+    });
+  }
+  return out.sort((a, b) => b.aggPrem - a.aggPrem || b.daysActive - a.daysActive);
+}
+
+function renderAccumulation() {
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  const sel = document.getElementById('accumDaySelect');
+  const anchor = sel.value && days.includes(sel.value) ? sel.value : (days[days.length - 1] || '');
+  sel.innerHTML = [...days].reverse().map(d => `<option value="${d}" ${d === anchor ? 'selected' : ''}>${d}</option>`).join('');
+  const winDays = Number(document.getElementById('accumWindowSelect').value || 3);
+
+  const list = anchor ? computeAccumulation(anchor, winDays) : [];
+  document.getElementById('accumCardsGrid').innerHTML = list.map(a => `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <a class="ticker-link" style="font-size:15px;" onclick="openTickerDetail('${a.ticker}')">${a.ticker}</a>
+        <b>$${a.strike} ${a.cp}</b> exp ${a.expiry} (DTE ${a.dte}d)
+      </div>
+      <span class="badge badge-bull">${a.trend} · ${a.status}</span>
+    </div>
+    <div style="margin:6px 0;font-size:12px;">
+      Total: <b>${fmtMoney(a.aggPrem)}</b> over <b>${a.daysActive} days</b> · Whale Avg: <b>$${a.whaleAvgPrice.toFixed(2)}</b> · Spot: $${a.spot.toFixed(2)} (${a.otmPct}% OTM)
+    </div>
+    <div style="font-size:11.5px;background:var(--bg);padding:6px;border-radius:4px;margin-bottom:6px;">
+      <b>Per-Day Breakdown:</b> ${a.breakdown.map(b => `${b.date}: <b>${fmtMoney(b.prem)}</b> (${b.size} cts)`).join(' → ')}
+    </div>
+    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+      Chain as-of: ${a.chainAsOf} · Detected: ${a.detected}
+    </div>
+    <button class="btn btn-primary btn-sm" onclick='trackFlowTrade(${JSON.stringify(a)})'>Track this trade</button>
+  </div>`).join('') || `<div class="card">No multi-day accumulation qualifiers in the ${winDays}-day window ending ${anchor}.</div>`;
+
+  // Ticker-level rollup
+  const rollup = new Map();
+  for (const a of list) {
+    if (!rollup.has(a.ticker)) rollup.set(a.ticker, { ticker: a.ticker, totalPrem: 0, contracts: 0 });
+    const r = rollup.get(a.ticker);
+    r.totalPrem += a.aggPrem;
+    r.contracts++;
+  }
+  document.getElementById('accumTickerRollup').innerHTML = [...rollup.values()].map(r =>
+    `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;"><b>${r.ticker}</b>: ${r.contracts} qualifying contract(s) · Combined Accumulation: <b>${fmtMoney(r.totalPrem)}</b></div>`
+  ).join('') || `<div style="color:var(--text-muted);font-size:12px;">No ticker rollups for this window.</div>`;
+}
+
+// ============================================================================
+// 10. UNIFIED MY TRADES (FLOW + WHEEL CSP / WHEEL CC IN ONE LIST)
+// ============================================================================
+window.trackFlowTrade = async (src) => {
+  const entryStr = prompt(`Track ${src.ticker} $${src.strike} ${src.cp} (${src.expiry})\nWhale Avg Price: $${src.whaleAvgPrice.toFixed(2)} (labelled average)\nEnter your entry price ($):`, src.whaleAvgPrice.toFixed(2));
+  if (entryStr === null) return;
+  const contractsStr = prompt('Number of contracts:', '1');
+  if (contractsStr === null) return;
+  const notes = prompt('Notes (optional):', '') || '';
+
+  const trade = {
+    id: 'tr-' + Date.now(),
+    kind: 'FLOW',
+    ticker: src.ticker,
+    strike: src.strike,
+    cp: src.cp,
+    expiry: src.expiry,
+    direction: 'BUY',
+    whaleAvgPrice: src.whaleAvgPrice,
+    whaleSpot: src.spot,
+    totalWhalePrem: src.aggPrem,
+    detectionDate: src.tradeDate,
+    myEntryPrice: Number(entryStr) || src.whaleAvgPrice,
+    contracts: Math.max(1, Number(contractsStr) || 1),
+    entryDate: new Date().toISOString().slice(0, 10),
+    currentPrice: Number(entryStr) || src.whaleAvgPrice,
+    currentSpot: src.spot,
+    notes,
+    status: 'open',
+    exitPrice: null,
+    closeDate: null
+  };
+  APP.myTrades.unshift(trade);
+  await dbPutMany('my_trades', [trade]);
+  switchView('trades');
+};
+
+window.pinWheelToMyTrades = async (w) => {
+  const contractsStr = prompt(`Pin ${w.ticker} $${w.strike} ${w.kind} (${w.expiry})\nPremium: $${w.prem.toFixed(2)}/sh\nNumber of contracts:`, '1');
+  if (contractsStr === null) return;
+  const cts = Math.max(1, Number(contractsStr) || 1);
+  const trade = {
+    id: 'wh-' + Date.now(),
+    kind: w.kind === 'CSP' ? 'WHEEL CSP' : 'WHEEL CC',
+    ticker: w.ticker,
+    strike: w.strike,
+    cp: w.kind === 'CSP' ? 'Put' : 'Call',
+    expiry: w.expiry,
+    direction: 'SELL',
+    premiumCollected: w.prem * 100 * cts,
+    premPerShare: w.prem,
+    capitalRequired: w.capital * cts,
+    costBasisIfAssigned: w.kind === 'CSP' ? (w.strike - w.prem) : null,
+    sharesHeld: w.kind === 'CC' ? cts * 100 : 0,
+    contracts: cts,
+    entryDate: new Date().toISOString().slice(0, 10),
+    currentSpot: w.spot,
+    notes: `Pinned from Wheel screener (${w.periodYield.toFixed(2)}% period yield)`,
+    status: 'open',
+    buybackPrice: 0,
+    closeDate: null
+  };
+  APP.myTrades.unshift(trade);
+  await dbPutMany('my_trades', [trade]);
+  switchView('trades');
+};
+
+function renderMyTrades() {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  document.getElementById('myTradesList').innerHTML = APP.myTrades.map(t => {
+    const dte = calcDTE(t.expiry, todayStr);
+    if (t.kind === 'FLOW') {
+      const mark = t.status === 'closed' && t.exitPrice != null ? t.exitPrice : t.currentPrice;
+      const plPerContract = (mark - t.myEntryPrice) * 100;
+      const totalPL = plPerContract * t.contracts;
+      const plPct = t.myEntryPrice > 0 ? ((mark - t.myEntryPrice) / t.myEntryPrice) * 100 : 0;
+      const fillDiff = t.whaleAvgPrice ? (t.myEntryPrice - t.whaleAvgPrice) : 0;
+      const fillDiffPct = t.whaleAvgPrice ? (fillDiff / t.whaleAvgPrice) * 100 : 0;
+
+      return `<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="badge badge-bull">FLOW</span> <b style="font-size:14px;">${t.ticker} $${t.strike} ${t.cp}</b> exp ${t.expiry} (${dte}d)</div>
+          <span class="badge ${t.status === 'open' ? 'badge-sus' : 'badge-neut'}">${t.status.toUpperCase()}</span>
+        </div>
+        <div style="margin:6px 0;font-size:12px;">
+          My Entry: <b>$${t.myEntryPrice.toFixed(2)}</b> (${t.contracts} cts) · Current/Exit: <b>$${mark.toFixed(2)}</b> ·
+          Debit P/L: <b class="${totalPL >= 0 ? 'green' : 'red'}">${fmtMoney(totalPL)} (${plPct >= 0 ? '+' : ''}${plPct.toFixed(1)}%)</b>
+        </div>
+        ${t.whaleAvgPrice ? `<div style="font-size:11.5px;background:var(--bg);padding:6px;border-radius:4px;margin-bottom:6px;">
+          <b>Whale Avg (Average Fill):</b> $${t.whaleAvgPrice.toFixed(2)} vs <b>My Entry:</b> $${t.myEntryPrice.toFixed(2)} ·
+          Fill Diff: <b class="${fillDiff <= 0 ? 'green' : 'red'}">${fillDiff >= 0 ? '+' : ''}$${fillDiff.toFixed(2)} (${fillDiffPct >= 0 ? '+' : ''}${fillDiffPct.toFixed(1)}%)</b> ·
+          Whale Spot: $${Number(t.whaleSpot || 0).toFixed(2)}
+        </div>` : ''}
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Entry: ${t.entryDate} ${t.notes ? `· ${t.notes}` : ''}</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="editTrade('${t.id}')">Edit / Mark Price</button>
+          ${t.status === 'open'
+            ? `<button class="btn btn-sm" onclick="closeTrade('${t.id}')">Close</button>`
+            : `<button class="btn btn-sm" onclick="reopenTrade('${t.id}')">Reopen</button>`}
+          <button class="btn btn-sm" style="color:var(--red);" onclick="deleteTrade('${t.id}')">Delete</button>
+        </div>
+      </div>`;
+    } else {
+      // WHEEL CSP / WHEEL CC (credit / premium-kept P/L)
+      const kept = t.premiumCollected - ((t.buybackPrice || 0) * 100 * t.contracts);
+      return `<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><span class="badge badge-sus">${t.kind}</span> <b style="font-size:14px;">${t.ticker} $${t.strike} ${t.cp}</b> exp ${t.expiry} (${dte}d)</div>
+          <span class="badge ${t.status === 'open' ? 'badge-bull' : 'badge-neut'}">${t.status.toUpperCase()}</span>
+        </div>
+        <div style="margin:6px 0;font-size:12px;">
+          Premium Collected: <b class="green">${fmtMoney(t.premiumCollected)}</b> · Capital Req: <b>${fmtMoney(t.capitalRequired)}</b> ·
+          ${t.costBasisIfAssigned ? `Cost Basis if Assigned: <b>$${t.costBasisIfAssigned.toFixed(2)}/sh</b> · ` : ''}
+          Credit P/L Kept: <b class="${kept >= 0 ? 'green' : 'red'}">${fmtMoney(kept)}</b>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Entry: ${t.entryDate} ${t.notes ? `· ${t.notes}` : ''}</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="editTrade('${t.id}')">Edit</button>
+          ${t.status === 'open'
+            ? `<button class="btn btn-sm" onclick="closeTrade('${t.id}')">Close (Buyback)</button>`
+            : `<button class="btn btn-sm" onclick="reopenTrade('${t.id}')">Reopen</button>`}
+          <button class="btn btn-sm" style="color:var(--red);" onclick="deleteTrade('${t.id}')">Delete</button>
+        </div>
+      </div>`;
+    }
+  }).join('') || `<div class="card">No tracked trades yet. Use "Track this trade" on Alerts or Accumulation, "Pin to My Trades" on Wheel, or "+ Add Trade Manually".</div>`;
+}
+
+window.editTrade = async (id) => {
+  const t = APP.myTrades.find(x => x.id === id);
+  if (!t) return;
+  if (t.kind === 'FLOW') {
+    const cur = prompt('Update current option mark price ($):', t.currentPrice);
+    if (cur !== null) t.currentPrice = Number(cur) || t.currentPrice;
+  }
+  const notes = prompt('Update notes:', t.notes || '');
+  if (notes !== null) t.notes = notes;
+  await dbPutMany('my_trades', [t]);
+  renderMyTrades();
+};
+
+window.closeTrade = async (id) => {
+  const t = APP.myTrades.find(x => x.id === id);
+  if (!t) return;
+  if (t.kind === 'FLOW') {
+    const ex = prompt('Exit option price ($):', t.currentPrice);
+    if (ex === null) return;
+    t.exitPrice = Number(ex) || 0;
+  } else {
+    const bb = prompt('Closing buyback price per share ($0 if expired worthless):', '0');
+    if (bb === null) return;
+    t.buybackPrice = Number(bb) || 0;
+  }
+  t.status = 'closed';
+  t.closeDate = new Date().toISOString().slice(0, 10);
+  await dbPutMany('my_trades', [t]);
+  renderMyTrades();
+};
+
+window.reopenTrade = async (id) => {
+  const t = APP.myTrades.find(x => x.id === id);
+  if (!t) return;
+  t.status = 'open';
+  t.closeDate = null;
+  await dbPutMany('my_trades', [t]);
+  renderMyTrades();
+};
+
+window.deleteTrade = async (id) => {
+  APP.myTrades = APP.myTrades.filter(x => x.id !== id);
+  await dbDelete('my_trades', id);
+  renderMyTrades();
+};
+
+// ============================================================================
+// 11. TICKER DETAIL VIEW & LIVE DELAYED CHAIN FETCH
+// ============================================================================
+window.openTickerDetail = async (symbol) => {
+  const mcapFloor = Number(document.getElementById('fMcap').value || 20000000000);
+  const company = APP.universe.find(u => u.symbol === symbol && u.marketCap >= mcapFloor);
+  if (!company) {
+    alert(`Ticker ${symbol} is outside the active market-cap universe.`);
+    return;
+  }
+
+  APP.activeTickerDetail = symbol;
+  switchView('ticker');
+  document.getElementById('tickerDetailTitle').textContent = `${symbol} — ${company.name} (Mkt Cap ${fmtMoney(company.marketCap)})`;
+
+  const tRows = classifyRowsWithTiers(APP.allRows.filter(r => r.ticker === symbol), APP.selectedDay);
+  let totPrem = 0, bullPrem = 0, bearPrem = 0, neutPrem = 0, callPrem = 0, putPrem = 0, buyPrem = 0, sellPrem = 0;
+  const byDay = new Map();
+
+  for (const r of tRows) {
+    totPrem += r.premium;
+    if (r.sentiment === 'BULLISH') bullPrem += r.premium;
+    else if (r.sentiment === 'BEARISH') bearPrem += r.premium;
+    else neutPrem += r.premium;
+    if (r.cp === 'Call') callPrem += r.premium; else putPrem += r.premium;
+    if (r.direction === 'BUY') buyPrem += r.premium; else sellPrem += r.premium;
+
+    if (!byDay.has(r.tradeDate)) {
+      byDay.set(r.tradeDate, { date: r.tradeDate, count: 0, tot: 0, call: 0, put: 0, bull: 0, bear: 0, neut: 0, buy: 0, sell: 0 });
+    }
+    const d = byDay.get(r.tradeDate);
+    d.count++; d.tot += r.premium;
+    if (r.cp === 'Call') d.call += r.premium; else d.put += r.premium;
+    if (r.sentiment === 'BULLISH') d.bull += r.premium;
+    else if (r.sentiment === 'BEARISH') d.bear += r.premium;
+    else d.neut += r.premium;
+    if (r.direction === 'BUY') d.buy += r.premium; else d.sell += r.premium;
+  }
+
+  document.getElementById('tickerOverallRollup').innerHTML = `
+    <div><span style="color:var(--text-muted);font-size:11px;">Historian Orders & Prem</span><br><b>${tRows.length} orders · ${fmtMoney(totPrem)}</b></div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Bull vs Bear (Excl. Mid ${fmtMoney(neutPrem)})</span><br><b class="green">${fmtMoney(bullPrem)}</b> vs <b class="red">${fmtMoney(bearPrem)}</b> · <b>${getDominantLabel(bullPrem, bearPrem)}</b></div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Call vs Put</span><br><b class="green">${fmtMoney(callPrem)}</b> vs <b class="red">${fmtMoney(putPrem)}</b></div>
+    <div><span style="color:var(--text-muted);font-size:11px;">Buy vs Sell (Net ${fmtMoney(buyPrem - sellPrem)})</span><br><b class="green">${fmtMoney(buyPrem)}</b> vs <b class="red">${fmtMoney(sellPrem)}</b></div>
+  `;
+
+  document.getElementById('tickerPerDayTable').innerHTML = `<table class="tape">
+    <thead><tr><th>Date</th><th>Orders</th><th>Total Prem</th><th>Call / Put</th><th>Bull / Bear / Neutral</th><th>Buy / Sell</th><th>Day Dominant (55% Band)</th></tr></thead>
+    <tbody>${[...byDay.values()].sort((a, b) => b.date.localeCompare(a.date)).map(d => {
+      const dir = d.bull + d.bear;
+      const lbl = dir === 0 ? 'None (all Mid)' : ((d.bull / dir) >= 0.55 ? 'Bullish' : ((d.bull / dir) <= 0.45 ? 'Bearish' : 'Balanced'));
+      return `<tr>
+        <td><b>${d.date}</b></td><td>${d.count}</td><td><b>${fmtMoney(d.tot)}</b></td>
+        <td>${fmtMoney(d.call)} / ${fmtMoney(d.put)}</td>
+        <td>${fmtMoney(d.bull)} / ${fmtMoney(d.bear)} / ${fmtMoney(d.neut)}</td>
+        <td>${fmtMoney(d.buy)} / ${fmtMoney(d.sell)}</td>
+        <td><b>${lbl}</b></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+
+  // Auto-load live delayed chain via CORS-permitting public proxy fallback
+  const chainBox = document.getElementById('tickerLiveChain');
+  chainBox.innerHTML = `<div style="color:var(--cyan);padding:10px;">Loading live 15-min delayed options chain for ${symbol}...</div>`;
+  try {
+    const targetUrl = `https://query2.finance.yahoo.com/v7/finance/options/${encodeURIComponent(symbol)}`;
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+    const res = await fetch(proxyUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const result = data?.optionChain?.result?.[0];
+    if (!result) throw new Error('Empty chain response');
+
+    const spot = result.quote?.regularMarketPrice || 0;
+    const asOf = new Date((result.quote?.regularMarketTime || Date.now() / 1000) * 1000).toLocaleString('en-US', { timeZone: 'America/Chicago' }) + ' CT';
+    document.getElementById('tickerHeaderMeta').innerHTML = `Chain as-of Spot: <b>$${spot.toFixed(2)}</b> · Chain as-of: <b>${asOf}</b> (15-min delayed)`;
+
+    const optBlock = result.options?.[0];
+    const expDate = optBlock ? new Date(optBlock.expirationDate * 1000).toISOString().slice(0, 10) : '';
+    const rows = [];
+    if (optBlock) {
+      for (const c of (optBlock.calls || [])) rows.push({ ...c, cp: 'Call', expiry: expDate });
+      for (const p of (optBlock.puts || [])) rows.push({ ...p, cp: 'Put', expiry: expDate });
+    }
+    APP.activeTickerChainData = rows;
+    renderTickerChain('ALL');
+  } catch (err) {
+    chainBox.innerHTML = `<div class="disclaimer-box">Live browser chain fetch failed (${err.message}). <button class="btn btn-sm" onclick="openTickerDetail('${symbol}')">Retry</button></div>`;
+  }
+};
+
+window.renderTickerChain = (filter) => {
+  APP.tickerChainFilter = filter;
+  const rows = APP.activeTickerChainData.filter(r => filter === 'ALL' || r.cp === filter);
+  const chainBox = document.getElementById('tickerLiveChain');
+  if (!rows.length) {
+    chainBox.innerHTML = `<div style="color:var(--text-muted);">No contracts loaded.</div>`;
+    return;
+  }
+  chainBox.innerHTML = `<div class="table-wrap"><table class="tape">
+    <thead><tr><th>Expiry</th><th>Strike</th><th>C/P</th><th>Last</th><th>Bid</th><th>Ask</th><th>Volume</th><th>OI</th><th>Premium</th><th>Vol/OI</th><th>Last Trade (15m Delayed)</th></tr></thead>
+    <tbody>${rows.slice(0, 200).map(c => {
+      const vol = c.volume || 0;
+      const oi = c.openInterest || 0;
+      const last = c.lastPrice || 0;
+      const lt = c.lastTradeDate ? new Date(c.lastTradeDate * 1000).toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit' }) + ' CT' : '—';
+      return `<tr>
+        <td>${c.expiry}</td><td>$${c.strike}</td><td class="${c.cp === 'Call' ? 'green' : 'red'}">${c.cp}</td>
+        <td>$${last.toFixed(2)}</td><td>$${(c.bid || 0).toFixed(2)}</td><td>$${(c.ask || 0).toFixed(2)}</td>
+        <td>${vol}</td><td>${oi}</td><td>${fmtMoney(vol * last * 100)}</td>
+        <td>${(vol / Math.max(1, oi)).toFixed(2)}×</td><td>${lt}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+};
+
+// ============================================================================
+// 12. CSV EXPORT (16 Exact Columns, Active Universe, 250,000 Row Cap)
+// ============================================================================
+function exportCSV(rows, filename) {
+  const mcapFloor = Number(document.getElementById('fMcap').value || 20000000000);
+  const allowed = new Set(APP.universe.filter(u => u.marketCap >= mcapFloor).map(u => u.symbol));
+  const filtered = classifyRowsWithTiers(rows.filter(r => allowed.has(r.ticker)), APP.selectedDay)
+    .sort((a, b) => a.tradeDate.localeCompare(b.tradeDate));
+
+  const capped = filtered.slice(0, 250000);
+  const header = 'Date,Time CT,Ticker,Expiry,Strike,Call/Put,Side,Buy/Sell,Spot,Size,Price,Premium,Type,Vol/OI,Tier,Sentiment';
+  const lines = [header];
+
+  for (const r of capped) {
+    const timeCT = (r.lastTradeTime || r.detectedTime).split(' ')[1] || '';
+    const spotVal = r.spot != null ? Number(r.spot).toFixed(2) : '';
+    const sentTitle = r.sentiment.charAt(0) + r.sentiment.slice(1).toLowerCase();
+    lines.push([
+      r.tradeDate, timeCT, r.ticker, r.expiry, r.strike, r.cp, r.side, r.direction,
+      spotVal, r.size, r.price.toFixed(2), r.premium, r.type, r.volOi.toFixed(2), r.tier, sentTitle
+    ].join(','));
+  }
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+  alert(`Exported ${capped.length.toLocaleString()} rows to ${filename}${filtered.length > 250000 ? ' (capped at oldest 250,000 rows)' : ''}.`);
+}
+
+// ============================================================================
+// 13. LIVE BROWSER ON-DEMAND SCAN (During or After Market Hours)
+// ============================================================================
+async function runBrowserScan() {
+  const btn = document.getElementById('btnBrowserScan');
+  btn.disabled = true;
+  btn.textContent = 'Scanning Priority Tickers...';
+  try {
+    const prio = getComputedPrioritySet().slice(0, 6);
+    const todayCT = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+    const nowTimeCT = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Chicago', hour12: false });
+    const detectedStr = `${todayCT} ${nowTimeCT} CT`;
+    const newRows = [];
+
+    for (const p of prio) {
+      const targetUrl = `https://query2.finance.yahoo.com/v7/finance/options/${encodeURIComponent(p.symbol)}`;
+      const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const result = data?.optionChain?.result?.[0];
+      if (!result?.options?.[0]) continue;
+
+      const spot = result.quote?.regularMarketPrice || 0;
+      const chainEpoch = result.quote?.regularMarketTime || Math.floor(Date.now() / 1000);
+      const chainDay = new Date(chainEpoch * 1000).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+      const chainTime = new Date(chainEpoch * 1000).toLocaleTimeString('en-GB', { timeZone: 'America/Chicago', hour12: false });
+      const opt = result.options[0];
+      const expStr = new Date(opt.expirationDate * 1000).toISOString().slice(0, 10);
+
+      for (const [cp, list] of [['Call', opt.calls || []], ['Put', opt.puts || []]]) {
+        for (const c of list) {
+          const vol = c.volume || 0;
+          const oi = c.openInterest || 0;
+          const last = c.lastPrice || 0;
+          if (vol < 20) continue;
+          const prem = vol * last * 100;
+          const volOi = vol / Math.max(1, oi);
+          if (prem < 100000 && !(volOi >= 0.8 && vol >= 200)) continue;
+
+          const ltEpoch = c.lastTradeDate || chainEpoch;
+          const tradeDate = new Date(ltEpoch * 1000).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+          const ltTime = new Date(ltEpoch * 1000).toLocaleTimeString('en-GB', { timeZone: 'America/Chicago', hour12: false });
+          const rowSpot = (chainDay === tradeDate && spot > 0) ? spot : null;
+          const side = (c.ask > 0 && last >= c.ask - 0.01) ? 'Ask' : ((c.bid > 0 && last <= c.bid + 0.01) ? 'Bid' : 'Mid');
+          const direction = side === 'Bid' ? 'SELL' : 'BUY';
+
+          newRows.push({
+            id: `${c.contractSymbol}-${tradeDate}-${vol}`,
+            contractSymbol: c.contractSymbol,
+            ticker: p.symbol,
+            companyName: APP.universe.find(u => u.symbol === p.symbol)?.name || p.symbol,
+            expiry: expStr,
+            strike: c.strike,
+            cp,
+            side,
+            direction,
+            sentiment: getBadgeSentiment({ cp, direction, side }),
+            spot: rowSpot,
+            size: vol,
+            price: last,
+            premium: Math.round(prem),
+            type: prem >= 500000 ? 'Block' : (volOi >= 1.0 ? 'Unusual' : 'Flow'),
+            cumVol: vol,
+            oi,
+            volOi: Number(volOi.toFixed(2)),
+            lastTradeTime: `${tradeDate} ${ltTime} CT`,
+            chainAsOf: `${chainDay} ${chainTime} CT`,
+            detectedTime: detectedStr,
+            tradeDate
+          });
+        }
+      }
+    }
+
+    if (newRows.length) {
+      await dbPutMany('flow_events', newRows);
+      APP.allRows = await dbGetAll('flow_events');
+      alert(`Live browser scan complete: captured ${newRows.length} qualifying flow rows across ${prio.length} priority tickers.`);
+    } else {
+      alert('Live browser scan finished — no new qualifying rows above baseline.');
+    }
+    renderAll();
+  } catch (err) {
+    alert('Browser scan error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Scan Now (Live Browser)';
+  }
+}
+
+// ============================================================================
+// 14. NAVIGATION, EVENT WIRING & INITIALIZATION
+// ============================================================================
+window.switchView = (viewName) => {
+  document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(`view-${viewName}`).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+
+  if (viewName === 'tape') renderTape();
+  if (viewName === 'rundown') renderRundown();
+  if (viewName === 'wheel') renderWheel();
+  if (viewName === 'alerts') renderAlerts();
+  if (viewName === 'accumulation') renderAccumulation();
+  if (viewName === 'trades') renderMyTrades();
+};
+
+function renderAll() {
+  renderHeaderAndPriority();
+  renderTape();
+}
+
+async function init() {
+  // Load persisted settings & trades from IndexedDB
+  APP.priorityPins = await kvGet('priorityPins', APP.priorityPins);
+  APP.priorityRemoved = await kvGet('priorityRemoved', APP.priorityRemoved);
+  APP.tierSettings = await kvGet('tierSettings', APP.tierSettings);
+  APP.alertSettings = await kvGet('alertSettings', APP.alertSettings);
+  APP.myTrades = await dbGetAll('my_trades');
+
+  // Seed IndexedDB if empty
+  let storedRows = await dbGetAll('flow_events');
+  if (!storedRows.length) {
+    await dbPutMany('flow_events', SEED_ROWS);
+    storedRows = await dbGetAll('flow_events');
+  }
+
+  // Attempt to hydrate from hosted GitHub Actions /data/ files
+  const hosted = await loadHostedGitHubData();
+  if (hosted && hosted.rows.length) {
+    APP.mode = 'Hosted GitHub Actions + Live Browser Hybrid';
+    APP.hostedState = hosted.state;
+    if (hosted.state.universe?.length) APP.universe = hosted.state.universe;
+    const map = new Map(storedRows.map(r => [r.id, r]));
+    hosted.rows.forEach(r => map.set(r.id, r));
+    APP.allRows = [...map.values()];
+  } else {
+    APP.mode = 'Static Browser Mode (90-Day IndexedDB)';
+    APP.allRows = storedRows;
+  }
+
+  // Enforce 90-day rolling window in browser
+  const days = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+  if (days.length) {
+    const latest = days[days.length - 1];
+    const cutoff = new Date(Date.parse(`${latest}T00:00:00Z`) - 89 * 86400000).toISOString().slice(0, 10);
+    APP.allRows = APP.allRows.filter(r => r.tradeDate >= cutoff);
+  }
+
+  // Wire navigation
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+  document.getElementById('btnBackToTape').addEventListener('click', () => switchView('tape'));
+
+  // Wire filters
+  ['fTicker', 'fCP', 'fSentiment', 'fMinPrem', 'fMcap', 'fDteMin', 'fDteMax', 'fMinExpiry', 'fTimeStart', 'fTimeEnd', 'fMonthlyOnly'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => { renderHeaderAndPriority(); renderTape(); });
+  });
+  document.getElementById('fDay').addEventListener('change', (e) => { APP.selectedDay = e.target.value; renderHeaderAndPriority(); renderTape(); });
+
+  document.querySelectorAll('[data-dte]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [min, max] = btn.dataset.dte.split(',');
+      document.getElementById('fDteMin').value = min;
+      document.getElementById('fDteMax').value = max;
+      renderTape();
+    });
+  });
+
+  // CT Window Presets
+  document.getElementById('btnWinToday').addEventListener('click', () => {
+    document.getElementById('fTimeStart').value = `${APP.selectedDay}T00:00`;
+    document.getElementById('fTimeEnd').value = `${APP.selectedDay}T23:59`;
+    renderTape();
+  });
+  document.getElementById('btnWinHour').addEventListener('click', () => {
+    const now = new Date();
+    const hrAgo = new Date(now.getTime() - 3600000);
+    document.getElementById('fTimeStart').value = hrAgo.toLocaleString('sv-SE', { timeZone: 'America/Chicago' }).slice(0, 16);
+    document.getElementById('fTimeEnd').value = now.toLocaleString('sv-SE', { timeZone: 'America/Chicago' }).slice(0, 16);
+    renderTape();
+  });
+  document.getElementById('btnWinOpen').addEventListener('click', () => {
+    document.getElementById('fTimeStart').value = `${APP.selectedDay}T08:30`;
+    document.getElementById('fTimeEnd').value = `${APP.selectedDay}T15:15`;
+    renderTape();
+  });
+  document.getElementById('btnWinClear').addEventListener('click', () => {
+    document.getElementById('fTimeStart').value = '';
+    document.getElementById('fTimeEnd').value = '';
+    renderTape();
+  });
+
+  // Multi-select Tier chips
+  const toggleTier = (t) => {
+    if (APP.selectedTiers.has(t)) APP.selectedTiers.delete(t);
+    else APP.selectedTiers.add(t);
+    renderTape();
+  };
+  document.getElementById('chipGod').addEventListener('click', () => toggleTier('God Flow'));
+  document.getElementById('chipUnusual').addEventListener('click', () => toggleTier('Unusual'));
+  document.getElementById('chipRegular').addEventListener('click', () => toggleTier('Regular'));
+  document.getElementById('btnAllFlow').addEventListener('click', () => { APP.selectedTiers.clear(); renderTape(); });
+
+  document.getElementById('btnToggleTierSettings').addEventListener('click', () => {
+    document.getElementById('tierSettingsPanel').classList.toggle('hidden');
+  });
+  document.getElementById('btnToggleDensity').addEventListener('click', (e) => {
+    APP.compactDensity = !APP.compactDensity;
+    document.getElementById('tapeTable').classList.toggle('compact', APP.compactDensity);
+    e.target.textContent = `Density: ${APP.compactDensity ? 'Compact' : 'Comfortable'}`;
+  });
+  document.getElementById('btnLoadMore').addEventListener('click', () => { APP.pageLimit += 130; renderTape(); });
+
+  // Tier settings inputs
+  const bindTierSetting = (id, key) => {
+    const el = document.getElementById(id);
+    el.value = APP.tierSettings[key];
+    el.addEventListener('input', async () => {
+      APP.tierSettings[key] = Number(el.value);
+      await kvSet('tierSettings', APP.tierSettings);
+      renderTape();
+    });
+  };
+  bindTierSetting('tsUnusualPrem', 'unusualPrem');
+  bindTierSetting('tsUnusualVolOi', 'unusualVolOi');
+  bindTierSetting('tsRepeatWin', 'repeatWindowMin');
+  bindTierSetting('tsRepeatMin', 'repeatMinCount');
+  bindTierSetting('tsGodPrem', 'godPrem');
+  bindTierSetting('tsGodAggPrem', 'godAggPrem');
+  bindTierSetting('tsGodVolOi', 'godVolOi');
+  bindTierSetting('tsGodVolOiPrem', 'godVolOiPrem');
+
+  // Rundown, Wheel, Alerts, Accumulation controls
+  document.getElementById('rundownDaySelect').addEventListener('change', renderRundown);
+  ['wheelKind', 'wheelDeltaMin', 'wheelDeltaMax', 'wheelSort'].forEach(id => {
+    document.getElementById(id).addEventListener('change', renderWheel);
+  });
+  document.getElementById('alertsDaySelect').addEventListener('change', renderAlerts);
+  ['accumDaySelect', 'accumWindowSelect'].forEach(id => {
+    document.getElementById(id).addEventListener('change', renderAccumulation);
+  });
+
+  // Alert settings persistence
+  const bindAlertSetting = (id, key, isBool = false) => {
+    const el = document.getElementById(id);
+    el.value = String(APP.alertSettings[key]);
+    el.addEventListener('change', async () => {
+      APP.alertSettings[key] = isBool ? (el.value === 'true') : Number(el.value);
+      await kvSet('alertSettings', APP.alertSettings);
+      renderAlerts();
+    });
+  };
+  bindAlertSetting('alEnabled', 'enabled', true);
+  bindAlertSetting('alMinPrem', 'minPrem');
+  bindAlertSetting('alMinPrints', 'minPrints');
+  bindAlertSetting('alDteMin', 'dteMin');
+  bindAlertSetting('alDteMax', 'dteMax');
+  bindAlertSetting('alOtmMin', 'otmMin');
+  bindAlertSetting('alOtmMax', 'otmMax');
+  bindAlertSetting('alMinConf', 'minConfidence');
+  bindAlertSetting('alMinVolOi', 'minVolOi');
+
+  // Manual My Trades form
+  document.getElementById('btnShowManualTrade').addEventListener('click', () => {
+    document.getElementById('mtDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('manualTradeForm').classList.remove('hidden');
+  });
+  document.getElementById('btnCancelManualTrade').addEventListener('click', () => {
+    document.getElementById('manualTradeForm').classList.add('hidden');
+  });
+  document.getElementById('btnSaveManualTrade').addEventListener('click', async () => {
+    const kind = document.getElementById('mtKind').value;
+    const ticker = document.getElementById('mtTicker').value.trim().toUpperCase();
+    const strike = Number(document.getElementById('mtStrike').value);
+    const cp = document.getElementById('mtCP').value;
+    const expiry = document.getElementById('mtExpiry').value;
+    const entry = Number(document.getElementById('mtEntry').value);
+    const contracts = Math.max(1, Number(document.getElementById('mtContracts').value) || 1);
+    const entryDate = document.getElementById('mtDate').value || new Date().toISOString().slice(0, 10);
+    const notes = document.getElementById('mtNotes').value;
+    if (!ticker || !strike || !expiry) return alert('Ticker, Strike, and Expiry are required.');
+
+    const trade = kind === 'FLOW' ? {
+      id: 'tr-' + Date.now(), kind, ticker, strike, cp, expiry, direction: 'BUY',
+      myEntryPrice: entry, contracts, entryDate, currentPrice: entry, notes, status: 'open'
+    } : {
+      id: 'wh-' + Date.now(), kind, ticker, strike, cp, expiry, direction: 'SELL',
+      premiumCollected: entry * 100 * contracts, premPerShare: entry,
+      capitalRequired: strike * 100 * contracts,
+      costBasisIfAssigned: kind === 'WHEEL CSP' ? (strike - entry) : null,
+      contracts, entryDate, notes, status: 'open', buybackPrice: 0
+    };
+    APP.myTrades.unshift(trade);
+    await dbPutMany('my_trades', [trade]);
+    document.getElementById('manualTradeForm').classList.add('hidden');
+    renderMyTrades();
+  });
+
+  // CSV Exports
+  document.getElementById('btnExportOldest').addEventListener('click', () => {
+    const ds = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+    const oldest = ds[0] || new Date().toISOString().slice(0, 10);
+    exportCSV(APP.allRows.filter(r => r.tradeDate === oldest), `options-flow-${oldest}.csv`);
+  });
+  document.getElementById('btnExportAll').addEventListener('click', () => {
+    const ds = [...new Set(APP.allRows.map(r => r.tradeDate))].sort();
+    const start = ds[0] || new Date().toISOString().slice(0, 10);
+    const end = ds[ds.length - 1] || start;
+    exportCSV(APP.allRows, `options-flow-historian-${start}-to-${end}.csv`);
+  });
+
+  // Live Browser Scan button
+  document.getElementById('btnBrowserScan').addEventListener('click', runBrowserScan);
+
+  renderAll();
+}
+
+init();
+</script>
+</body>
+</html>
