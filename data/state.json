@@ -1,0 +1,4871 @@
+{
+  "rotationCursor": 125,
+  "marketCapThreshold": 20000000000,
+  "tierSettings": {
+    "unusualPrem": 100000,
+    "unusualVolOi": 1.5,
+    "repeatWindowMin": 15,
+    "repeatMinCount": 2,
+    "godPrem": 1000000,
+    "godAggPrem": 5000000,
+    "godVolOi": 3,
+    "godVolOiPrem": 500000
+  },
+  "alertSettings": {
+    "enabled": true,
+    "minPrem": 2000000,
+    "minPrints": 3,
+    "dteMin": 1,
+    "dteMax": 14,
+    "otmMin": 0,
+    "otmMax": 15,
+    "minConfidence": 90,
+    "minVolOi": 2
+  },
+  "universe": [
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc. Common Stock",
+      "marketCap": 5039252091230
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation Common Stock",
+      "marketCap": 3626327000000
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc. Class A Common Stock",
+      "marketCap": 3585149233200
+    },
+    {
+      "symbol": "GOOG",
+      "name": "Alphabet Inc. Class C Capital Stock",
+      "marketCap": 3538950840000
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation Common Stock",
+      "marketCap": 3468552689403
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc. Common Stock",
+      "marketCap": 2797791405294
+    },
+    {
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Company Ltd.",
+      "marketCap": 1949399733217
+    },
+    {
+      "symbol": "SPCX",
+      "name": "Space Exploration Technologies Corp. Class A Common Stock",
+      "marketCap": 1883557725801
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla Inc. Common Stock",
+      "marketCap": 1678558425559
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom Inc. Common Stock",
+      "marketCap": 1642462827651
+    },
+    {
+      "symbol": "META",
+      "name": "Meta Platforms Inc. Class A Common Stock",
+      "marketCap": 1604066948670
+    },
+    {
+      "symbol": "ANT",
+      "name": "Anthropic PBC Class A Common Stock",
+      "marketCap": 1598651340437
+    },
+    {
+      "symbol": "LLY",
+      "name": "Eli Lilly and Company Common Stock",
+      "marketCap": 1308407004015
+    },
+    {
+      "symbol": "SKHY",
+      "name": "SK hynix Inc. American Depositary Shares",
+      "marketCap": 1024602676625
+    },
+    {
+      "symbol": "WMT",
+      "name": "Walmart Inc. Common Stock",
+      "marketCap": 997806391847
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology Inc. Common Stock",
+      "marketCap": 861795407246
+    },
+    {
+      "symbol": "JPM",
+      "name": "JP Morgan Chase & Co. Common Stock",
+      "marketCap": 852304593866
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices Inc. Common Stock",
+      "marketCap": 812075911488
+    },
+    {
+      "symbol": "V",
+      "name": "Visa Inc.",
+      "marketCap": 775556667527
+    },
+    {
+      "symbol": "XOM",
+      "name": "ExxonMobil Holdings Corporation Common Stock",
+      "marketCap": 658223333564
+    },
+    {
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson Common Stock",
+      "marketCap": 636252103304
+    },
+    {
+      "symbol": "MA",
+      "name": "Mastercard Incorporated Common Stock",
+      "marketCap": 580874097532
+    },
+    {
+      "symbol": "ASML",
+      "name": "ASML Holding N.V. New York Registry Shares",
+      "marketCap": 527683033505
+    },
+    {
+      "symbol": "GOOGM",
+      "name": "Alphabet Inc. Depositary Shares representing a 1/20th Interest in a Share of Series A Mandatory Convertible Preferred Stock",
+      "marketCap": 526674960000
+    },
+    {
+      "symbol": "GOOGN",
+      "name": "Alphabet Inc. Depositary Shares representing a 1/20th Interest in a Share of Series B Mandatory Convertible Preferred Stock",
+      "marketCap": 522740880000
+    },
+    {
+      "symbol": "ABBV",
+      "name": "AbbVie Inc. Common Stock",
+      "marketCap": 504795864667
+    },
+    {
+      "symbol": "COST",
+      "name": "Costco Wholesale Corporation Common Stock",
+      "marketCap": 485439339243
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc. Class A Common Stock",
+      "marketCap": 437757501076
+    },
+    {
+      "symbol": "CSCO",
+      "name": "Cisco Systems Inc. Common Stock (DE)",
+      "marketCap": 430042247911
+    },
+    {
+      "symbol": "CVX",
+      "name": "Chevron Corporation Common Stock",
+      "marketCap": 417337640805
+    },
+    {
+      "symbol": "KO",
+      "name": "Coca-Cola Company (The) Common Stock",
+      "marketCap": 407906379405
+    },
+    {
+      "symbol": "PG",
+      "name": "Procter & Gamble Company (The) Common Stock",
+      "marketCap": 405936539665
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks Inc. Common Stock",
+      "marketCap": 379273265000
+    },
+    {
+      "symbol": "HD",
+      "name": "Home Depot Inc. (The) Common Stock",
+      "marketCap": 354018020191
+    },
+    {
+      "symbol": "MRK",
+      "name": "Merck & Company Inc. Common Stock (new)",
+      "marketCap": 351864517048
+    },
+    {
+      "symbol": "GE",
+      "name": "GE Aerospace Common Stock",
+      "marketCap": 350781643103
+    },
+    {
+      "symbol": "INTC",
+      "name": "Intel Corporation Common Stock",
+      "marketCap": 335323350000
+    },
+    {
+      "symbol": "BAC",
+      "name": "Bank of America Corporation Common Stock",
+      "marketCap": 327690925695
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation Common Stock",
+      "marketCap": 325595892480
+    },
+    {
+      "symbol": "UNH",
+      "name": "UnitedHealth Group Incorporated Common Stock (DE)",
+      "marketCap": 325211406662
+    },
+    {
+      "symbol": "NVS",
+      "name": "Novartis AG Common Stock",
+      "marketCap": 294122499801
+    },
+    {
+      "symbol": "PM",
+      "name": "Philip Morris International Inc Common Stock",
+      "marketCap": 293144157424
+    },
+    {
+      "symbol": "AZN",
+      "name": "AstraZeneca PLC Ordinary Shares",
+      "marketCap": 288854879087
+    },
+    {
+      "symbol": "HSBC",
+      "name": "HSBC Holdings plc. Common Stock",
+      "marketCap": 287576420782
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike Holdings Inc. Class A Common Stock",
+      "marketCap": 279889403173
+    },
+    {
+      "symbol": "RTX",
+      "name": "RTX Corporation Common Stock",
+      "marketCap": 277202077370
+    },
+    {
+      "symbol": "TM",
+      "name": "Toyota Motor Corporation Common Stock",
+      "marketCap": 276175984512
+    },
+    {
+      "symbol": "SHEL",
+      "name": "Shell PLC American Depositary Shares (each representing two (2) Ordinary Shares)",
+      "marketCap": 276059000000
+    },
+    {
+      "symbol": "AMAT",
+      "name": "Applied Materials Inc. Common Stock",
+      "marketCap": 273037200264
+    },
+    {
+      "symbol": "CAT",
+      "name": "Caterpillar Inc. Common Stock",
+      "marketCap": 272813070597
+    },
+    {
+      "symbol": "MS",
+      "name": "Morgan Stanley Common Stock",
+      "marketCap": 271856150000
+    },
+    {
+      "symbol": "TXN",
+      "name": "Texas Instruments Incorporated Common Stock",
+      "marketCap": 269215010500
+    },
+    {
+      "symbol": "LRCX",
+      "name": "Lam Research Corporation Common Stock",
+      "marketCap": 263650031260
+    },
+    {
+      "symbol": "IBM",
+      "name": "International Business Machines Corporation Common Stock",
+      "marketCap": 259757002046
+    },
+    {
+      "symbol": "RY",
+      "name": "Royal Bank Of Canada Common Stock",
+      "marketCap": 259497521525
+    },
+    {
+      "symbol": "AMGN",
+      "name": "Amgen Inc. Common Stock",
+      "marketCap": 258371782313
+    },
+    {
+      "symbol": "TMO",
+      "name": "Thermo Fisher Scientific Inc Common Stock",
+      "marketCap": 257326975485
+    },
+    {
+      "symbol": "ANET",
+      "name": "Arista Networks Inc. Common Stock",
+      "marketCap": 254082843592
+    },
+    {
+      "symbol": "SAP",
+      "name": "SAP  SE ADS",
+      "marketCap": 248354415541
+    },
+    {
+      "symbol": "WFC",
+      "name": "Wells Fargo & Company Common Stock",
+      "marketCap": 243179894180
+    },
+    {
+      "symbol": "GS",
+      "name": "Goldman Sachs Group Inc. (The) Common Stock",
+      "marketCap": 243164775198
+    },
+    {
+      "symbol": "LIN",
+      "name": "Linde plc Ordinary Shares",
+      "marketCap": 242589050499
+    },
+    {
+      "symbol": "DELL",
+      "name": "Dell Technologies Inc. Class C Common Stock",
+      "marketCap": 239145070594
+    },
+    {
+      "symbol": "MUFG",
+      "name": "Mitsubishi UFJ Financial Group Inc. Common Stock",
+      "marketCap": 231666274854
+    },
+    {
+      "symbol": "GEV",
+      "name": "GE Vernova Inc. Common Stock",
+      "marketCap": 222838238792
+    },
+    {
+      "symbol": "DIS",
+      "name": "Walt Disney Company (The) Common Stock",
+      "marketCap": 221915754615
+    },
+    {
+      "symbol": "CCZ",
+      "name": "Comcast Holdings ZONES",
+      "marketCap": 218812300161
+    },
+    {
+      "symbol": "GILD",
+      "name": "Gilead Sciences Inc. Common Stock",
+      "marketCap": 213065367113
+    },
+    {
+      "symbol": "BABA",
+      "name": "Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share",
+      "marketCap": 211361905071
+    },
+    {
+      "symbol": "AXP",
+      "name": "American Express Company Common Stock",
+      "marketCap": 210003480997
+    },
+    {
+      "symbol": "APH",
+      "name": "Amphenol Corporation Common Stock",
+      "marketCap": 202726343535
+    },
+    {
+      "symbol": "KLAC",
+      "name": "KLA Corporation Common Stock",
+      "marketCap": 201333755456
+    },
+    {
+      "symbol": "MCD",
+      "name": "McDonald's Corporation Common Stock",
+      "marketCap": 198389033691
+    },
+    {
+      "symbol": "VZ",
+      "name": "Verizon Communications Inc. Common Stock",
+      "marketCap": 196495407110
+    },
+    {
+      "symbol": "C",
+      "name": "Citigroup Inc. Common Stock",
+      "marketCap": 194668072000
+    },
+    {
+      "symbol": "KOF",
+      "name": "Coca Cola Femsa S.A.B. de C.V.  American Depositary Shares each representing 10 Units (each Unit consists of 3 Series B Shares and 5 Series L Shares)",
+      "marketCap": 192856401698
+    },
+    {
+      "symbol": "BHP",
+      "name": "BHP Group Limited American Depositary Shares (Each representing two Ordinary Shares)",
+      "marketCap": 192741355163
+    },
+    {
+      "symbol": "PEP",
+      "name": "PepsiCo Inc. Common Stock",
+      "marketCap": 192253280635
+    },
+    {
+      "symbol": "ARM",
+      "name": "Arm Holdings plc American Depositary Shares",
+      "marketCap": 191338415415
+    },
+    {
+      "symbol": "TTE",
+      "name": "TotalEnergies SE Ordinary Shares",
+      "marketCap": 190781996142
+    },
+    {
+      "symbol": "WMB",
+      "name": "Williams Companies Inc. (The) Common Stock",
+      "marketCap": 187509965983
+    },
+    {
+      "symbol": "NVO",
+      "name": "Novo Nordisk A/S Common Stock",
+      "marketCap": 184157630327
+    },
+    {
+      "symbol": "WELL",
+      "name": "Welltower Inc. Common Stock",
+      "marketCap": 183776606780
+    },
+    {
+      "symbol": "NEE",
+      "name": "NextEra Energy Inc. Common Stock",
+      "marketCap": 183451360106
+    },
+    {
+      "symbol": "TD",
+      "name": "Toronto Dominion Bank (The) Common Stock",
+      "marketCap": 182555132612
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc. Class A Subordinate Voting Shares",
+      "marketCap": 181309547292
+    },
+    {
+      "symbol": "QCOM",
+      "name": "QUALCOMM Incorporated Common Stock",
+      "marketCap": 180840700000
+    },
+    {
+      "symbol": "DE",
+      "name": "Deere & Company Common Stock",
+      "marketCap": 179511206801
+    },
+    {
+      "symbol": "UNP",
+      "name": "Union Pacific Corporation Common Stock",
+      "marketCap": 179374488070
+    },
+    {
+      "symbol": "TMUS",
+      "name": "T-Mobile US Inc. Common Stock",
+      "marketCap": 178741653631
+    },
+    {
+      "symbol": "BLK",
+      "name": "BlackRock Inc. Common Stock",
+      "marketCap": 178675619268
+    },
+    {
+      "symbol": "ABT",
+      "name": "Abbott Laboratories Common Stock",
+      "marketCap": 176779279214
+    },
+    {
+      "symbol": "ADI",
+      "name": "Analog Devices Inc. Common Stock",
+      "marketCap": 176466496593
+    },
+    {
+      "symbol": "SAN",
+      "name": "Banco Santander S.A. Sponsored ADR (Spain)",
+      "marketCap": 168485606183
+    },
+    {
+      "symbol": "ACN",
+      "name": "Accenture plc Class A Ordinary Shares (Ireland)",
+      "marketCap": 166906527146
+    },
+    {
+      "symbol": "COP",
+      "name": "ConocoPhillips Common Stock",
+      "marketCap": 162582893688
+    },
+    {
+      "symbol": "PFE",
+      "name": "Pfizer Inc. Common Stock",
+      "marketCap": 161334359913
+    },
+    {
+      "symbol": "DHR",
+      "name": "Danaher Corporation Common Stock",
+      "marketCap": 160651261605
+    },
+    {
+      "symbol": "SCHW",
+      "name": "Charles Schwab Corporation (The) Common Stock",
+      "marketCap": 156220957380
+    },
+    {
+      "symbol": "SONY",
+      "name": "Sony Group Corporation American Depositary Shares",
+      "marketCap": 155714747951
+    },
+    {
+      "symbol": "BUD",
+      "name": "Anheuser-Busch Inbev SA Sponsored ADR (Belgium)",
+      "marketCap": 154713838086
+    },
+    {
+      "symbol": "T",
+      "name": "AT&T Inc.",
+      "marketCap": 154096829780
+    },
+    {
+      "symbol": "TJX",
+      "name": "TJX Companies Inc. (The) Common Stock",
+      "marketCap": 150543154770
+    },
+    {
+      "symbol": "SMFG",
+      "name": "Sumitomo Mitsui Financial Group Inc Unsponsored American Depositary Shares (Japan)",
+      "marketCap": 150517248812
+    },
+    {
+      "symbol": "CRM",
+      "name": "Salesforce Inc. Common Stock",
+      "marketCap": 145516760000
+    },
+    {
+      "symbol": "ISRG",
+      "name": "Intuitive Surgical Inc. Common Stock",
+      "marketCap": 145250650716
+    },
+    {
+      "symbol": "HDB",
+      "name": "HDFC Bank Limited Common Stock",
+      "marketCap": 143517504045
+    },
+    {
+      "symbol": "CB",
+      "name": "Chubb Limited  Common Stock",
+      "marketCap": 142859421106
+    },
+    {
+      "symbol": "LMT",
+      "name": "Lockheed Martin Corporation Common Stock",
+      "marketCap": 142825548819
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology Inc. Common Stock",
+      "marketCap": 141784136987
+    },
+    {
+      "symbol": "UL",
+      "name": "Unilever PLC American Depositary Shares (each representing One Ordinary Share)",
+      "marketCap": 141743967598
+    },
+    {
+      "symbol": "UBS",
+      "name": "UBS Group AG Registered Ordinary Shares",
+      "marketCap": 138770107606
+    },
+    {
+      "symbol": "ETN",
+      "name": "Eaton Corporation PLC Ordinary Shares",
+      "marketCap": 138319597500
+    },
+    {
+      "symbol": "BA",
+      "name": "Boeing Company (The) Common Stock",
+      "marketCap": 137513838088
+    },
+    {
+      "symbol": "BBVA",
+      "name": "Banco Bilbao Vizcaya Argentaria S.A. Common Stock",
+      "marketCap": 135625175351
+    },
+    {
+      "symbol": "VRTX",
+      "name": "Vertex Pharmaceuticals Incorporated Common Stock",
+      "marketCap": 135074731200
+    },
+    {
+      "symbol": "NET",
+      "name": "Cloudflare Inc. Class A Common Stock",
+      "marketCap": 133916850003
+    },
+    {
+      "symbol": "SPGI",
+      "name": "S&P Global Inc. Common Stock",
+      "marketCap": 133617809000
+    },
+    {
+      "symbol": "LOW",
+      "name": "Lowe's Companies Inc. Common Stock",
+      "marketCap": 133574287841
+    },
+    {
+      "symbol": "STX",
+      "name": "Seagate Technology Holdings PLC Ordinary Shares (Ireland)",
+      "marketCap": 133549470772
+    },
+    {
+      "symbol": "UBER",
+      "name": "Uber Technologies Inc. Common Stock",
+      "marketCap": 133427829384
+    },
+    {
+      "symbol": "SPOT",
+      "name": "Spotify Technology S.A. Ordinary Shares",
+      "marketCap": 132849187935
+    },
+    {
+      "symbol": "APP",
+      "name": "Applovin Corporation Class A Common Stock",
+      "marketCap": 132807137737
+    },
+    {
+      "symbol": "PGR",
+      "name": "Progressive Corporation (The) Common Stock",
+      "marketCap": 132274178174
+    },
+    {
+      "symbol": "SNY",
+      "name": "Sanofi ADS",
+      "marketCap": 132039565955
+    },
+    {
+      "symbol": "IBN",
+      "name": "ICICI Bank Limited Common Stock",
+      "marketCap": 131173262282
+    },
+    {
+      "symbol": "SNDK",
+      "name": "Sandisk Corporation Common Stock",
+      "marketCap": 129558865112
+    },
+    {
+      "symbol": "BTI",
+      "name": "British American Tobacco  Industries p.l.c. Common Stock ADR",
+      "marketCap": 129511996622
+    },
+    {
+      "symbol": "METAM",
+      "name": "Meta Platforms Inc. Depositary Shares representing a 1/20th Interest in a Share of Series A Mandatory Convertible Preferred Stock",
+      "marketCap": 129256338958
+    },
+    {
+      "symbol": "BMY",
+      "name": "Bristol-Myers Squibb Company Common Stock",
+      "marketCap": 129022697653
+    },
+    {
+      "symbol": "TBB",
+      "name": "AT&T Inc. 5.350% Global Notes due 2066",
+      "marketCap": 128778442495
+    },
+    {
+      "symbol": "SCCO",
+      "name": "Southern Copper Corporation Common Stock",
+      "marketCap": 128559705681
+    },
+    {
+      "symbol": "MO",
+      "name": "Altria Group Inc.",
+      "marketCap": 128250986147
+    },
+    {
+      "symbol": "MFG",
+      "name": "Mizuho Financial Group Inc. Sponosred ADR (Japan)",
+      "marketCap": 126235323716
+    },
+    {
+      "symbol": "SBUX",
+      "name": "Starbucks Corporation Common Stock",
+      "marketCap": 124692737000
+    },
+    {
+      "symbol": "ADP",
+      "name": "Automatic Data Processing Inc. Common Stock",
+      "marketCap": 124436068155
+    },
+    {
+      "symbol": "WDC",
+      "name": "Western Digital Corporation Common Stock",
+      "marketCap": 123444327651
+    },
+    {
+      "symbol": "MCK",
+      "name": "McKesson Corporation Common Stock",
+      "marketCap": 121757134154
+    },
+    {
+      "symbol": "PLD",
+      "name": "Prologis Inc. Common Stock",
+      "marketCap": 121613385785
+    },
+    {
+      "symbol": "PDD",
+      "name": "PDD Holdings Inc. American Depositary Shares",
+      "marketCap": 121444186138
+    },
+    {
+      "symbol": "PH",
+      "name": "Parker-Hannifin Corporation Common Stock",
+      "marketCap": 121137660246
+    },
+    {
+      "symbol": "FTNT",
+      "name": "Fortinet Inc. Common Stock",
+      "marketCap": 120830364005
+    },
+    {
+      "symbol": "SYK",
+      "name": "Stryker Corporation Common Stock",
+      "marketCap": 119361857394
+    },
+    {
+      "symbol": "BP",
+      "name": "BP p.l.c. Common Stock",
+      "marketCap": 115424551380
+    },
+    {
+      "symbol": "NEM",
+      "name": "Newmont Corporation",
+      "marketCap": 115208489746
+    },
+    {
+      "symbol": "MDT",
+      "name": "Medtronic plc. Ordinary Shares",
+      "marketCap": 113993447783
+    },
+    {
+      "symbol": "CME",
+      "name": "CME Group Inc. Class A Common Stock",
+      "marketCap": 113503617058
+    },
+    {
+      "symbol": "SO",
+      "name": "Southern Company (The) Common Stock",
+      "marketCap": 111908770107
+    },
+    {
+      "symbol": "BMO",
+      "name": "Bank Of Montreal Common Stock",
+      "marketCap": 111471201929
+    },
+    {
+      "symbol": "BKNG",
+      "name": "Booking Holdings Inc. Common Stock",
+      "marketCap": 110008289935
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International Class A Common Stock",
+      "marketCap": 109156113888
+    },
+    {
+      "symbol": "CVS",
+      "name": "CVS Health Corporation Common Stock",
+      "marketCap": 109151942978
+    },
+    {
+      "symbol": "ENB",
+      "name": "Enbridge Inc Common Stock",
+      "marketCap": 108011916744
+    },
+    {
+      "symbol": "COF",
+      "name": "Capital One Financial Corporation Common Stock",
+      "marketCap": 107969185632
+    },
+    {
+      "symbol": "ABNB",
+      "name": "Airbnb Inc. Class A Common Stock",
+      "marketCap": 107038437449
+    },
+    {
+      "symbol": "PBR",
+      "name": "Petroleo Brasileiro S.A. Petrobras ADS",
+      "marketCap": 106170936127
+    },
+    {
+      "symbol": "GSK",
+      "name": "GSK plc American Depositary Shares (Each representing two Ordinary Shares)",
+      "marketCap": 103886160797
+    },
+    {
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals Inc. Common Stock",
+      "marketCap": 103581306738
+    },
+    {
+      "symbol": "GLW",
+      "name": "Corning Incorporated Common Stock",
+      "marketCap": 103062335327
+    },
+    {
+      "symbol": "PWR",
+      "name": "Quanta Services Inc. Common Stock",
+      "marketCap": 102437857028
+    },
+    {
+      "symbol": "DUK",
+      "name": "Duke Energy Corporation (Holding Company) Common Stock",
+      "marketCap": 102422481894
+    },
+    {
+      "symbol": "MPC",
+      "name": "Marathon Petroleum Corporation Common Stock",
+      "marketCap": 102252887431
+    },
+    {
+      "symbol": "BNS",
+      "name": "Bank Nova Scotia Halifax Pfd 3 Ordinary Shares",
+      "marketCap": 101706216564
+    },
+    {
+      "symbol": "MRSH",
+      "name": "Marsh Common Stock",
+      "marketCap": 101536574244
+    },
+    {
+      "symbol": "UPS",
+      "name": "United Parcel Service Inc. Common Stock",
+      "marketCap": 101410002205
+    },
+    {
+      "symbol": "GD",
+      "name": "General Dynamics Corporation Common Stock",
+      "marketCap": 101104200722
+    },
+    {
+      "symbol": "RIO",
+      "name": "Rio Tinto Plc Common Stock",
+      "marketCap": 100721734051
+    },
+    {
+      "symbol": "EQIX",
+      "name": "Equinix Inc. Common Stock REIT",
+      "marketCap": 100629544312
+    },
+    {
+      "symbol": "SNOW",
+      "name": "Snowflake Inc. Common Stock",
+      "marketCap": 100068192000
+    },
+    {
+      "symbol": "BNY",
+      "name": "The Bank of New York Mellon Corporation Common Stock",
+      "marketCap": 99575518550
+    },
+    {
+      "symbol": "EQNR",
+      "name": "Equinor ASA",
+      "marketCap": 99560792415
+    },
+    {
+      "symbol": "MRNA",
+      "name": "Moderna Inc. Common Stock",
+      "marketCap": 99544852270
+    },
+    {
+      "symbol": "VLO",
+      "name": "Valero Energy Corporation Common Stock",
+      "marketCap": 99525475828
+    },
+    {
+      "symbol": "ICE",
+      "name": "Intercontinental Exchange Inc. Common Stock",
+      "marketCap": 98722338480
+    },
+    {
+      "symbol": "MMM",
+      "name": "3M Company Common Stock",
+      "marketCap": 98713434169
+    },
+    {
+      "symbol": "CM",
+      "name": "Canadian Imperial Bank of Commerce Common Stock",
+      "marketCap": 98049340415
+    },
+    {
+      "symbol": "PSX",
+      "name": "Phillips 66 Common Stock",
+      "marketCap": 98009581676
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX Corporation Common Stock",
+      "marketCap": 97110217703
+    },
+    {
+      "symbol": "HCA",
+      "name": "HCA Healthcare Inc. Common Stock",
+      "marketCap": 96501023763
+    },
+    {
+      "symbol": "CNQ",
+      "name": "Canadian Natural Resources Limited Common Stock",
+      "marketCap": 96262359440
+    },
+    {
+      "symbol": "WM",
+      "name": "Waste Management Inc. Common Stock",
+      "marketCap": 96259460465
+    },
+    {
+      "symbol": "TT",
+      "name": "Trane Technologies plc",
+      "marketCap": 94853916382
+    },
+    {
+      "symbol": "RACE",
+      "name": "Ferrari N.V. Common Shares",
+      "marketCap": 93666712523
+    },
+    {
+      "symbol": "MSI",
+      "name": "Motorola Solutions Inc. Common Stock",
+      "marketCap": 93481463015
+    },
+    {
+      "symbol": "BX",
+      "name": "Blackstone Inc. Common Stock",
+      "marketCap": 93175855074
+    },
+    {
+      "symbol": "EMR",
+      "name": "Emerson Electric Company Common Stock",
+      "marketCap": 92976728000
+    },
+    {
+      "symbol": "CEG",
+      "name": "Constellation Energy Corporation Common Stock",
+      "marketCap": 92645324719
+    },
+    {
+      "symbol": "HWM",
+      "name": "Howmet Aerospace Inc. Common Stock",
+      "marketCap": 92036532108
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow Inc. Common Stock",
+      "marketCap": 91074120000
+    },
+    {
+      "symbol": "AEM",
+      "name": "Agnico Eagle Mines Limited Common Stock",
+      "marketCap": 90391710803
+    },
+    {
+      "symbol": "RCL",
+      "name": "Royal Caribbean Cruises Ltd. Common Stock",
+      "marketCap": 89113288082
+    },
+    {
+      "symbol": "USB",
+      "name": "U.S. Bancorp Common Stock",
+      "marketCap": 88732201540
+    },
+    {
+      "symbol": "JCI",
+      "name": "Johnson Controls International plc Ordinary Share",
+      "marketCap": 88628494016
+    },
+    {
+      "symbol": "BAM",
+      "name": "Brookfield Asset Management Inc Class A Limited Voting Shares",
+      "marketCap": 88514462667
+    },
+    {
+      "symbol": "CMCSA",
+      "name": "Comcast Corporation Class A Common Stock",
+      "marketCap": 88420057742
+    },
+    {
+      "symbol": "ECL",
+      "name": "Ecolab Inc. Common Stock",
+      "marketCap": 87634964101
+    },
+    {
+      "symbol": "ING",
+      "name": "ING Group N.V. Common Stock",
+      "marketCap": 87508496293
+    },
+    {
+      "symbol": "SHW",
+      "name": "Sherwin-Williams Company (The) Common Stock",
+      "marketCap": 87097331717
+    },
+    {
+      "symbol": "CTAS",
+      "name": "Cintas Corporation Common Stock",
+      "marketCap": 86745024817
+    },
+    {
+      "symbol": "KKR",
+      "name": "KKR & Co. Inc. Common Stock",
+      "marketCap": 86314499915
+    },
+    {
+      "symbol": "MNST",
+      "name": "Monster Beverage Corporation",
+      "marketCap": 85680296826
+    },
+    {
+      "symbol": "PNC",
+      "name": "PNC Financial Services Group Inc. (The) Common Stock",
+      "marketCap": 85053334009
+    },
+    {
+      "symbol": "E",
+      "name": "ENI S.p.A. Common Stock",
+      "marketCap": 84828920561
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc. Common Stock",
+      "marketCap": 84763868000
+    },
+    {
+      "symbol": "AMT",
+      "name": "American Tower Corporation (REIT) Common Stock",
+      "marketCap": 84326127206
+    },
+    {
+      "symbol": "MDLZ",
+      "name": "Mondelez International Inc. Class A Common Stock",
+      "marketCap": 84114960285
+    },
+    {
+      "symbol": "CDNS",
+      "name": "Cadence Design Systems Inc. Common Stock",
+      "marketCap": 84031312540
+    },
+    {
+      "symbol": "ELV",
+      "name": "Elevance Health Inc. Common Stock",
+      "marketCap": 83732460557
+    },
+    {
+      "symbol": "MCO",
+      "name": "Moody's Corporation Common Stock",
+      "marketCap": 83488148000
+    },
+    {
+      "symbol": "CP",
+      "name": "Canadian Pacific Kansas City Limited Common Shares",
+      "marketCap": 83451168398
+    },
+    {
+      "symbol": "NOC",
+      "name": "Northrop Grumman Corporation Common Stock",
+      "marketCap": 83219246689
+    },
+    {
+      "symbol": "NGG",
+      "name": "National Grid Transco PLC National Grid PLC (NEW) American Depositary Shares",
+      "marketCap": 83095745005
+    },
+    {
+      "symbol": "TRV",
+      "name": "The Travelers Companies Inc. Common Stock",
+      "marketCap": 82441717544
+    },
+    {
+      "symbol": "HLT",
+      "name": "Hilton Worldwide Holdings Inc. Common Stock",
+      "marketCap": 82081856560
+    },
+    {
+      "symbol": "SNPS",
+      "name": "Synopsys Inc. Common Stock",
+      "marketCap": 81621880264
+    },
+    {
+      "symbol": "ITW",
+      "name": "Illinois Tool Works Inc. Common Stock",
+      "marketCap": 81205887000
+    },
+    {
+      "symbol": "TGT",
+      "name": "Target Corporation Common Stock",
+      "marketCap": 79646397093
+    },
+    {
+      "symbol": "EPD",
+      "name": "Enterprise Products Partners L.P. Common Stock",
+      "marketCap": 79557153212
+    },
+    {
+      "symbol": "ASX",
+      "name": "ASE Technology Holding Co. Ltd. American Depositary Shares (each representing Two Common Shares)",
+      "marketCap": 79444614369
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv Holdings LLC Class A Common Stock",
+      "marketCap": 79158796047
+    },
+    {
+      "symbol": "ITUB",
+      "name": "Itau Unibanco Banco Holding SA American Depositary Shares (Each repstg 500 Preferred shares)",
+      "marketCap": 78676711685
+    },
+    {
+      "symbol": "CVNA",
+      "name": "Carvana Co. Class A Common Stock",
+      "marketCap": 78375668544
+    },
+    {
+      "symbol": "CL",
+      "name": "Colgate-Palmolive Company Common Stock",
+      "marketCap": 78259924505
+    },
+    {
+      "symbol": "SU",
+      "name": "Suncor Energy  Inc. Common Stock",
+      "marketCap": 78081783535
+    },
+    {
+      "symbol": "EOG",
+      "name": "EOG Resources Inc. Common Stock",
+      "marketCap": 77643012544
+    },
+    {
+      "symbol": "CNI",
+      "name": "Canadian National Railway Company Common Stock",
+      "marketCap": 77241360000
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan Inc. Common Stock",
+      "marketCap": 77235432030
+    },
+    {
+      "symbol": "DASH",
+      "name": "DoorDash Inc. Class A Common Stock",
+      "marketCap": 76125827156
+    },
+    {
+      "symbol": "FDX",
+      "name": "FedEx Corporation Common Stock",
+      "marketCap": 76077317829
+    },
+    {
+      "symbol": "NSC",
+      "name": "Norfolk Southern Corporation Common Stock",
+      "marketCap": 75931670702
+    },
+    {
+      "symbol": "MELI",
+      "name": "MercadoLibre Inc. Common Stock",
+      "marketCap": 75863201481
+    },
+    {
+      "symbol": "RSG",
+      "name": "Republic Services Inc. Common Stock",
+      "marketCap": 75319107808
+    },
+    {
+      "symbol": "HON",
+      "name": "Honeywell International Inc. Common Stock",
+      "marketCap": 75309176321
+    },
+    {
+      "symbol": "SPG",
+      "name": "Simon Property Group Inc. Common Stock",
+      "marketCap": 74348731848
+    },
+    {
+      "symbol": "ARGX",
+      "name": "argenx SE American Depositary Shares",
+      "marketCap": 74160806758
+    },
+    {
+      "symbol": "AMX",
+      "name": "America Movil S.A.B. de C.V. American Depositary Shares (each representing the right to receive twenty (20) Series B Shares",
+      "marketCap": 74009752500
+    },
+    {
+      "symbol": "AJG",
+      "name": "Arthur J. Gallagher & Co. Common Stock",
+      "marketCap": 73781664000
+    },
+    {
+      "symbol": "KMI",
+      "name": "Kinder Morgan Inc. Common Stock",
+      "marketCap": 73759651232
+    },
+    {
+      "symbol": "APO",
+      "name": "Apollo Global Management Inc. (New) Common Stock",
+      "marketCap": 73361248562
+    },
+    {
+      "symbol": "ORLY",
+      "name": "O'Reilly Automotive Inc. Common Stock",
+      "marketCap": 72866127393
+    },
+    {
+      "symbol": "SLB",
+      "name": "SLB Limited Common Shares",
+      "marketCap": 72546855479
+    },
+    {
+      "symbol": "URI",
+      "name": "United Rentals Inc. Common Stock",
+      "marketCap": 72389624069
+    },
+    {
+      "symbol": "BCS",
+      "name": "Barclays PLC Common Stock",
+      "marketCap": 72329778279
+    },
+    {
+      "symbol": "NXPI",
+      "name": "NXP Semiconductors N.V. Common Stock",
+      "marketCap": 72316522787
+    },
+    {
+      "symbol": "APD",
+      "name": "Air Products and Chemicals Inc. Common Stock",
+      "marketCap": 72052452482
+    },
+    {
+      "symbol": "INTU",
+      "name": "Intuit Inc. Common Stock",
+      "marketCap": 71973129150
+    },
+    {
+      "symbol": "TAK",
+      "name": "Takeda Pharmaceutical Company Limited American Depositary Shares (each representing 1/2 of a share of Common Stock)",
+      "marketCap": 71586279594
+    },
+    {
+      "symbol": "MPWR",
+      "name": "Monolithic Power Systems Inc. Common Stock",
+      "marketCap": 71131541760
+    },
+    {
+      "symbol": "AON",
+      "name": "Aon plc Class A Ordinary Shares (Ireland)",
+      "marketCap": 71006885235
+    },
+    {
+      "symbol": "AEP",
+      "name": "American Electric Power Company Inc. Common Stock",
+      "marketCap": 70962671326
+    },
+    {
+      "symbol": "CI",
+      "name": "The Cigna Group Common Stock",
+      "marketCap": 70934889421
+    },
+    {
+      "symbol": "RELX",
+      "name": "RELX PLC PLC American Depositary Shares (Each representing One Ordinary Share)",
+      "marketCap": 70435424421
+    },
+    {
+      "symbol": "MFC",
+      "name": "Manulife Financial Corporation Common Stock",
+      "marketCap": 70125693425
+    },
+    {
+      "symbol": "LYG",
+      "name": "Lloyds Banking Group Plc American Depositary Shares",
+      "marketCap": 69691155857
+    },
+    {
+      "symbol": "DDOG",
+      "name": "Datadog Inc. Class A Common Stock",
+      "marketCap": 68821929928
+    },
+    {
+      "symbol": "GM",
+      "name": "General Motors Company Common Stock",
+      "marketCap": 68791455446
+    },
+    {
+      "symbol": "BRKRP",
+      "name": "Bruker Corporation 6.375% Mandatory Convertible Preferred Stock Series A",
+      "marketCap": 67930916848
+    },
+    {
+      "symbol": "GWW",
+      "name": "W.W. Grainger Inc. Common Stock",
+      "marketCap": 67856639385
+    },
+    {
+      "symbol": "KMB",
+      "name": "Kimberly-Clark Corporation Common Stock",
+      "marketCap": 67252677661
+    },
+    {
+      "symbol": "BE",
+      "name": "Bloom Energy Corporation Class A Common Stock",
+      "marketCap": 67208678543
+    },
+    {
+      "symbol": "COR",
+      "name": "Cencora Inc. Common Stock",
+      "marketCap": 67065084044
+    },
+    {
+      "symbol": "TRP",
+      "name": "TC Energy Corporation Common Stock",
+      "marketCap": 66670000000
+    },
+    {
+      "symbol": "TDG",
+      "name": "Transdigm Group Incorporated Common Stock",
+      "marketCap": 66507343097
+    },
+    {
+      "symbol": "NTES",
+      "name": "NetEase Inc. American Depositary Shares",
+      "marketCap": 66116452959
+    },
+    {
+      "symbol": "LNG",
+      "name": "Cheniere Energy Inc. Common Stock",
+      "marketCap": 66080386570
+    },
+    {
+      "symbol": "ROST",
+      "name": "Ross Stores Inc. Common Stock",
+      "marketCap": 66056514086
+    },
+    {
+      "symbol": "HOOD",
+      "name": "Robinhood Markets Inc. Class A Common Stock",
+      "marketCap": 65942976215
+    },
+    {
+      "symbol": "ALL",
+      "name": "Allstate Corporation (The) Common Stock",
+      "marketCap": 65074268458
+    },
+    {
+      "symbol": "TRGP",
+      "name": "Targa Resources Inc. Common Stock",
+      "marketCap": 65033466274
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty Trust Inc. Common Stock",
+      "marketCap": 64792078906
+    },
+    {
+      "symbol": "CRH",
+      "name": "CRH PLC Ordinary Shares",
+      "marketCap": 64161505934
+    },
+    {
+      "symbol": "BSX",
+      "name": "Boston Scientific Corporation Common Stock",
+      "marketCap": 63943511189
+    },
+    {
+      "symbol": "HPE",
+      "name": "Hewlett Packard Enterprise Company Common Stock",
+      "marketCap": 63738221364
+    },
+    {
+      "symbol": "DEO",
+      "name": "Diageo plc Common Stock",
+      "marketCap": 63357864087
+    },
+    {
+      "symbol": "CMI",
+      "name": "Cummins Inc. Common Stock",
+      "marketCap": 62588393795
+    },
+    {
+      "symbol": "PSA",
+      "name": "Public Storage Common Stock",
+      "marketCap": 62575739505
+    },
+    {
+      "symbol": "MET",
+      "name": "MetLife Inc. Common Stock",
+      "marketCap": 62523708807
+    },
+    {
+      "symbol": "DB",
+      "name": "Deutsche Bank AG Common Stock",
+      "marketCap": 62332140000
+    },
+    {
+      "symbol": "WPM",
+      "name": "Wheaton Precious Metals Corp Common Shares (Canada)",
+      "marketCap": 62110342058
+    },
+    {
+      "symbol": "TEL",
+      "name": "TE Connectivity plc Ordinary Shares",
+      "marketCap": 62056587221
+    },
+    {
+      "symbol": "CAH",
+      "name": "Cardinal Health Inc. Common Stock",
+      "marketCap": 61980449722
+    },
+    {
+      "symbol": "NDAQ",
+      "name": "Nasdaq Inc. Common Stock",
+      "marketCap": 61911644502
+    },
+    {
+      "symbol": "FAST",
+      "name": "Fastenal Company Common Stock",
+      "marketCap": 61518305787
+    },
+    {
+      "symbol": "D",
+      "name": "Dominion Energy Inc. Common Stock",
+      "marketCap": 61428894888
+    },
+    {
+      "symbol": "AFL",
+      "name": "AFLAC Incorporated Common Stock",
+      "marketCap": 61059241557
+    },
+    {
+      "symbol": "EW",
+      "name": "Edwards Lifesciences Corporation Common Stock",
+      "marketCap": 60352000000
+    },
+    {
+      "symbol": "B",
+      "name": "Barrick Mining Corporation Common Shares",
+      "marketCap": 60332698001
+    },
+    {
+      "symbol": "NWG",
+      "name": "NatWest Group plc American Depositary Shares (each representing two (2) Ordinary Shares)",
+      "marketCap": 59947290576
+    },
+    {
+      "symbol": "PCAR",
+      "name": "PACCAR Inc. Common Stock",
+      "marketCap": 59563547870
+    },
+    {
+      "symbol": "NUE",
+      "name": "Nucor Corporation Common Stock",
+      "marketCap": 59133325250
+    },
+    {
+      "symbol": "NU",
+      "name": "Nu Holdings Ltd. Class A Ordinary Shares",
+      "marketCap": 59044991365
+    },
+    {
+      "symbol": "BMNP",
+      "name": "BitMine Immersion Technologies Inc. 9.5% Series A Perpetual Preferred Stock",
+      "marketCap": 58742312239
+    },
+    {
+      "symbol": "IMO",
+      "name": "Imperial Oil Limited Common Stock",
+      "marketCap": 58524742710
+    },
+    {
+      "symbol": "BDX",
+      "name": "Becton Dickinson and Company Common Stock",
+      "marketCap": 58322355045
+    },
+    {
+      "symbol": "SOMN",
+      "name": "Southern Company (The) 2025 Series A Corporate Units",
+      "marketCap": 57735704428
+    },
+    {
+      "symbol": "MPLX",
+      "name": "MPLX LP Common Units Representing Limited Partner Interests",
+      "marketCap": 57681759601
+    },
+    {
+      "symbol": "OKE",
+      "name": "ONEOK Inc. Common Stock",
+      "marketCap": 57144027610
+    },
+    {
+      "symbol": "O",
+      "name": "Realty Income Corporation Common Stock",
+      "marketCap": 56684179046
+    },
+    {
+      "symbol": "IDXX",
+      "name": "IDEXX Laboratories Inc. Common Stock",
+      "marketCap": 56129698774
+    },
+    {
+      "symbol": "AME",
+      "name": "AMETEK Inc.",
+      "marketCap": 55724273514
+    },
+    {
+      "symbol": "GRMN",
+      "name": "Garmin Ltd. Common Stock (Switzerland)",
+      "marketCap": 55700502840
+    },
+    {
+      "symbol": "LITE",
+      "name": "Lumentum Holdings Inc. Common Stock",
+      "marketCap": 55645357000
+    },
+    {
+      "symbol": "TFC",
+      "name": "Truist Financial Corporation Common Stock",
+      "marketCap": 55591884991
+    },
+    {
+      "symbol": "DAL",
+      "name": "Delta Air Lines Inc. Common Stock",
+      "marketCap": 55258060796
+    },
+    {
+      "symbol": "OXY",
+      "name": "Occidental Petroleum Corporation Common Stock",
+      "marketCap": 55004209922
+    },
+    {
+      "symbol": "HONA",
+      "name": "Honeywell Aerospace Inc. Common Stock",
+      "marketCap": 54608733751
+    },
+    {
+      "symbol": "NKE",
+      "name": "Nike Inc. Common Stock",
+      "marketCap": 53545383285
+    },
+    {
+      "symbol": "SRE",
+      "name": "DBA Sempra Common Stock",
+      "marketCap": 53506982544
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent Corp. Common Stock",
+      "marketCap": 53226110711
+    },
+    {
+      "symbol": "CCEP",
+      "name": "Coca-Cola Europacific Partners plc Ordinary Shares",
+      "marketCap": 53043669386
+    },
+    {
+      "symbol": "XEL",
+      "name": "Xcel Energy Inc. Common Stock",
+      "marketCap": 52884035771
+    },
+    {
+      "symbol": "ETR",
+      "name": "Entergy Corporation Common Stock",
+      "marketCap": 52623100836
+    },
+    {
+      "symbol": "INFY",
+      "name": "Infosys Limited American Depositary Shares",
+      "marketCap": 52083663568
+    },
+    {
+      "symbol": "HUM",
+      "name": "Humana Inc. Common Stock",
+      "marketCap": 51840165798
+    },
+    {
+      "symbol": "CVE",
+      "name": "Cenovus Energy Inc Common Stock",
+      "marketCap": 51635632725
+    },
+    {
+      "symbol": "KEYS",
+      "name": "Keysight Technologies Inc. Common Stock",
+      "marketCap": 51611396894
+    },
+    {
+      "symbol": "HEI",
+      "name": "Heico Corporation Common Stock",
+      "marketCap": 51267208876
+    },
+    {
+      "symbol": "A",
+      "name": "Agilent Technologies Inc. Common Stock",
+      "marketCap": 51226472772
+    },
+    {
+      "symbol": "AZO",
+      "name": "AutoZone Inc. Common Stock",
+      "marketCap": 50785934441
+    },
+    {
+      "symbol": "VMRK",
+      "name": "Vivmark Residential Common Shares of Beneficial Interest",
+      "marketCap": 50702816785
+    },
+    {
+      "symbol": "FANG",
+      "name": "Diamondback Energy Inc. Common Stock",
+      "marketCap": 50691296569
+    },
+    {
+      "symbol": "WAB",
+      "name": "Westinghouse Air Brake Technologies Corporation Common Stock",
+      "marketCap": 50667929849
+    },
+    {
+      "symbol": "FNV",
+      "name": "Franco-Nevada Corporation",
+      "marketCap": 50642239767
+    },
+    {
+      "symbol": "FERG",
+      "name": "Ferguson Enterprises Inc. Common Stock",
+      "marketCap": 50472571625
+    },
+    {
+      "symbol": "MDLN",
+      "name": "Medline Inc. Class A Common Stock",
+      "marketCap": 50468883423
+    },
+    {
+      "symbol": "LHX",
+      "name": "L3Harris Technologies Inc. Common Stock",
+      "marketCap": 50241612782
+    },
+    {
+      "symbol": "ONC",
+      "name": "BeOne Medicines Ltd. American Depositary Shares",
+      "marketCap": 50141821899
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper Inc. Common Stock",
+      "marketCap": 49945111370
+    },
+    {
+      "symbol": "ZS",
+      "name": "Zscaler Inc. Common Stock",
+      "marketCap": 49732640417
+    },
+    {
+      "symbol": "HBANL",
+      "name": "Huntington Bancshares Incorporated Depositary Shares Each Representing a 1/40th Interest in a Share of 6.875% Series J Non-Cumulative Perpetual Preferred Stock",
+      "marketCap": 49719603482
+    },
+    {
+      "symbol": "DVN",
+      "name": "Devon Energy Corporation Common Stock",
+      "marketCap": 49486395340
+    },
+    {
+      "symbol": "ADSK",
+      "name": "Autodesk Inc. Common Stock",
+      "marketCap": 49335520000
+    },
+    {
+      "symbol": "BKR",
+      "name": "Baker Hughes Company Class A Common Stock",
+      "marketCap": 49058076566
+    },
+    {
+      "symbol": "CMG",
+      "name": "Chipotle Mexican Grill Inc. Common Stock",
+      "marketCap": 48853334500
+    },
+    {
+      "symbol": "PYPL",
+      "name": "PayPal Holdings Inc. Common Stock",
+      "marketCap": 48190641158
+    },
+    {
+      "symbol": "ROP",
+      "name": "Roper Technologies Inc. Common Stock",
+      "marketCap": 48084167008
+    },
+    {
+      "symbol": "EXC",
+      "name": "Exelon Corporation Common Stock",
+      "marketCap": 47843273794
+    },
+    {
+      "symbol": "VYLR",
+      "name": "Vylor Inc. Common Stock",
+      "marketCap": 47718839675
+    },
+    {
+      "symbol": "WAT",
+      "name": "Waters Corporation Common Stock",
+      "marketCap": 47597766834
+    },
+    {
+      "symbol": "NOK",
+      "name": "Nokia Corporation Sponsored American Depositary Shares",
+      "marketCap": 47287343897
+    },
+    {
+      "symbol": "XYZ",
+      "name": "Block Inc. Class A Common Stock",
+      "marketCap": 47222236030
+    },
+    {
+      "symbol": "EBAY",
+      "name": "eBay Inc. Common Stock",
+      "marketCap": 47122260000
+    },
+    {
+      "symbol": "VTR",
+      "name": "Ventas Inc. Common Stock",
+      "marketCap": 46996233400
+    },
+    {
+      "symbol": "MSCI",
+      "name": "MSCI Inc. Common Stock",
+      "marketCap": 46904715000
+    },
+    {
+      "symbol": "TRI",
+      "name": "Thomson Reuters Corporation Common Shares",
+      "marketCap": 46570820456
+    },
+    {
+      "symbol": "MT",
+      "name": "Arcelor Mittal NY Registry Shares NEW",
+      "marketCap": 46554260719
+    },
+    {
+      "symbol": "TEVA",
+      "name": "Teva Pharmaceutical Industries Limited Ordinary Shares",
+      "marketCap": 46328857459
+    },
+    {
+      "symbol": "ARES",
+      "name": "Ares Management Corporation Class A Common Stock",
+      "marketCap": 46287592081
+    },
+    {
+      "symbol": "CARR",
+      "name": "Carrier Global Corporation Common Stock",
+      "marketCap": 46176962027
+    },
+    {
+      "symbol": "VIK",
+      "name": "Viking Holdings Ltd Ordinary Shares",
+      "marketCap": 45708671509
+    },
+    {
+      "symbol": "BIIB",
+      "name": "Biogen Inc. Common Stock",
+      "marketCap": 45546367111
+    },
+    {
+      "symbol": "UI",
+      "name": "Ubiquiti Inc. Common Stock",
+      "marketCap": 45398320620
+    },
+    {
+      "symbol": "VST",
+      "name": "Vistra Corp. Common Stock",
+      "marketCap": 45397432798
+    },
+    {
+      "symbol": "F",
+      "name": "Ford Motor Company Common Stock",
+      "marketCap": 45203221715
+    },
+    {
+      "symbol": "FITB",
+      "name": "Fifth Third Bancorp Common Stock",
+      "marketCap": 44956376809
+    },
+    {
+      "symbol": "FER",
+      "name": "Ferrovial N.V. Ordinary Shares",
+      "marketCap": 44836607105
+    },
+    {
+      "symbol": "YUM",
+      "name": "Yum! Brands Inc.",
+      "marketCap": 44772369853
+    },
+    {
+      "symbol": "ED",
+      "name": "Consolidated Edison Inc. Common Stock",
+      "marketCap": 44699350054
+    },
+    {
+      "symbol": "STT",
+      "name": "State Street Corporation Common Stock",
+      "marketCap": 44688818563
+    },
+    {
+      "symbol": "ROK",
+      "name": "Rockwell Automation Inc. Common Stock",
+      "marketCap": 44661901630
+    },
+    {
+      "symbol": "LYV",
+      "name": "Live Nation Entertainment Inc. Common Stock",
+      "marketCap": 44655067037
+    },
+    {
+      "symbol": "WCN",
+      "name": "Waste Connections Inc. Common Shares",
+      "marketCap": 44523737828
+    },
+    {
+      "symbol": "NTRA",
+      "name": "Natera Inc. Common Stock",
+      "marketCap": 44198828046
+    },
+    {
+      "symbol": "BTSGU",
+      "name": "BrightSpring Health Services Inc. Tangible Equity Unit",
+      "marketCap": 44051213405
+    },
+    {
+      "symbol": "HMC",
+      "name": "Honda Motor Company Ltd. Common Stock",
+      "marketCap": 43804505241
+    },
+    {
+      "symbol": "FIX",
+      "name": "Comfort Systems USA Inc. Common Stock",
+      "marketCap": 43748823375
+    },
+    {
+      "symbol": "VALE",
+      "name": "VALE S.A.  American Depositary Shares Each Representing one common share",
+      "marketCap": 43677131831
+    },
+    {
+      "symbol": "FMX",
+      "name": "Fomento Economico Mexicano S.A.B. de C.V. Common Stock",
+      "marketCap": 43624261977
+    },
+    {
+      "symbol": "ABEV",
+      "name": "Ambev S.A. American Depositary Shares (Each representing 1 Common Share)",
+      "marketCap": 43580931160
+    },
+    {
+      "symbol": "AMP",
+      "name": "Ameriprise Financial Inc. Common Stock",
+      "marketCap": 43322026405
+    },
+    {
+      "symbol": "VEEV",
+      "name": "Veeva Systems Inc. Class A Common Stock",
+      "marketCap": 43279854694
+    },
+    {
+      "symbol": "IQV",
+      "name": "IQVIA Holdings Inc. Common Stock",
+      "marketCap": 42950176000
+    },
+    {
+      "symbol": "TTWO",
+      "name": "Take-Two Interactive Software Inc. Common Stock",
+      "marketCap": 42909331450
+    },
+    {
+      "symbol": "SE",
+      "name": "Sea Limited American Depositary Shares each representing one Class A Ordinary Share",
+      "marketCap": 42873916540
+    },
+    {
+      "symbol": "RKT",
+      "name": "Rocket Companies Inc. Class A Common Stock",
+      "marketCap": 42369795715
+    },
+    {
+      "symbol": "EL",
+      "name": "Estee Lauder Companies Inc. (The) Common Stock",
+      "marketCap": 42102799452
+    },
+    {
+      "symbol": "WDS",
+      "name": "Woodside Energy Group Limited American Depositary Shares each representing one Ordinary Share",
+      "marketCap": 42071346165
+    },
+    {
+      "symbol": "HLN",
+      "name": "Haleon plc American Depositary Shares (Each representing two Ordinary Shares)",
+      "marketCap": 41795579990
+    },
+    {
+      "symbol": "CIEN",
+      "name": "Ciena Corporation Common Stock",
+      "marketCap": 41583222828
+    },
+    {
+      "symbol": "RPRX",
+      "name": "Royalty Pharma plc Class A Ordinary Shares",
+      "marketCap": 41454455248
+    },
+    {
+      "symbol": "CBOE",
+      "name": "Cboe Global Markets Inc. Common Stock",
+      "marketCap": 41338273688
+    },
+    {
+      "symbol": "AIG",
+      "name": "American International Group Inc. New Common Stock",
+      "marketCap": 41239220551
+    },
+    {
+      "symbol": "PAYX",
+      "name": "Paychex Inc. Common Stock",
+      "marketCap": 41044548537
+    },
+    {
+      "symbol": "AU",
+      "name": "AngloGold Ashanti PLC Ordinary Shares",
+      "marketCap": 40972367429
+    },
+    {
+      "symbol": "PRU",
+      "name": "Prudential Financial Inc. Common Stock",
+      "marketCap": 40950770000
+    },
+    {
+      "symbol": "RBLX",
+      "name": "Roblox Corporation Class A Common Stock",
+      "marketCap": 40895860705
+    },
+    {
+      "symbol": "OKTA",
+      "name": "Okta Inc. Class A Common Stock",
+      "marketCap": 40607565114
+    },
+    {
+      "symbol": "WDAY",
+      "name": "Workday Inc. Class A Common Stock",
+      "marketCap": 40586140000
+    },
+    {
+      "symbol": "SYY",
+      "name": "Sysco Corporation Common Stock",
+      "marketCap": 40440042605
+    },
+    {
+      "symbol": "RVMD",
+      "name": "Revolution Medicines Inc. Common Stock",
+      "marketCap": 40328785085
+    },
+    {
+      "symbol": "KB",
+      "name": "KB Financial Group Inc",
+      "marketCap": 40154198366
+    },
+    {
+      "symbol": "KR",
+      "name": "Kroger Company (The) Common Stock",
+      "marketCap": 40018290312
+    },
+    {
+      "symbol": "STM",
+      "name": "STMicroelectronics N.V. Common Stock",
+      "marketCap": 39970827173
+    },
+    {
+      "symbol": "STRF",
+      "name": "Strategy Inc 10.00% Series A Perpetual Strife Preferred Stock",
+      "marketCap": 39908286815
+    },
+    {
+      "symbol": "MLM",
+      "name": "Martin Marietta Materials Inc. Common Stock",
+      "marketCap": 39888935867
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne Inc. Common Stock",
+      "marketCap": 39807127762
+    },
+    {
+      "symbol": "P",
+      "name": "Everpure Inc. Class A common stock",
+      "marketCap": 39785667633
+    },
+    {
+      "symbol": "STRC",
+      "name": "Strategy Inc Variable Rate Series A Perpetual Stretch Preferred Stock",
+      "marketCap": 39692885966
+    },
+    {
+      "symbol": "CCL",
+      "name": "Carnival Corporation Ltd. Common Shares",
+      "marketCap": 39518091691
+    },
+    {
+      "symbol": "DHI",
+      "name": "D.R. Horton Inc. Common Stock",
+      "marketCap": 39331505778
+    },
+    {
+      "symbol": "WEC",
+      "name": "WEC Energy Group Inc. Common Stock",
+      "marketCap": 39265234466
+    },
+    {
+      "symbol": "PCG",
+      "name": "Pacific Gas & Electric Co. Common Stock",
+      "marketCap": 39237737010
+    },
+    {
+      "symbol": "SLF",
+      "name": "Sun Life Financial Inc. Common Stock",
+      "marketCap": 39205200000
+    },
+    {
+      "symbol": "CBRE",
+      "name": "CBRE Group Inc Common Stock Class A",
+      "marketCap": 38995835129
+    },
+    {
+      "symbol": "TKO",
+      "name": "TKO Group Holdings Inc. Class A Common Stock",
+      "marketCap": 38445874757
+    },
+    {
+      "symbol": "PEG",
+      "name": "Public Service Enterprise Group Incorporated Common Stock",
+      "marketCap": 38290969180
+    },
+    {
+      "symbol": "ODFL",
+      "name": "Old Dominion Freight Line Inc. Common Stock",
+      "marketCap": 38199794864
+    },
+    {
+      "symbol": "ALAB",
+      "name": "Astera Labs Inc. Common Stock",
+      "marketCap": 38095501067
+    },
+    {
+      "symbol": "FOXA",
+      "name": "Fox Corporation Class A Common Stock",
+      "marketCap": 38021476936
+    },
+    {
+      "symbol": "RKLB",
+      "name": "Rocket Lab Corporation Common Stock",
+      "marketCap": 37997097410
+    },
+    {
+      "symbol": "IX",
+      "name": "ORIX Corporation American Depositary Shares",
+      "marketCap": 37896315163
+    },
+    {
+      "symbol": "CHT",
+      "name": "Chunghwa Telecom Co. Ltd.",
+      "marketCap": 37739977417
+    },
+    {
+      "symbol": "ALC",
+      "name": "Alcon Inc. Ordinary Shares",
+      "marketCap": 37622413000
+    },
+    {
+      "symbol": "INSM",
+      "name": "Insmed Incorporated Common Stock",
+      "marketCap": 37415311700
+    },
+    {
+      "symbol": "GEHC",
+      "name": "GE HealthCare Technologies Inc. Common Stock",
+      "marketCap": 37396320002
+    },
+    {
+      "symbol": "GMAB",
+      "name": "Genmab A/S ADS",
+      "marketCap": 37387347731
+    },
+    {
+      "symbol": "VMC",
+      "name": "Vulcan Materials Company (Holding Company) Common Stock",
+      "marketCap": 37235283711
+    },
+    {
+      "symbol": "HBANM",
+      "name": "Huntington Bancshares Incorporated Depositary Shares each representing a 1/1000th interest in a share of Huntington Series I Preferred Stock",
+      "marketCap": 37183894781
+    },
+    {
+      "symbol": "HBANZ",
+      "name": "Huntington Bancshares Incorporated Depositary Shares Each Representing a 1/1000th Interest in a Share of 5.50% Series L Non-Cumulative Perpetual Preferred Stock",
+      "marketCap": 36710278777
+    },
+    {
+      "symbol": "BIP",
+      "name": "Brookfield Infrastructure Partners Inc. Class A Subordinate Voting Shares",
+      "marketCap": 36472178135
+    },
+    {
+      "symbol": "BSBR",
+      "name": "Banco Santander Brasil SA American Depositary Shares each representing one unit",
+      "marketCap": 36459446879
+    },
+    {
+      "symbol": "UMC",
+      "name": "United Microelectronics Corporation (NEW) Common Stock",
+      "marketCap": 36442712619
+    },
+    {
+      "symbol": "MCHP",
+      "name": "Microchip Technology Incorporated Common Stock",
+      "marketCap": 36375907229
+    },
+    {
+      "symbol": "SN",
+      "name": "SharkNinja Inc. Ordinary Shares",
+      "marketCap": 36329098630
+    },
+    {
+      "symbol": "QSR",
+      "name": "Restaurant Brands International Inc. Common Shares",
+      "marketCap": 36020930938
+    },
+    {
+      "symbol": "HIG",
+      "name": "The Hartford Insurance Group Inc. Common Stock",
+      "marketCap": 35876181342
+    },
+    {
+      "symbol": "TEAM",
+      "name": "Atlassian Corporation Class A Common Stock",
+      "marketCap": 35848752319
+    },
+    {
+      "symbol": "HSY",
+      "name": "The Hershey Company Common Stock",
+      "marketCap": 35567499441
+    },
+    {
+      "symbol": "UAL",
+      "name": "United Airlines Holdings Inc. Common Stock",
+      "marketCap": 35387495325
+    },
+    {
+      "symbol": "CCI",
+      "name": "Crown Castle Inc. Common Stock",
+      "marketCap": 35208568390
+    },
+    {
+      "symbol": "ERIC",
+      "name": "Ericsson American Depositary Shares",
+      "marketCap": 35146341837
+    },
+    {
+      "symbol": "PPLC",
+      "name": "PPL Corporation Corporate Units",
+      "marketCap": 34995246384
+    },
+    {
+      "symbol": "IBKR",
+      "name": "Interactive Brokers Group Inc. Class A Common Stock",
+      "marketCap": 34952427055
+    },
+    {
+      "symbol": "SUNB",
+      "name": "Sunbelt Rentals Holdings Inc. Common Stock",
+      "marketCap": 34668159111
+    },
+    {
+      "symbol": "NTAP",
+      "name": "NetApp Inc. Common Stock",
+      "marketCap": 34258012209
+    },
+    {
+      "symbol": "ROIV",
+      "name": "Roivant Sciences Ltd. Common Shares",
+      "marketCap": 34192055297
+    },
+    {
+      "symbol": "ESLT",
+      "name": "Elbit Systems Ltd. Ordinary Shares",
+      "marketCap": 34146858609
+    },
+    {
+      "symbol": "FOX",
+      "name": "Fox Corporation Class B Common Stock",
+      "marketCap": 34068693066
+    },
+    {
+      "symbol": "JD",
+      "name": "JD.com Inc. American Depositary Shares",
+      "marketCap": 34016640000
+    },
+    {
+      "symbol": "IR",
+      "name": "Ingersoll Rand Inc. Common Stock",
+      "marketCap": 33989590551
+    },
+    {
+      "symbol": "ACGL",
+      "name": "Arch Capital Group Ltd. Common Stock",
+      "marketCap": 33975079318
+    },
+    {
+      "symbol": "MTD",
+      "name": "Mettler-Toledo International Inc. Common Stock",
+      "marketCap": 33755011805
+    },
+    {
+      "symbol": "NBIS",
+      "name": "Nebius Group N.V. Class A Ordinary Shares",
+      "marketCap": 33654486335
+    },
+    {
+      "symbol": "EXR",
+      "name": "Extra Space Storage Inc Common Stock",
+      "marketCap": 33527710053
+    },
+    {
+      "symbol": "RMD",
+      "name": "ResMed Inc. Common Stock",
+      "marketCap": 33055818256
+    },
+    {
+      "symbol": "ILMN",
+      "name": "Illumina Inc. Common Stock",
+      "marketCap": 32920776000
+    },
+    {
+      "symbol": "NTR",
+      "name": "Nutrien Ltd. Common Shares",
+      "marketCap": 32840662520
+    },
+    {
+      "symbol": "WTW",
+      "name": "Willis Towers Watson Public Limited Company Ordinary Shares",
+      "marketCap": 32574461792
+    },
+    {
+      "symbol": "GFI",
+      "name": "Gold Fields Limited American Depositary Shares",
+      "marketCap": 32556506985
+    },
+    {
+      "symbol": "SKYD",
+      "name": "Skydance Corporation Class B Common Stock",
+      "marketCap": 32156917596
+    },
+    {
+      "symbol": "EQT",
+      "name": "EQT Corporation Common Stock",
+      "marketCap": 32140707620
+    },
+    {
+      "symbol": "CNC",
+      "name": "Centene Corporation Common Stock",
+      "marketCap": 32134863880
+    },
+    {
+      "symbol": "STLD",
+      "name": "Steel Dynamics Inc.",
+      "marketCap": 32000214532
+    },
+    {
+      "symbol": "ADM",
+      "name": "Archer-Daniels-Midland Company Common Stock",
+      "marketCap": 31996047278
+    },
+    {
+      "symbol": "ZTS",
+      "name": "Zoetis Inc. Class A Common Stock",
+      "marketCap": 31936449154
+    },
+    {
+      "symbol": "AGNCN",
+      "name": "AGNC Investment Corp. Depositary Shares Each Representing a 1/1000th Interest in a Share of 7.00% Series C Fixed-To-Floating Rate Cumulative Redeemable Preferred Stock",
+      "marketCap": 31845141050
+    },
+    {
+      "symbol": "IRM",
+      "name": "Iron Mountain Incorporated (Delaware)Common Stock REIT",
+      "marketCap": 31823540034
+    },
+    {
+      "symbol": "VG",
+      "name": "Venture Global Inc. Class A common stock",
+      "marketCap": 31734966174
+    },
+    {
+      "symbol": "AGNCO",
+      "name": "AGNC Investment Corp. Depositary Shares each representing a 1/1000th interest in a share of 6.50% Series E Fixed-to-Floating Cumulative Redeemable Preferred Stock",
+      "marketCap": 31692284373
+    },
+    {
+      "symbol": "VOD",
+      "name": "Vodafone Group Plc American Depositary Shares",
+      "marketCap": 31650220000
+    },
+    {
+      "symbol": "AEE",
+      "name": "Ameren Corporation Common Stock",
+      "marketCap": 31637338972
+    },
+    {
+      "symbol": "TDY",
+      "name": "Teledyne Technologies Incorporated Common Stock",
+      "marketCap": 31488218682
+    },
+    {
+      "symbol": "MCHPP",
+      "name": "Microchip Technology Incorporated Depositary Shares Each Representing a 1/20th Interest in a Share of 7.50% Series A Mandatory Convertible Preferred Stock",
+      "marketCap": 31385376569
+    },
+    {
+      "symbol": "HBANP",
+      "name": "Huntington Bancshares Incorporated Depositary Shares 4.500% Series H Non-Cumulative Perpetual Preferred Stock",
+      "marketCap": 31218348518
+    },
+    {
+      "symbol": "CBRS",
+      "name": "Cerebras Systems Inc. Class A Common Stock",
+      "marketCap": 31150601231
+    },
+    {
+      "symbol": "SHG",
+      "name": "Shinhan Financial Group Co Ltd American Depositary Shares",
+      "marketCap": 31030660798
+    },
+    {
+      "symbol": "RJF",
+      "name": "Raymond James Financial Inc. Common Stock",
+      "marketCap": 30976144457
+    },
+    {
+      "symbol": "AWK",
+      "name": "American Water Works Company Inc. Common Stock",
+      "marketCap": 30916971760
+    },
+    {
+      "symbol": "PUK",
+      "name": "Prudential Public Limited Company Common Stock",
+      "marketCap": 30892739564
+    },
+    {
+      "symbol": "NTRS",
+      "name": "Northern Trust Corporation Common Stock",
+      "marketCap": 30857040608
+    },
+    {
+      "symbol": "AGNCP",
+      "name": "AGNC Investment Corp. Depositary Shares Each Representing a 1/1000th Interest in a Share of 6.125% Series F Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock",
+      "marketCap": 30826096536
+    },
+    {
+      "symbol": "FTS",
+      "name": "Fortis Inc. Common Shares",
+      "marketCap": 30726206000
+    },
+    {
+      "symbol": "TW",
+      "name": "Tradeweb Markets Inc. Class A Common Stock",
+      "marketCap": 30619662442
+    },
+    {
+      "symbol": "LH",
+      "name": "Labcorp Holdings Inc. Common Stock",
+      "marketCap": 30592100000
+    },
+    {
+      "symbol": "TS",
+      "name": "Tenaris S.A. American Depositary Shares",
+      "marketCap": 30533400589
+    },
+    {
+      "symbol": "CRWV",
+      "name": "CoreWeave Inc. Class A Common Stock",
+      "marketCap": 30370025788
+    },
+    {
+      "symbol": "EME",
+      "name": "EMCOR Group Inc. Common Stock",
+      "marketCap": 30281385247
+    },
+    {
+      "symbol": "AGNCM",
+      "name": "AGNC Investment Corp. Depositary Shares rep 6.875% Series D Fixed-to-Floating Cumulative Redeemable Preferred Stock",
+      "marketCap": 30278360110
+    },
+    {
+      "symbol": "KHC",
+      "name": "The Kraft Heinz Company Common Stock",
+      "marketCap": 30122527531
+    },
+    {
+      "symbol": "PBA",
+      "name": "Pembina Pipeline Corp. Ordinary Shares (Canada)",
+      "marketCap": 30021624180
+    },
+    {
+      "symbol": "EXPE",
+      "name": "Expedia Group Inc. Common Stock",
+      "marketCap": 29994555940
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc Common Stock Class A",
+      "marketCap": 29957612275
+    },
+    {
+      "symbol": "CPNG",
+      "name": "Coupang Inc. Class A Common Stock",
+      "marketCap": 29949293531
+    },
+    {
+      "symbol": "MTB",
+      "name": "M&T Bank Corporation Common Stock",
+      "marketCap": 29870220672
+    },
+    {
+      "symbol": "OTIS",
+      "name": "Otis Worldwide Corporation Common Stock",
+      "marketCap": 29855318429
+    },
+    {
+      "symbol": "TWLO",
+      "name": "Twilio Inc. Class A Common Stock",
+      "marketCap": 29742975631
+    },
+    {
+      "symbol": "SMCIP",
+      "name": "Super Micro Computer Inc. Depositary Shares representing a 1/20th Interest in a Share of 7% Series A Mandatory Convertible Preferred Stock",
+      "marketCap": 29685008336
+    },
+    {
+      "symbol": "CQP",
+      "name": "Cheniere Energy Partners LP Common Units",
+      "marketCap": 29653374947
+    },
+    {
+      "symbol": "CPAY",
+      "name": "Corpay Inc. Common Stock",
+      "marketCap": 29650941815
+    },
+    {
+      "symbol": "CCJ",
+      "name": "Cameco Corporation Common Stock",
+      "marketCap": 29646729812
+    },
+    {
+      "symbol": "FLEX",
+      "name": "Flex Ltd. Ordinary Shares",
+      "marketCap": 29623367265
+    },
+    {
+      "symbol": "RYAAY",
+      "name": "Ryanair Holdings plc American Depositary Shares",
+      "marketCap": 29500666211
+    },
+    {
+      "symbol": "ATO",
+      "name": "Atmos Energy Corporation Common Stock",
+      "marketCap": 29480489949
+    },
+    {
+      "symbol": "BSP",
+      "name": "Bending Spoons S.p.A. Ordinary Shares",
+      "marketCap": 29452867113
+    },
+    {
+      "symbol": "AGNCZ",
+      "name": "AGNC Investment Corp. Depositary Shares Each Representing a 1/1000th Interest in a Share of 8.75% Series H Fixed-Rate Cumulative Redeemable Preferred Stock",
+      "marketCap": 29450386443
+    },
+    {
+      "symbol": "AGNCL",
+      "name": "AGNC Investment Corp. Depositary Shares Each Representing a 1/1000th Interest in a Share of 7.75% Series G Fixed-Rate Reset Cumulative Redeemable Preferred Stock",
+      "marketCap": 29373958105
+    },
+    {
+      "symbol": "AXON",
+      "name": "Axon Enterprise Inc. Common Stock",
+      "marketCap": 29356492676
+    },
+    {
+      "symbol": "FISV",
+      "name": "Fiserv Inc. Common Stock",
+      "marketCap": 29326470326
+    },
+    {
+      "symbol": "VRSN",
+      "name": "VeriSign Inc. Common Stock",
+      "marketCap": 29292880500
+    },
+    {
+      "symbol": "DG",
+      "name": "Dollar General Corporation Common Stock",
+      "marketCap": 29270104758
+    },
+    {
+      "symbol": "PHG",
+      "name": "Koninklijke Philips N.V. NY Registry Shares",
+      "marketCap": 29211335870
+    },
+    {
+      "symbol": "VLTO",
+      "name": "Veralto Corp Common Stock",
+      "marketCap": 29123527679
+    },
+    {
+      "symbol": "DGX",
+      "name": "Quest Diagnostics Incorporated Common Stock",
+      "marketCap": 29094543855
+    },
+    {
+      "symbol": "CLS",
+      "name": "Celestica Inc. Common Stock",
+      "marketCap": 29038504910
+    },
+    {
+      "symbol": "CTSH",
+      "name": "Cognizant Technology Solutions Corporation Class A Common Stock",
+      "marketCap": 28927338802
+    },
+    {
+      "symbol": "HBAN",
+      "name": "Huntington Bancshares Incorporated Common Stock",
+      "marketCap": 28890576243
+    },
+    {
+      "symbol": "DTE",
+      "name": "DTE Energy Company Common Stock",
+      "marketCap": 28884709120
+    },
+    {
+      "symbol": "CINF",
+      "name": "Cincinnati Financial Corporation Common Stock",
+      "marketCap": 28618929703
+    },
+    {
+      "symbol": "BBD",
+      "name": "Banco Bradesco Sa American Depositary Shares",
+      "marketCap": 28607989515
+    },
+    {
+      "symbol": "WRB",
+      "name": "W.R. Berkley Corporation Common Stock",
+      "marketCap": 28465538757
+    },
+    {
+      "symbol": "HPQ",
+      "name": "HP Inc. Common Stock",
+      "marketCap": 28424451343
+    },
+    {
+      "symbol": "NMR",
+      "name": "Nomura Holdings Inc ADR American Depositary Shares",
+      "marketCap": 28198576547
+    },
+    {
+      "symbol": "TECK",
+      "name": "Teck Resources Ltd Ordinary Shares",
+      "marketCap": 28158850000
+    },
+    {
+      "symbol": "DOV",
+      "name": "Dover Corporation Common Stock",
+      "marketCap": 28152407030
+    },
+    {
+      "symbol": "BAP",
+      "name": "Credicorp Ltd. Common Stock",
+      "marketCap": 27875386074
+    },
+    {
+      "symbol": "ON",
+      "name": "ON Semiconductor Corporation Common Stock",
+      "marketCap": 27855251610
+    },
+    {
+      "symbol": "CNP",
+      "name": "CenterPoint Energy Inc (Holding Co) Common Stock",
+      "marketCap": 27695109939
+    },
+    {
+      "symbol": "DRI",
+      "name": "Darden Restaurants Inc. Common Stock",
+      "marketCap": 27601289495
+    },
+    {
+      "symbol": "DLTR",
+      "name": "Dollar Tree Inc. Common Stock",
+      "marketCap": 27592315370
+    },
+    {
+      "symbol": "FWONK",
+      "name": "Liberty Media Corporation Series C Common Stock",
+      "marketCap": 27557877189
+    },
+    {
+      "symbol": "PPG",
+      "name": "PPG Industries Inc. Common Stock",
+      "marketCap": 27495423000
+    },
+    {
+      "symbol": "AER",
+      "name": "AerCap Holdings N.V. Ordinary Shares",
+      "marketCap": 27419058041
+    },
+    {
+      "symbol": "ATI",
+      "name": "ATI Inc. Common Stock",
+      "marketCap": 27394079758
+    },
+    {
+      "symbol": "FE",
+      "name": "FirstEnergy Corp. Common Stock",
+      "marketCap": 27332169080
+    },
+    {
+      "symbol": "BBDO",
+      "name": "Banco Bradesco Sa American Depositary Shares (each representing one Common Share)",
+      "marketCap": 27208381418
+    },
+    {
+      "symbol": "ECHO",
+      "name": "EchoStar  Corporation Common Stock",
+      "marketCap": 27188998803
+    },
+    {
+      "symbol": "ES",
+      "name": "Eversource Energy (D/B/A) Common Stock",
+      "marketCap": 27100740653
+    },
+    {
+      "symbol": "SYM",
+      "name": "Symbotic Inc. Class A Common Stock",
+      "marketCap": 27001416026
+    },
+    {
+      "symbol": "VICI",
+      "name": "VICI Properties Inc. Common Stock",
+      "marketCap": 26910531673
+    },
+    {
+      "symbol": "PPL",
+      "name": "PPL Corporation Common Stock",
+      "marketCap": 26903207266
+    },
+    {
+      "symbol": "EXPD",
+      "name": "Expeditors International of Washington Inc. Common Stock",
+      "marketCap": 26857601365
+    },
+    {
+      "symbol": "CHD",
+      "name": "Church & Dwight Company Inc. Common Stock",
+      "marketCap": 26780196620
+    },
+    {
+      "symbol": "ULTA",
+      "name": "Ulta Beauty Inc. Common Stock",
+      "marketCap": 26716214742
+    },
+    {
+      "symbol": "DXCM",
+      "name": "DexCom Inc. Common Stock",
+      "marketCap": 26680908960
+    },
+    {
+      "symbol": "IHG",
+      "name": "Intercontinental Hotels Group American Depositary Shares (Each representing one Ordinary Share)",
+      "marketCap": 26614123637
+    },
+    {
+      "symbol": "EC",
+      "name": "Ecopetrol S.A. American Depositary Shares",
+      "marketCap": 26602501471
+    },
+    {
+      "symbol": "JBL",
+      "name": "Jabil Inc. Common Stock",
+      "marketCap": 26551967090
+    },
+    {
+      "symbol": "FWONA",
+      "name": "Liberty Media Corporation Series A Common Stock",
+      "marketCap": 26534614185
+    },
+    {
+      "symbol": "ZM",
+      "name": "Zoom Communications Inc. Class A Common Stock",
+      "marketCap": 26311910255
+    },
+    {
+      "symbol": "CASY",
+      "name": "Casey's General Stores Inc. Common Stock",
+      "marketCap": 26255024230
+    },
+    {
+      "symbol": "HAL",
+      "name": "Halliburton Company Common Stock",
+      "marketCap": 26128921144
+    },
+    {
+      "symbol": "ENTG",
+      "name": "Entegris Inc. Common Stock",
+      "marketCap": 26096712000
+    },
+    {
+      "symbol": "TPR",
+      "name": "Tapestry Inc. Common Stock",
+      "marketCap": 25924456152
+    },
+    {
+      "symbol": "COIN",
+      "name": "Coinbase Global Inc. Class A Common Stock",
+      "marketCap": 25795899816
+    },
+    {
+      "symbol": "CPRT",
+      "name": "Copart Inc. (DE) Common Stock",
+      "marketCap": 25734781284
+    },
+    {
+      "symbol": "WST",
+      "name": "West Pharmaceutical Services Inc. Common Stock",
+      "marketCap": 25482703579
+    },
+    {
+      "symbol": "Q",
+      "name": "Qnity Electronics Inc. Common Stock",
+      "marketCap": 25438485870
+    },
+    {
+      "symbol": "STRD",
+      "name": "Strategy Inc 10.00% Series A Perpetual Stride Preferred Stock",
+      "marketCap": 25341276420
+    },
+    {
+      "symbol": "GPN",
+      "name": "Global Payments Inc. Common Stock",
+      "marketCap": 25304476152
+    },
+    {
+      "symbol": "VRSK",
+      "name": "Verisk Analytics Inc. Common Stock",
+      "marketCap": 25255746915
+    },
+    {
+      "symbol": "OMC",
+      "name": "Omnicom Group Inc. Common Stock",
+      "marketCap": 25175635872
+    },
+    {
+      "symbol": "CFG",
+      "name": "Citizens Financial Group Inc. Common Stock",
+      "marketCap": 25147509790
+    },
+    {
+      "symbol": "BRO",
+      "name": "Brown & Brown Inc. Common Stock",
+      "marketCap": 25079219191
+    },
+    {
+      "symbol": "TCOM",
+      "name": "Trip.com Group Limited American Depositary Shares",
+      "marketCap": 25024485522
+    },
+    {
+      "symbol": "ARXS",
+      "name": "Arxis Inc. Class A Common Stock",
+      "marketCap": 24968947558
+    },
+    {
+      "symbol": "RBRK",
+      "name": "Rubrik Inc. Class A Common Stock",
+      "marketCap": 24858209876
+    },
+    {
+      "symbol": "STE",
+      "name": "STERIS plc (Ireland) Ordinary Shares",
+      "marketCap": 24854541769
+    },
+    {
+      "symbol": "EIX",
+      "name": "Edison International Common Stock",
+      "marketCap": 24699491716
+    },
+    {
+      "symbol": "STRK",
+      "name": "Strategy Inc 8.00% Series A Perpetual Strike Preferred Stock",
+      "marketCap": 24606379404
+    },
+    {
+      "symbol": "IOT",
+      "name": "Samsara Inc. Class A Common Stock",
+      "marketCap": 24503713002
+    },
+    {
+      "symbol": "STZ",
+      "name": "Constellation Brands Inc. Common Stock",
+      "marketCap": 24472869160
+    },
+    {
+      "symbol": "BNTX",
+      "name": "BioNTech SE American Depositary Share",
+      "marketCap": 24381895764
+    },
+    {
+      "symbol": "USFD",
+      "name": "US Foods Holding Corp. Common Stock",
+      "marketCap": 24352486223
+    },
+    {
+      "symbol": "FTI",
+      "name": "TechnipFMC plc Ordinary Share",
+      "marketCap": 24259312457
+    },
+    {
+      "symbol": "UTHR",
+      "name": "United Therapeutics Corporation Common Stock",
+      "marketCap": 24060926641
+    },
+    {
+      "symbol": "HUBB",
+      "name": "Hubbell Inc Common Stock",
+      "marketCap": 24023562064
+    },
+    {
+      "symbol": "RL",
+      "name": "Ralph Lauren Corporation Common Stock",
+      "marketCap": 23922598752
+    },
+    {
+      "symbol": "INCY",
+      "name": "Incyte Corp. Common Stock",
+      "marketCap": 23917704611
+    },
+    {
+      "symbol": "ALNY",
+      "name": "Alnylam Pharmaceuticals Inc. Common Stock",
+      "marketCap": 23702932825
+    },
+    {
+      "symbol": "BEP",
+      "name": "Brookfield Renewable Partners L.P. Limited Partnership Units",
+      "marketCap": 23693610027
+    },
+    {
+      "symbol": "KGC",
+      "name": "Kinross Gold Corporation Common Stock",
+      "marketCap": 23599462500
+    },
+    {
+      "symbol": "MKL",
+      "name": "Markel Group Inc. Common Stock",
+      "marketCap": 23451886380
+    },
+    {
+      "symbol": "PHM",
+      "name": "PulteGroup Inc. Common Stock",
+      "marketCap": 23386381228
+    },
+    {
+      "symbol": "PFG",
+      "name": "Principal Financial Group Inc Common Stock",
+      "marketCap": 23246728078
+    },
+    {
+      "symbol": "FCNCA",
+      "name": "First Citizens BancShares Inc. Class A Common Stock",
+      "marketCap": 23145187982
+    },
+    {
+      "symbol": "AMRZ",
+      "name": "Amrize Ltd Ordinary Shares",
+      "marketCap": 23132406156
+    },
+    {
+      "symbol": "LUV",
+      "name": "Southwest Airlines Company Common Stock",
+      "marketCap": 23070064146
+    },
+    {
+      "symbol": "XYL",
+      "name": "Xylem Inc. Common Stock New",
+      "marketCap": 22956392659
+    },
+    {
+      "symbol": "GFS",
+      "name": "GlobalFoundries Inc. Ordinary Shares",
+      "marketCap": 22937775513
+    },
+    {
+      "symbol": "VTRS",
+      "name": "Viatris Inc. Common Stock",
+      "marketCap": 22780055465
+    },
+    {
+      "symbol": "XPO",
+      "name": "XPO Inc. Common Stock",
+      "marketCap": 22714574169
+    },
+    {
+      "symbol": "SMMT",
+      "name": "Summit Therapeutics Inc. Common Stock",
+      "marketCap": 22665309436
+    },
+    {
+      "symbol": "GH",
+      "name": "Guardant Health Inc. Common Stock",
+      "marketCap": 22604933563
+    },
+    {
+      "symbol": "CDW",
+      "name": "CDW Corporation Common Stock",
+      "marketCap": 22602968395
+    },
+    {
+      "symbol": "WSM",
+      "name": "Williams-Sonoma Inc. Common Stock (DE)",
+      "marketCap": 22579922500
+    },
+    {
+      "symbol": "RF",
+      "name": "Regions Financial Corporation Common Stock",
+      "marketCap": 22490210273
+    },
+    {
+      "symbol": "U",
+      "name": "Unity Software Inc. Common Stock",
+      "marketCap": 22431102953
+    },
+    {
+      "symbol": "LVS",
+      "name": "Las Vegas Sands Corp. Common Stock",
+      "marketCap": 22320810002
+    },
+    {
+      "symbol": "FFIV",
+      "name": "F5 Inc. Common Stock",
+      "marketCap": 22318377919
+    },
+    {
+      "symbol": "TROW",
+      "name": "T. Rowe Price Group Inc. Common Stock",
+      "marketCap": 22300964622
+    },
+    {
+      "symbol": "BIDU",
+      "name": "Baidu Inc. ADS",
+      "marketCap": 22293354218
+    },
+    {
+      "symbol": "JBHT",
+      "name": "J.B. Hunt Transport Services Inc. Common Stock",
+      "marketCap": 22267156124
+    },
+    {
+      "symbol": "CMS",
+      "name": "CMS Energy Corporation Common Stock",
+      "marketCap": 22221943163
+    },
+    {
+      "symbol": "SW",
+      "name": "Smurfit WestRock plc Ordinary Shares",
+      "marketCap": 22114057308
+    },
+    {
+      "symbol": "PKG",
+      "name": "Packaging Corporation of America Common Stock",
+      "marketCap": 21909268087
+    },
+    {
+      "symbol": "RGLD",
+      "name": "Royal Gold Inc. Common Stock",
+      "marketCap": 21896156228
+    },
+    {
+      "symbol": "L",
+      "name": "Loews Corporation Common Stock",
+      "marketCap": 21866614120
+    },
+    {
+      "symbol": "THC",
+      "name": "Tenet Healthcare Corporation Common Stock",
+      "marketCap": 21811091400
+    },
+    {
+      "symbol": "BBY",
+      "name": "Best Buy Co. Inc. Common Stock",
+      "marketCap": 21802085456
+    },
+    {
+      "symbol": "AFRM",
+      "name": "Affirm Holdings Inc. Class A Common Stock",
+      "marketCap": 21734183565
+    },
+    {
+      "symbol": "WWD",
+      "name": "Woodward Inc. Common Stock",
+      "marketCap": 21716295932
+    },
+    {
+      "symbol": "NRG",
+      "name": "NRG Energy Inc. Common Stock",
+      "marketCap": 21600688648
+    },
+    {
+      "symbol": "TSN",
+      "name": "Tyson Foods Inc. Common Stock",
+      "marketCap": 21596873456
+    },
+    {
+      "symbol": "NI",
+      "name": "NiSource Inc Common Stock",
+      "marketCap": 21493951848
+    },
+    {
+      "symbol": "CRDO",
+      "name": "Credo Technology Group Holding Ltd Ordinary Shares",
+      "marketCap": 21482738484
+    },
+    {
+      "symbol": "LPLA",
+      "name": "LPL Financial Holdings Inc. Common Stock",
+      "marketCap": 21450801071
+    },
+    {
+      "symbol": "PTC",
+      "name": "PTC Inc. Common Stock",
+      "marketCap": 21435540124
+    },
+    {
+      "symbol": "WIT",
+      "name": "Wipro Limited Common Stock",
+      "marketCap": 21391667562
+    },
+    {
+      "symbol": "RS",
+      "name": "Reliance Inc. Common Stock",
+      "marketCap": 21333962489
+    },
+    {
+      "symbol": "IFF",
+      "name": "International Flavors & Fragrances Inc. Common Stock",
+      "marketCap": 21249457080
+    },
+    {
+      "symbol": "DD",
+      "name": "DuPont de Nemours Inc. Common Stock",
+      "marketCap": 21248909752
+    },
+    {
+      "symbol": "DOW",
+      "name": "Dow Inc. Common Stock",
+      "marketCap": 21231456332
+    },
+    {
+      "symbol": "MDB",
+      "name": "MongoDB Inc. Class A Common Stock",
+      "marketCap": 20937963667
+    },
+    {
+      "symbol": "BEKE",
+      "name": "KE Holdings Inc American Depositary Shares (each representing three Class A Ordinary Shares)",
+      "marketCap": 20851195613
+    },
+    {
+      "symbol": "ITT",
+      "name": "ITT Inc. Common Stock",
+      "marketCap": 20782708000
+    },
+    {
+      "symbol": "BNH",
+      "name": "Brookfield Finance Inc. 4.625% Subordinated Notes due October 16 2080",
+      "marketCap": 20775632808
+    },
+    {
+      "symbol": "EFX",
+      "name": "Equifax Inc. Common Stock",
+      "marketCap": 20724911687
+    },
+    {
+      "symbol": "SYF",
+      "name": "Synchrony Financial Common Stock",
+      "marketCap": 20720878985
+    },
+    {
+      "symbol": "TOST",
+      "name": "Toast Inc. Class A Common Stock",
+      "marketCap": 20712650000
+    },
+    {
+      "symbol": "EVRG",
+      "name": "Evergy Inc. Common Stock",
+      "marketCap": 20691985014
+    },
+    {
+      "symbol": "AMCR",
+      "name": "Amcor plc Ordinary Shares",
+      "marketCap": 20662228886
+    },
+    {
+      "symbol": "KEY",
+      "name": "KeyCorp Common Stock",
+      "marketCap": 20559926102
+    },
+    {
+      "symbol": "APG",
+      "name": "APi Group Corporation Common Stock",
+      "marketCap": 20514467773
+    },
+    {
+      "symbol": "LSCC",
+      "name": "Lattice Semiconductor Corporation Common Stock",
+      "marketCap": 20479077247
+    },
+    {
+      "symbol": "BR",
+      "name": "Broadridge Financial Solutions Inc. Common Stock",
+      "marketCap": 20249409431
+    },
+    {
+      "symbol": "FTV",
+      "name": "Fortive Corporation Common Stock",
+      "marketCap": 20239823008
+    },
+    {
+      "symbol": "ZBH",
+      "name": "Zimmer Biomet Holdings Inc. Common Stock",
+      "marketCap": 20072267361
+    },
+    {
+      "symbol": "FDXF",
+      "name": "FedEx Freight Holding Company Inc. Common Stock",
+      "marketCap": 19899037686
+    },
+    {
+      "symbol": "EXE",
+      "name": "Expand Energy Corporation Common Stock",
+      "marketCap": 19883118089
+    },
+    {
+      "symbol": "BNJ",
+      "name": "Brookfield Finance Inc. 4.50% Perpetual Subordinated Notes",
+      "marketCap": 19857686016
+    },
+    {
+      "symbol": "AQNB",
+      "name": "Algonquin Power & Utilities Corp. 6.20% Fixed-to-Floating Subordinated Notes Series 2019-A due July 1 2079",
+      "marketCap": 19768963526
+    },
+    {
+      "symbol": "SOJC",
+      "name": "Southern Company (The) Series 2017B 5.25% Junior Subordinated Notes due December 1 2077",
+      "marketCap": 19613845267
+    },
+    {
+      "symbol": "BCE",
+      "name": "BCE Inc. Common Stock",
+      "marketCap": 19583042157
+    },
+    {
+      "symbol": "TSCO",
+      "name": "Tractor Supply Company Common Stock",
+      "marketCap": 19578749666
+    },
+    {
+      "symbol": "VIV",
+      "name": "Telefonica Brasil S.A. American Depositary Shares (Each representing One Common Share)",
+      "marketCap": 19541132842
+    },
+    {
+      "symbol": "SNX",
+      "name": "TD SYNNEX Corporation Common Stock",
+      "marketCap": 19346046418
+    },
+    {
+      "symbol": "TPG",
+      "name": "TPG Inc. Class A Common Stock",
+      "marketCap": 19244914600
+    },
+    {
+      "symbol": "SWKS",
+      "name": "Skyworks Solutions Inc. Common Stock",
+      "marketCap": 19243987563
+    },
+    {
+      "symbol": "LNT",
+      "name": "Alliant Energy Corporation Common Stock",
+      "marketCap": 19159045233
+    },
+    {
+      "symbol": "NVT",
+      "name": "nVent Electric plc Ordinary Shares",
+      "marketCap": 19100890692
+    },
+    {
+      "symbol": "MTSI",
+      "name": "MACOM Technology Solutions Holdings Inc. Common Stock",
+      "marketCap": 19031797242
+    },
+    {
+      "symbol": "ONON",
+      "name": "On Holding AG Class A Ordinary Shares",
+      "marketCap": 18999027239
+    },
+    {
+      "symbol": "RCI",
+      "name": "Rogers Communication Inc. Common Stock",
+      "marketCap": 18983516269
+    },
+    {
+      "symbol": "FTAI",
+      "name": "FTAI Aviation Ltd. Common Stock",
+      "marketCap": 18888737550
+    },
+    {
+      "symbol": "TPL",
+      "name": "Texas Pacific Land Corporation Common Stock",
+      "marketCap": 18885613079
+    },
+    {
+      "symbol": "NDSN",
+      "name": "Nordson Corporation Common Stock",
+      "marketCap": 18853678397
+    },
+    {
+      "symbol": "RDDT",
+      "name": "Reddit Inc. Class A Common Stock",
+      "marketCap": 18843051740
+    },
+    {
+      "symbol": "BPYPM",
+      "name": "Brookfield Property Partners L.P. 6.25% Class A Cumulative Redeemable Preferred Units Series 1",
+      "marketCap": 18779108930
+    },
+    {
+      "symbol": "LEN",
+      "name": "Lennar Corporation Class A Common Stock",
+      "marketCap": 18775086862
+    },
+    {
+      "symbol": "CIB",
+      "name": "Grupo Cibest S.A. American Depositary Shares each representing four Preferred Shares",
+      "marketCap": 18754498514
+    },
+    {
+      "symbol": "GFL",
+      "name": "GFL Environmental Inc. Subordinate voting shares no par value",
+      "marketCap": 18728716961
+    },
+    {
+      "symbol": "BCH",
+      "name": "Banco De Chile ADS",
+      "marketCap": 18718465146
+    },
+    {
+      "symbol": "SOJD",
+      "name": "Southern Company (The) Series 2020A 4.95% Junior Subordinated Notes due January 30 2080",
+      "marketCap": 18678804971
+    },
+    {
+      "symbol": "GEN",
+      "name": "Gen Digital Inc. Common Stock",
+      "marketCap": 18581406826
+    },
+    {
+      "symbol": "ASND",
+      "name": "Ascendis Pharma A/S Ordinary Share",
+      "marketCap": 18471923996
+    },
+    {
+      "symbol": "SNA",
+      "name": "Snap-On Incorporated Common Stock",
+      "marketCap": 18451122856
+    },
+    {
+      "symbol": "PR",
+      "name": "Permian Resources Corporation Class A Common Stock",
+      "marketCap": 18317771428
+    },
+    {
+      "symbol": "BPYPP",
+      "name": "Brookfield Property Partners L.P. 6.50% Class A Cumulative Redeemable Perpetual Preferred Units",
+      "marketCap": 18308516352
+    },
+    {
+      "symbol": "SBAC",
+      "name": "SBA Communications Corporation Class A Common Stock",
+      "marketCap": 18129743170
+    },
+    {
+      "symbol": "CHKP",
+      "name": "Check Point Software Technologies Ltd. Ordinary Shares",
+      "marketCap": 17999320768
+    },
+    {
+      "symbol": "SBS",
+      "name": "Companhia de saneamento Basico Do Estado De Sao Paulo - Sabesp American Depositary Shares (Each repstg 250 Common Shares)",
+      "marketCap": 17957500857
+    },
+    {
+      "symbol": "SSNC",
+      "name": "SS&C Technologies Holdings Inc. Common Stock",
+      "marketCap": 17951678689
+    },
+    {
+      "symbol": "J",
+      "name": "Jacobs Solutions Inc. Common Stock",
+      "marketCap": 17902467840
+    },
+    {
+      "symbol": "WF",
+      "name": "Woori Financial Group Inc. American Depositary Shares (each representing three (3) shares of Common Stock)",
+      "marketCap": 17832690635
+    },
+    {
+      "symbol": "RIVN",
+      "name": "Rivian Automotive Inc. Class A Common Stock",
+      "marketCap": 17829119513
+    },
+    {
+      "symbol": "GIS",
+      "name": "General Mills Inc. Common Stock",
+      "marketCap": 17818449074
+    },
+    {
+      "symbol": "LYB",
+      "name": "LyondellBasell Industries NV Ordinary Shares Class A (Netherlands)",
+      "marketCap": 17807429105
+    },
+    {
+      "symbol": "BG",
+      "name": "Bunge Limited Common Shares",
+      "marketCap": 17800200150
+    },
+    {
+      "symbol": "H",
+      "name": "Hyatt Hotels Corporation Class A Common Stock",
+      "marketCap": 17774935449
+    },
+    {
+      "symbol": "BEN",
+      "name": "Franklin Templeton Inc. Common Stock",
+      "marketCap": 17737129891
+    },
+    {
+      "symbol": "BBIO",
+      "name": "BridgeBio Pharma Inc. Common Stock",
+      "marketCap": 17637262802
+    },
+    {
+      "symbol": "ESS",
+      "name": "Essex Property Trust Inc. Common Stock",
+      "marketCap": 17629765586
+    },
+    {
+      "symbol": "ROL",
+      "name": "Rollins Inc. Common Stock",
+      "marketCap": 17623139247
+    },
+    {
+      "symbol": "KYMR",
+      "name": "Kymera Therapeutics Inc. Common Stock",
+      "marketCap": 17618605643
+    },
+    {
+      "symbol": "PFGC",
+      "name": "Performance Food Group Company Common Stock",
+      "marketCap": 17616642998
+    },
+    {
+      "symbol": "CF",
+      "name": "CF Industries Holdings Inc. Common Stock",
+      "marketCap": 17589297699
+    },
+    {
+      "symbol": "MEDP",
+      "name": "Medpace Holdings Inc. Common Stock",
+      "marketCap": 17580204651
+    },
+    {
+      "symbol": "HST",
+      "name": "Host Hotels & Resorts Inc. Common Stock",
+      "marketCap": 17574253016
+    },
+    {
+      "symbol": "IEX",
+      "name": "IDEX Corporation Common Stock",
+      "marketCap": 17544936047
+    },
+    {
+      "symbol": "SOFI",
+      "name": "SoFi Technologies Inc. Common Stock",
+      "marketCap": 17501378428
+    },
+    {
+      "symbol": "CW",
+      "name": "Curtiss-Wright Corporation Common Stock",
+      "marketCap": 17471259474
+    },
+    {
+      "symbol": "NBIX",
+      "name": "Neurocrine Biosciences Inc. Common Stock",
+      "marketCap": 17468313409
+    },
+    {
+      "symbol": "WES",
+      "name": "Western Midstream Partners LP Common Units Representing Limited Partner Interests",
+      "marketCap": 17462724024
+    },
+    {
+      "symbol": "GIB",
+      "name": "CGI Inc. Common Stock",
+      "marketCap": 17435369602
+    },
+    {
+      "symbol": "RGA",
+      "name": "Reinsurance Group of America Incorporated Common Stock",
+      "marketCap": 17432725381
+    },
+    {
+      "symbol": "RVTY",
+      "name": "Revvity Inc. Common Stock",
+      "marketCap": 17399458472
+    },
+    {
+      "symbol": "RBA",
+      "name": "RB Global Inc. Common Stock",
+      "marketCap": 17338625500
+    },
+    {
+      "symbol": "AS",
+      "name": "Amer Sports Inc. Ordinary Shares",
+      "marketCap": 17332302388
+    },
+    {
+      "symbol": "TLN",
+      "name": "Talen Energy Corporation Common Stock",
+      "marketCap": 17329905982
+    },
+    {
+      "symbol": "BALL",
+      "name": "Ball Corporation Common Stock",
+      "marketCap": 17297674424
+    },
+    {
+      "symbol": "CHTR",
+      "name": "Charter Communications Inc. Class A Common Stock New",
+      "marketCap": 17286021149
+    },
+    {
+      "symbol": "BPYPO",
+      "name": "Brookfield Property Partners L.P. 6.375% Class A Cumulative Redeemable Perpetual Preferred Units Series 2",
+      "marketCap": 17280248653
+    },
+    {
+      "symbol": "CRL",
+      "name": "Charles River Laboratories International Inc. Common Stock",
+      "marketCap": 17238308753
+    },
+    {
+      "symbol": "LDOS",
+      "name": "Leidos Holdings Inc. Common Stock",
+      "marketCap": 17182953072
+    },
+    {
+      "symbol": "KSPI",
+      "name": "Joint Stock Company Kaspi.kz American Depository Shares",
+      "marketCap": 17180118614
+    },
+    {
+      "symbol": "CHRW",
+      "name": "C.H. Robinson Worldwide Inc. Common Stock",
+      "marketCap": 17143129264
+    },
+    {
+      "symbol": "WMG",
+      "name": "Warner Music Group Corp. Class A Common Stock",
+      "marketCap": 17142878419
+    },
+    {
+      "symbol": "SMCI",
+      "name": "Super Micro Computer Inc. Common Stock",
+      "marketCap": 17100357900
+    },
+    {
+      "symbol": "YUMC",
+      "name": "Yum China Holdings Inc. Common Stock",
+      "marketCap": 17082179779
+    },
+    {
+      "symbol": "PAA",
+      "name": "Plains All American Pipeline L.P. Common Units representing Limited Partner Interests",
+      "marketCap": 17040053218
+    },
+    {
+      "symbol": "IP",
+      "name": "International Paper Company Common Stock",
+      "marketCap": 17037313712
+    },
+    {
+      "symbol": "SOJE",
+      "name": "Southern Company (The) Series 2020C 4.20% Junior Subordinated Notes due October 15 2060",
+      "marketCap": 17009551553
+    },
+    {
+      "symbol": "GPC",
+      "name": "Genuine Parts Company Common Stock",
+      "marketCap": 16942880094
+    },
+    {
+      "symbol": "KIM",
+      "name": "Kimco Realty Corporation (HC) Common Stock",
+      "marketCap": 16871410418
+    },
+    {
+      "symbol": "EXEL",
+      "name": "Exelixis Inc. Common Stock",
+      "marketCap": 16792829794
+    },
+    {
+      "symbol": "MAS",
+      "name": "Masco Corporation Common Stock",
+      "marketCap": 16777292618
+    },
+    {
+      "symbol": "OVV",
+      "name": "Ovintiv Inc. (DE)",
+      "marketCap": 16753947728
+    },
+    {
+      "symbol": "MGA",
+      "name": "Magna International Inc. Common Stock",
+      "marketCap": 16691348449
+    },
+    {
+      "symbol": "TYL",
+      "name": "Tyler Technologies Inc. Common Stock",
+      "marketCap": 16627432937
+    },
+    {
+      "symbol": "ULS",
+      "name": "UL Solutions Inc. Class A Common Stock",
+      "marketCap": 16603488847
+    },
+    {
+      "symbol": "JAZZ",
+      "name": "Jazz Pharmaceuticals plc Common Stock (Ireland)",
+      "marketCap": 16598005066
+    },
+    {
+      "symbol": "RBC",
+      "name": "RBC Bearings Incorporated Common Stock",
+      "marketCap": 16564550991
+    },
+    {
+      "symbol": "JLL",
+      "name": "Jones Lang LaSalle Incorporated Common Stock",
+      "marketCap": 16550075154
+    },
+    {
+      "symbol": "JHX",
+      "name": "James Hardie Industries plc. Ordinary Shares",
+      "marketCap": 16533524870
+    },
+    {
+      "symbol": "EWBC",
+      "name": "East West Bancorp Inc. Common Stock",
+      "marketCap": 16500663822
+    },
+    {
+      "symbol": "FSLR",
+      "name": "First Solar Inc. Common Stock",
+      "marketCap": 16470411579
+    },
+    {
+      "symbol": "PKX",
+      "name": "POSCO HOLDINGS INC. American Depositary Shares (Each representing 1/4th of a share of Common Stock)",
+      "marketCap": 16461762437
+    },
+    {
+      "symbol": "TSEM",
+      "name": "Tower Semiconductor Ltd. Ordinary Shares",
+      "marketCap": 16420013370
+    },
+    {
+      "symbol": "ICLR",
+      "name": "ICON plc Ordinary Shares",
+      "marketCap": 16281275988
+    },
+    {
+      "symbol": "WCC",
+      "name": "WESCO International Inc. Common Stock",
+      "marketCap": 16273243356
+    },
+    {
+      "symbol": "SWK",
+      "name": "Stanley Black & Decker Inc. Common Stock",
+      "marketCap": 16258445351
+    },
+    {
+      "symbol": "ALLE",
+      "name": "Allegion plc Ordinary Shares",
+      "marketCap": 16252956018
+    },
+    {
+      "symbol": "BPYPN",
+      "name": "Brookfield Property Partners L.P. 5.750% Class A Cumulative Redeemable Perpetual Preferred Units Series 3",
+      "marketCap": 16233895532
+    },
+    {
+      "symbol": "CSL",
+      "name": "Carlisle Companies Incorporated Common Stock",
+      "marketCap": 16230083977
+    },
+    {
+      "symbol": "HTHT",
+      "name": "H World Group Limited American Depositary Shares",
+      "marketCap": 16154226212
+    },
+    {
+      "symbol": "EMA",
+      "name": "Emera Incorporated Common Shares",
+      "marketCap": 16053181000
+    },
+    {
+      "symbol": "IONQ",
+      "name": "IonQ Inc. Common Stock",
+      "marketCap": 16034228877
+    },
+    {
+      "symbol": "ARMK",
+      "name": "Aramark Common Stock",
+      "marketCap": 15979419765
+    },
+    {
+      "symbol": "CRS",
+      "name": "Carpenter Technology Corporation Common Stock",
+      "marketCap": 15959051729
+    },
+    {
+      "symbol": "TU",
+      "name": "Telus Corporation Ordinary Shares",
+      "marketCap": 15915383200
+    },
+    {
+      "symbol": "INVH",
+      "name": "Invitation Homes Inc. Common Stock",
+      "marketCap": 15873058018
+    },
+    {
+      "symbol": "OWL",
+      "name": "Blue Owl Capital Inc. Class A Common Stock",
+      "marketCap": 15808055438
+    },
+    {
+      "symbol": "DUKB",
+      "name": "Duke Energy Corporation 5.625% Junior Subordinated Debentures due 2078",
+      "marketCap": 15763986407
+    },
+    {
+      "symbol": "LAMR",
+      "name": "Lamar Advertising Company Class A Common Stock",
+      "marketCap": 15715510801
+    },
+    {
+      "symbol": "CX",
+      "name": "Cemex S.A.B. de C.V. Sponsored ADR",
+      "marketCap": 15697311371
+    },
+    {
+      "symbol": "SAIL",
+      "name": "SailPoint Inc. Common Stock",
+      "marketCap": 15674378884
+    },
+    {
+      "symbol": "CACI",
+      "name": "CACI International Inc. Class A Common Stock",
+      "marketCap": 15668894764
+    },
+    {
+      "symbol": "DINO",
+      "name": "HF Sinclair Corporation Common Stock",
+      "marketCap": 15665038101
+    },
+    {
+      "symbol": "HAS",
+      "name": "Hasbro Inc. Common Stock",
+      "marketCap": 15629644321
+    },
+    {
+      "symbol": "GKOS",
+      "name": "Glaukos Corporation Common Stock",
+      "marketCap": 15627973680
+    },
+    {
+      "symbol": "NWS",
+      "name": "News Corporation Class B Common Stock",
+      "marketCap": 15540476627
+    },
+    {
+      "symbol": "ZTO",
+      "name": "ZTO Express (Cayman) Inc. American Depositary Shares each representing one Class A ordinary share.",
+      "marketCap": 15513498964
+    },
+    {
+      "symbol": "CLH",
+      "name": "Clean Harbors Inc. Common Stock",
+      "marketCap": 15486754302
+    },
+    {
+      "symbol": "ZBRA",
+      "name": "Zebra Technologies Corporation Class A Common Stock",
+      "marketCap": 15478117004
+    },
+    {
+      "symbol": "MTZ",
+      "name": "MasTec Inc. Common Stock",
+      "marketCap": 15463531411
+    },
+    {
+      "symbol": "AEG",
+      "name": "Aegon Ltd. New York Registry Shares",
+      "marketCap": 15459240067
+    },
+    {
+      "symbol": "EG",
+      "name": "Everest Group Ltd. Common Stock",
+      "marketCap": 15452115351
+    },
+    {
+      "symbol": "NTSK",
+      "name": "Netskope Inc. Class A Common Stock",
+      "marketCap": 15425908669
+    },
+    {
+      "symbol": "TME",
+      "name": "Tencent Music Entertainment Group American Depositary Shares each representing two Class A Ordinary Shares",
+      "marketCap": 15408525055
+    },
+    {
+      "symbol": "CRBG",
+      "name": "Corebridge Financial Inc. Common Stock",
+      "marketCap": 15364195921
+    },
+    {
+      "symbol": "AIZ",
+      "name": "Assurant Inc. Common Stock",
+      "marketCap": 15321860228
+    },
+    {
+      "symbol": "CNH",
+      "name": "CNH Industrial N.V. Common Shares",
+      "marketCap": 15275890178
+    },
+    {
+      "symbol": "VNOM",
+      "name": "Viper Energy Inc. Class A Common Stock",
+      "marketCap": 15252778990
+    },
+    {
+      "symbol": "APA",
+      "name": "APA Corporation Common Stock",
+      "marketCap": 15177850206
+    },
+    {
+      "symbol": "WPC",
+      "name": "W. P. Carey Inc. REIT",
+      "marketCap": 15108429592
+    },
+    {
+      "symbol": "MKSI",
+      "name": "MKS Inc. Common Stock",
+      "marketCap": 15087480382
+    },
+    {
+      "symbol": "SGI",
+      "name": "Somnigroup International Inc. Common Stock",
+      "marketCap": 15014598001
+    },
+    {
+      "symbol": "WY",
+      "name": "Weyerhaeuser Company Common Stock",
+      "marketCap": 14961544880
+    },
+    {
+      "symbol": "NVR",
+      "name": "NVR Inc. Common Stock",
+      "marketCap": 14941664404
+    },
+    {
+      "symbol": "QNT",
+      "name": "Quantinuum Inc. Class A Common Stock",
+      "marketCap": 14917597119
+    },
+    {
+      "symbol": "MANH",
+      "name": "Manhattan Associates Inc. Common Stock",
+      "marketCap": 14902165457
+    },
+    {
+      "symbol": "FROG",
+      "name": "JFrog Ltd. Ordinary Shares",
+      "marketCap": 14848772662
+    },
+    {
+      "symbol": "COKE",
+      "name": "Coca-Cola Consolidated Inc. Common Stock",
+      "marketCap": 14730678262
+    },
+    {
+      "symbol": "MAIR",
+      "name": "Madison Air Solutions Corporation Class A Common Stock",
+      "marketCap": 14688797070
+    },
+    {
+      "symbol": "PAAS",
+      "name": "Pan American Silver Corp. Common Stock",
+      "marketCap": 14662170320
+    },
+    {
+      "symbol": "PS",
+      "name": "Pershing Square Inc. Common Stock",
+      "marketCap": 14632000000
+    },
+    {
+      "symbol": "CG",
+      "name": "The Carlyle Group Inc. Common Stock",
+      "marketCap": 14630835434
+    },
+    {
+      "symbol": "AKAM",
+      "name": "Akamai Technologies Inc. Common Stock",
+      "marketCap": 14629165220
+    },
+    {
+      "symbol": "TRU",
+      "name": "TransUnion Common Stock",
+      "marketCap": 14598085000
+    },
+    {
+      "symbol": "LECO",
+      "name": "Lincoln Electric Holdings Inc. Common Shares",
+      "marketCap": 14577430807
+    },
+    {
+      "symbol": "SUI",
+      "name": "Sun Communities Inc. Common Stock",
+      "marketCap": 14552479556
+    },
+    {
+      "symbol": "BSAC",
+      "name": "Banco Santander - Chile ADS",
+      "marketCap": 14543329836
+    },
+    {
+      "symbol": "BURL",
+      "name": "Burlington Stores Inc. Common Stock",
+      "marketCap": 14519021576
+    },
+    {
+      "symbol": "SOLV",
+      "name": "Solventum Corporation Common Stock",
+      "marketCap": 14516107929
+    },
+    {
+      "symbol": "OHI",
+      "name": "Omega Healthcare Investors Inc. Common Stock",
+      "marketCap": 14473792120
+    },
+    {
+      "symbol": "DT",
+      "name": "Dynatrace Inc. Common Stock",
+      "marketCap": 14401726035
+    },
+    {
+      "symbol": "EQH",
+      "name": "Equitable Holdings Inc. Common Stock",
+      "marketCap": 14400574902
+    },
+    {
+      "symbol": "WSE",
+      "name": "Wise Group plc Class A Ordinary Shares",
+      "marketCap": 14333980407
+    },
+    {
+      "symbol": "DOCU",
+      "name": "DocuSign Inc. Common Stock",
+      "marketCap": 14331680019
+    },
+    {
+      "symbol": "APOS",
+      "name": "Apollo Global Management Inc. 7.625% Fixed-Rate Resettable Junior Subordinated Notes due 2053",
+      "marketCap": 14289614859
+    },
+    {
+      "symbol": "SITM",
+      "name": "SiTime Corporation Common Stock",
+      "marketCap": 14269868535
+    },
+    {
+      "symbol": "PNFP",
+      "name": "Pinnacle Financial Partners Inc. Common stock",
+      "marketCap": 14197867556
+    },
+    {
+      "symbol": "SJM",
+      "name": "The J.M. Smucker Company Common Stock",
+      "marketCap": 14179610116
+    },
+    {
+      "symbol": "FICO",
+      "name": "Fair Isaac Corporation Common Stock",
+      "marketCap": 14177266401
+    },
+    {
+      "symbol": "TXT",
+      "name": "Textron Inc. Common Stock",
+      "marketCap": 14174543243
+    },
+    {
+      "symbol": "DOC",
+      "name": "Healthpeak Properties Inc. Common Stock",
+      "marketCap": 14170124104
+    },
+    {
+      "symbol": "LTM",
+      "name": "LATAM Airlines Group S.A. American Depositary Shares (each representing two thousand (2000) shares of Common Stock)",
+      "marketCap": 14091260247
+    },
+    {
+      "symbol": "AHR",
+      "name": "American Healthcare REIT Inc. Common Stock",
+      "marketCap": 14070309032
+    },
+    {
+      "symbol": "LOGI",
+      "name": "Logitech International S.A. Ordinary Shares",
+      "marketCap": 14045708598
+    },
+    {
+      "symbol": "PAG",
+      "name": "Penske Automotive Group Inc. Common Stock",
+      "marketCap": 14017465693
+    },
+    {
+      "symbol": "AVY",
+      "name": "Avery Dennison Corporation Common Stock",
+      "marketCap": 14010392021
+    },
+    {
+      "symbol": "NLY",
+      "name": "Annaly Capital Management Inc. Common Stock",
+      "marketCap": 13949113919
+    },
+    {
+      "symbol": "NWSA",
+      "name": "News Corporation Class A Common Stock",
+      "marketCap": 13880605463
+    },
+    {
+      "symbol": "GNRC",
+      "name": "Generac Holdlings Inc. Common Stock",
+      "marketCap": 13854152313
+    },
+    {
+      "symbol": "ARCC",
+      "name": "Ares Capital Corporation Common Stock",
+      "marketCap": 13819200808
+    },
+    {
+      "symbol": "VLYPN",
+      "name": "Valley National Bancorp 8.250% Fixed-Rate Reset Non-Cumulative Perpetual Preferred Stock Series C",
+      "marketCap": 13815613423
+    },
+    {
+      "symbol": "SQM",
+      "name": "Sociedad Quimica y Minera S.A. Common Stock",
+      "marketCap": 13753460455
+    },
+    {
+      "symbol": "RPM",
+      "name": "RPM International Inc. Common Stock",
+      "marketCap": 13750682456
+    },
+    {
+      "symbol": "REG",
+      "name": "Regency Centers Corporation Common Stock",
+      "marketCap": 13749030856
+    },
+    {
+      "symbol": "KKRS",
+      "name": "KKR Group Finance Co. IX LLC 4.625% Subordinated Notes due 2061",
+      "marketCap": 13667577661
+    },
+    {
+      "symbol": "PAC",
+      "name": "Grupo Aeroportuario Del Pacifico S.A. B. de C.V. Grupo Aeroportuario Del Pacifico S.A. de C.V. (each representing 10 Series B shares)",
+      "marketCap": 13666378018
+    },
+    {
+      "symbol": "ELAN",
+      "name": "Elanco Animal Health Incorporated Common Stock",
+      "marketCap": 13630284117
+    },
+    {
+      "symbol": "CHYM",
+      "name": "Chime Financial Inc. Class A Common Stock",
+      "marketCap": 13624252516
+    },
+    {
+      "symbol": "MAA",
+      "name": "Mid-America Apartment Communities Inc. Common Stock",
+      "marketCap": 13615283107
+    },
+    {
+      "symbol": "CLX",
+      "name": "Clorox Company (The) Common Stock",
+      "marketCap": 13567296878
+    },
+    {
+      "symbol": "W",
+      "name": "Wayfair Inc. Class A Common Stock",
+      "marketCap": 13566311652
+    },
+    {
+      "symbol": "JBS",
+      "name": "JBS N.V. Class A Common Shares",
+      "marketCap": 13537584374
+    },
+    {
+      "symbol": "FIS",
+      "name": "Fidelity National Information Services Inc. Common Stock",
+      "marketCap": 13464752885
+    },
+    {
+      "symbol": "CART",
+      "name": "Maplebear Inc. Common Stock",
+      "marketCap": 13445321714
+    },
+    {
+      "symbol": "BAX",
+      "name": "Baxter International Inc. Common Stock",
+      "marketCap": 13438119183
+    },
+    {
+      "symbol": "CDE",
+      "name": "Coeur Mining Inc. Common Stock",
+      "marketCap": 13438030696
+    },
+    {
+      "symbol": "TIGO",
+      "name": "Millicom International Cellular S.A. Common Stock",
+      "marketCap": 13433423669
+    },
+    {
+      "symbol": "WTRG",
+      "name": "Essential Utilities Inc. Common Stock",
+      "marketCap": 13431036182
+    },
+    {
+      "symbol": "BTSG",
+      "name": "BrightSpring Health Services Inc. Common Stock",
+      "marketCap": 13415542541
+    },
+    {
+      "symbol": "VLYPP",
+      "name": "Valley National Bancorp 6.25% Fixed-to-Floating Rate Non-Cumulative Perpetual Preferred Stock Series A",
+      "marketCap": 13337317216
+    },
+    {
+      "symbol": "CCK",
+      "name": "Crown Holdings Inc.",
+      "marketCap": 13309780444
+    },
+    {
+      "symbol": "CR",
+      "name": "Crane Company Common Stock",
+      "marketCap": 13298156351
+    },
+    {
+      "symbol": "TOL",
+      "name": "Toll Brothers Inc. Common Stock",
+      "marketCap": 13255806685
+    },
+    {
+      "symbol": "BEPC",
+      "name": "Brookfield Renewable Corporation Brookfield Renewable Corporation Class A Subordinate Voting Shares",
+      "marketCap": 13193585157
+    },
+    {
+      "symbol": "RNR",
+      "name": "RenaissanceRe Holdings Ltd. Common Stock",
+      "marketCap": 13182298684
+    },
+    {
+      "symbol": "WSO",
+      "name": "Watsco Inc. Common Stock",
+      "marketCap": 13116040846
+    },
+    {
+      "symbol": "CSGP",
+      "name": "CoStar Group Inc. Common Stock",
+      "marketCap": 13092056653
+    },
+    {
+      "symbol": "EHC",
+      "name": "Encompass Health Corporation Common Stock",
+      "marketCap": 13075952668
+    },
+    {
+      "symbol": "MKC",
+      "name": "McCormick & Company Incorporated Common Stock",
+      "marketCap": 13010612882
+    },
+    {
+      "symbol": "KEP",
+      "name": "Korea Electric Power Corporation Common Stock",
+      "marketCap": 12967674355
+    },
+    {
+      "symbol": "NTNX",
+      "name": "Nutanix Inc. Class A Common Stock",
+      "marketCap": 12964411504
+    },
+    {
+      "symbol": "CET",
+      "name": "Central Securities Corporation Common Stock",
+      "marketCap": 12962869712
+    },
+    {
+      "symbol": "FUTU",
+      "name": "Futu Holdings Limited American Depositary Shares",
+      "marketCap": 12957095440
+    },
+    {
+      "symbol": "SNN",
+      "name": "Smith & Nephew SNATS Inc. Common Stock",
+      "marketCap": 12950655885
+    },
+    {
+      "symbol": "BMRN",
+      "name": "BioMarin Pharmaceutical Inc. Common Stock",
+      "marketCap": 12919438758
+    },
+    {
+      "symbol": "IVZ",
+      "name": "Invesco Ltd Common Stock",
+      "marketCap": 12900174330
+    },
+    {
+      "symbol": "FN",
+      "name": "Fabrinet Ordinary Shares",
+      "marketCap": 12891165875
+    },
+    {
+      "symbol": "BSY",
+      "name": "Bentley Systems Incorporated Class B Common Stock",
+      "marketCap": 12835478184
+    },
+    {
+      "symbol": "GME",
+      "name": "GameStop Corporation Common Stock",
+      "marketCap": 12834505186
+    },
+    {
+      "symbol": "TXRH",
+      "name": "Texas Roadhouse Inc. Common Stock",
+      "marketCap": 12833698335
+    },
+    {
+      "symbol": "VLYPO",
+      "name": "Valley National Bancorp 5.50% Fixed-to-Floating Rate Non-Cumulative Perpetual Preferred Stock Series B",
+      "marketCap": 12812290920
+    },
+    {
+      "symbol": "CNA",
+      "name": "CNA Financial Corporation Common Stock",
+      "marketCap": 12800060789
+    },
+    {
+      "symbol": "SEIC",
+      "name": "SEI Investments Company Common Stock",
+      "marketCap": 12798001959
+    },
+    {
+      "symbol": "RDY",
+      "name": "Dr. Reddy's Laboratories Ltd Common Stock",
+      "marketCap": 12774424926
+    },
+    {
+      "symbol": "BJ",
+      "name": "BJ's Wholesale Club Holdings Inc. Common Stock",
+      "marketCap": 12771409265
+    },
+    {
+      "symbol": "YPF",
+      "name": "YPF Sociedad Anonima American Depositary Shares",
+      "marketCap": 12770866389
+    },
+    {
+      "symbol": "AFG",
+      "name": "American Financial Group Inc. Common Stock",
+      "marketCap": 12743014170
+    },
+    {
+      "symbol": "UNM",
+      "name": "Unum Group Common Stock",
+      "marketCap": 12737973046
+    },
+    {
+      "symbol": "PEN",
+      "name": "Penumbra Inc. Common Stock",
+      "marketCap": 12732028787
+    },
+    {
+      "symbol": "ERIE",
+      "name": "Erie Indemnity Company Class A Common Stock",
+      "marketCap": 12701768918
+    },
+    {
+      "symbol": "QXO",
+      "name": "QXO Inc. Common Stock",
+      "marketCap": 12692695360
+    },
+    {
+      "symbol": "PNW",
+      "name": "Pinnacle West Capital Corporation Common Stock",
+      "marketCap": 12686130337
+    },
+    {
+      "symbol": "TEM",
+      "name": "Tempus AI Inc. Class A Common Stock",
+      "marketCap": 12619051015
+    },
+    {
+      "symbol": "RTO",
+      "name": "Rentokil Initial plc American Depositary Shares (each representing five (5) Ordinary Shares)",
+      "marketCap": 12615044000
+    },
+    {
+      "symbol": "DTM",
+      "name": "DT Midstream Inc. Common Stock",
+      "marketCap": 12540740337
+    },
+    {
+      "symbol": "GWRE",
+      "name": "Guidewire Software Inc. Common Stock",
+      "marketCap": 12508710299
+    },
+    {
+      "symbol": "TRMB",
+      "name": "Trimble Inc. Common Stock",
+      "marketCap": 12491451124
+    },
+    {
+      "symbol": "WTS",
+      "name": "Watts Water Technologies Inc. Class A Common Stock",
+      "marketCap": 12446670394
+    },
+    {
+      "symbol": "LII",
+      "name": "Lennox International Inc. Common Stock",
+      "marketCap": 12427922982
+    },
+    {
+      "symbol": "PINS",
+      "name": "Pinterest Inc. Class A Common Stock",
+      "marketCap": 12359093952
+    },
+    {
+      "symbol": "ELS",
+      "name": "Equity Lifestyle Properties Inc. Common Stock",
+      "marketCap": 12345512342
+    },
+    {
+      "symbol": "FLUT",
+      "name": "Flutter Entertainment plc Ordinary Shares",
+      "marketCap": 12344858395
+    },
+    {
+      "symbol": "RYAN",
+      "name": "Ryan Specialty Holdings Inc. Class A Common Stock",
+      "marketCap": 12319932392
+    },
+    {
+      "symbol": "DKS",
+      "name": "Dick's Sporting Goods Inc Common Stock",
+      "marketCap": 12313530452
+    },
+    {
+      "symbol": "HII",
+      "name": "Huntington Ingalls Industries Inc. Common Stock",
+      "marketCap": 12258831205
+    },
+    {
+      "symbol": "AMH",
+      "name": "American Homes 4 Rent Common Shares of Beneficial Interest",
+      "marketCap": 12256152930
+    },
+    {
+      "symbol": "AGI",
+      "name": "Alamos Gold Inc. Class A Common Shares",
+      "marketCap": 12226172944
+    },
+    {
+      "symbol": "SLMBP",
+      "name": "SLM Corporation Floating Rate Non-Cumulative Preferred Stock Series B",
+      "marketCap": 12199656874
+    },
+    {
+      "symbol": "PCOR",
+      "name": "Procore Technologies Inc. Common Stock",
+      "marketCap": 12165372302
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile Inc. Class A Common Stock",
+      "marketCap": 12144830832
+    },
+    {
+      "symbol": "BWXT",
+      "name": "BWX Technologies Inc. Common Stock",
+      "marketCap": 12089944744
+    },
+    {
+      "symbol": "JKHY",
+      "name": "Jack Henry & Associates Inc. Common Stock",
+      "marketCap": 12024544109
+    },
+    {
+      "symbol": "MICC",
+      "name": "The Magnum Ice Cream Company N.V. Ordinary Shares",
+      "marketCap": 12021719975
+    },
+    {
+      "symbol": "JAN",
+      "name": "Janus Living Inc. Class A-1 Common Stock",
+      "marketCap": 11913334877
+    },
+    {
+      "symbol": "GDDY",
+      "name": "GoDaddy Inc. Class A Common Stock",
+      "marketCap": 11908569265
+    },
+    {
+      "symbol": "INIO",
+      "name": "INNIO N.V. Ordinary Shares",
+      "marketCap": 11865000000
+    },
+    {
+      "symbol": "EQX",
+      "name": "Equinox Gold Corp. Common Shares",
+      "marketCap": 11830373469
+    },
+    {
+      "symbol": "RRC",
+      "name": "Range Resources Corporation Common Stock",
+      "marketCap": 11774511411
+    },
+    {
+      "symbol": "UDR",
+      "name": "UDR Inc. Common Stock",
+      "marketCap": 11740728929
+    },
+    {
+      "symbol": "DPZ",
+      "name": "Domino's Pizza Inc Common Stock",
+      "marketCap": 11728759806
+    },
+    {
+      "symbol": "MLI",
+      "name": "Mueller Industries Inc. Common Stock",
+      "marketCap": 11720482466
+    },
+    {
+      "symbol": "CRCL",
+      "name": "Circle Internet Group Inc. Class A Common Stock",
+      "marketCap": 11696256011
+    },
+    {
+      "symbol": "IT",
+      "name": "Gartner Inc. Common Stock",
+      "marketCap": 11673834816
+    },
+    {
+      "symbol": "GGG",
+      "name": "Graco Inc. Common Stock",
+      "marketCap": 11673705858
+    },
+    {
+      "symbol": "SUZ",
+      "name": "Suzano S.A. American Depositary Shares (each representing One Ordinary Share)",
+      "marketCap": 11648843822
+    },
+    {
+      "symbol": "BAH",
+      "name": "Booz Allen Hamilton Holding Corporation Common Stock",
+      "marketCap": 11632546735
+    },
+    {
+      "symbol": "GL",
+      "name": "Globe Life Inc. Common Stock",
+      "marketCap": 11614701755
+    },
+    {
+      "symbol": "GRAB",
+      "name": "Grab Holdings Limited Class A Ordinary Shares",
+      "marketCap": 11604363446
+    },
+    {
+      "symbol": "R",
+      "name": "Ryder System Inc. Common Stock",
+      "marketCap": 11558103790
+    },
+    {
+      "symbol": "AR",
+      "name": "Antero Resources Corporation Common Stock",
+      "marketCap": 11549849280
+    },
+    {
+      "symbol": "NXT",
+      "name": "Nextpower Inc. Common Stock",
+      "marketCap": 11547637779
+    },
+    {
+      "symbol": "EVR",
+      "name": "Evercore Inc. Class A Common Stock",
+      "marketCap": 11508184218
+    },
+    {
+      "symbol": "NYT",
+      "name": "New York Times Company (The) Common Stock",
+      "marketCap": 11493996270
+    },
+    {
+      "symbol": "FMS",
+      "name": "Fresenius Medical Care AG American Depositary Shares (Each representing 1/2 of an Ordinary Share)",
+      "marketCap": 11470394507
+    },
+    {
+      "symbol": "FNF",
+      "name": "Fidelity National Financial Inc. Common Stock",
+      "marketCap": 11465243354
+    },
+    {
+      "symbol": "LI",
+      "name": "Li Auto Inc. American Depositary Shares",
+      "marketCap": 11458543196
+    },
+    {
+      "symbol": "SREA",
+      "name": "DBA Sempra 5.750% Junior Subordinated Notes due 2079",
+      "marketCap": 11447277420
+    },
+    {
+      "symbol": "FDS",
+      "name": "FactSet Research Systems Inc. Common Stock",
+      "marketCap": 11435902649
+    },
+    {
+      "symbol": "FIVE",
+      "name": "Five Below Inc. Common Stock",
+      "marketCap": 11419186804
+    },
+    {
+      "symbol": "SKM",
+      "name": "SK Telecom Co. Ltd. Common Stock",
+      "marketCap": 11332871100
+    },
+    {
+      "symbol": "RRX",
+      "name": "Regal Rexnord Corporation Common Stock",
+      "marketCap": 11328187462
+    },
+    {
+      "symbol": "PNR",
+      "name": "Pentair plc. Ordinary Share",
+      "marketCap": 11301954939
+    },
+    {
+      "symbol": "FRHC",
+      "name": "Freedom Holding Corp. Common Stock",
+      "marketCap": 11278135211
+    },
+    {
+      "symbol": "SOLS",
+      "name": "Solstice Advanced Materials Inc. Common Stock",
+      "marketCap": 11260240167
+    },
+    {
+      "symbol": "SIRI",
+      "name": "SiriusXM Holdings Inc. Common Stock",
+      "marketCap": 11230244113
+    },
+    {
+      "symbol": "PAYC",
+      "name": "Paycom Software Inc. Common Stock",
+      "marketCap": 11214112809
+    },
+    {
+      "symbol": "GSAT",
+      "name": "Globalstar Inc. Common Stock",
+      "marketCap": 11212074554
+    },
+    {
+      "symbol": "LTH",
+      "name": "Life Time Group Holdings Inc. Common Stock",
+      "marketCap": 11147071755
+    },
+    {
+      "symbol": "HZN",
+      "name": "Bright Horizon Energy Corporation Common Stock",
+      "marketCap": 11133500790
+    },
+    {
+      "symbol": "FLS",
+      "name": "Flowserve Corporation Common Stock",
+      "marketCap": 11122161978
+    },
+    {
+      "symbol": "AIT",
+      "name": "Applied Industrial Technologies Inc. Common Stock",
+      "marketCap": 11090330333
+    },
+    {
+      "symbol": "RGEN",
+      "name": "Repligen Corporation Common Stock",
+      "marketCap": 11086933119
+    },
+    {
+      "symbol": "HALO",
+      "name": "Halozyme Therapeutics Inc. Common Stock",
+      "marketCap": 11071511100
+    },
+    {
+      "symbol": "TLK",
+      "name": "PT Telekomunikasi Indonesia Tbk",
+      "marketCap": 11030577818
+    },
+    {
+      "symbol": "ALLY",
+      "name": "Ally Financial Inc. Common Stock",
+      "marketCap": 10997148317
+    },
+    {
+      "symbol": "COO",
+      "name": "The Cooper Companies Inc. Common Stock",
+      "marketCap": 10981468229
+    },
+    {
+      "symbol": "MOH",
+      "name": "Molina Healthcare Inc Common Stock",
+      "marketCap": 10969308000
+    },
+    {
+      "symbol": "ENSG",
+      "name": "The Ensign Group Inc. Common Stock",
+      "marketCap": 10952293228
+    },
+    {
+      "symbol": "ENLT",
+      "name": "Enlight Renewable Energy Ltd. Ordinary Shares",
+      "marketCap": 10941939519
+    },
+    {
+      "symbol": "ALGN",
+      "name": "Align Technology Inc. Common Stock",
+      "marketCap": 10918444510
+    },
+    {
+      "symbol": "GLPI",
+      "name": "Gaming and Leisure Properties Inc. Common Stock",
+      "marketCap": 10911076904
+    },
+    {
+      "symbol": "UHAL",
+      "name": "U-Haul Holding Company Common Stock",
+      "marketCap": 10893090398
+    },
+    {
+      "symbol": "LULU",
+      "name": "lululemon athletica inc. Common Stock",
+      "marketCap": 10888859880
+    },
+    {
+      "symbol": "NVMI",
+      "name": "Nova Ltd. Ordinary Shares",
+      "marketCap": 10874543870
+    },
+    {
+      "symbol": "ALSN",
+      "name": "Allison Transmission Holdings Inc. Common Stock",
+      "marketCap": 10865088253
+    },
+    {
+      "symbol": "PRAX",
+      "name": "Praxis Precision Medicines Inc. Common Stock",
+      "marketCap": 10820605197
+    },
+    {
+      "symbol": "DECK",
+      "name": "Deckers Outdoor Corporation Common Stock",
+      "marketCap": 10809209347
+    },
+    {
+      "symbol": "ACM",
+      "name": "AECOM Common Stock",
+      "marketCap": 10782045821
+    },
+    {
+      "symbol": "OGE",
+      "name": "OGE Energy Corp Common Stock",
+      "marketCap": 10772490557
+    },
+    {
+      "symbol": "HRL",
+      "name": "Hormel Foods Corporation Common Stock",
+      "marketCap": 10737915985
+    },
+    {
+      "symbol": "DCI",
+      "name": "Donaldson Company Inc. Common Stock",
+      "marketCap": 10670866125
+    },
+    {
+      "symbol": "SATA",
+      "name": "Strive Inc. Variable Rate Series A Perpetual Preferred Stock",
+      "marketCap": 10662669023
+    },
+    {
+      "symbol": "TGTX",
+      "name": "TG Therapeutics Inc. Common Stock",
+      "marketCap": 10651387369
+    },
+    {
+      "symbol": "SATS",
+      "name": "Strive Inc. 15% Series A Perpetual SATS Preferred Stock",
+      "marketCap": 10646068460
+    },
+    {
+      "symbol": "RIG",
+      "name": "Transocean Ltd (Switzerland) Common Stock",
+      "marketCap": 10635368497
+    },
+    {
+      "symbol": "EMBJ",
+      "name": "Embraer S.A. Common Stock",
+      "marketCap": 10632803989
+    },
+    {
+      "symbol": "SMTC",
+      "name": "Semtech Corporation Common Stock",
+      "marketCap": 10630790608
+    },
+    {
+      "symbol": "KRYS",
+      "name": "Krystal Biotech Inc. Common Stock",
+      "marketCap": 10615302340
+    },
+    {
+      "symbol": "KNX",
+      "name": "Knight-Swift Transportation Holdings Inc.",
+      "marketCap": 10559343990
+    },
+    {
+      "symbol": "EGP",
+      "name": "EastGroup Properties Inc. Common Stock",
+      "marketCap": 10530688730
+    },
+    {
+      "symbol": "MDGL",
+      "name": "Madrigal Pharmaceuticals Inc. Common Stock",
+      "marketCap": 10528101636
+    },
+    {
+      "symbol": "BWA",
+      "name": "BorgWarner Inc. Common Stock",
+      "marketCap": 10521652674
+    },
+    {
+      "symbol": "KLAR",
+      "name": "Klarna Group plc Ordinary Shares",
+      "marketCap": 10454123253
+    },
+    {
+      "symbol": "FRO",
+      "name": "Frontline Plc Ordinary Shares",
+      "marketCap": 10438787265
+    },
+    {
+      "symbol": "VSAT",
+      "name": "ViaSat Inc. Common Stock",
+      "marketCap": 10432258946
+    },
+    {
+      "symbol": "LLYVK",
+      "name": "Liberty Live Holdings Inc. Series C Liberty Live Group Common Stock",
+      "marketCap": 10415941523
+    },
+    {
+      "symbol": "LFUS",
+      "name": "Littelfuse Inc. Common Stock",
+      "marketCap": 10276496868
+    },
+    {
+      "symbol": "DVA",
+      "name": "DaVita Inc. Common Stock",
+      "marketCap": 10233201000
+    },
+    {
+      "symbol": "LLYVA",
+      "name": "Liberty Live Holdings Inc. Series A Liberty Live Group Common Stock",
+      "marketCap": 10217209665
+    },
+    {
+      "symbol": "IAG",
+      "name": "Iamgold Corporation Ordinary Shares",
+      "marketCap": 10209100500
+    },
+    {
+      "symbol": "TX",
+      "name": "Ternium S.A. Ternium S.A. American Depositary Shares (each representing ten shares USD1.00 par value)",
+      "marketCap": 10178553104
+    },
+    {
+      "symbol": "UHS",
+      "name": "Universal Health Services Inc. Common Stock",
+      "marketCap": 10129476957
+    },
+    {
+      "symbol": "QGEN",
+      "name": "Qiagen N.V. Common Shares",
+      "marketCap": 10124452615
+    },
+    {
+      "symbol": "ALB",
+      "name": "Albemarle Corporation Common Stock",
+      "marketCap": 10120524650
+    },
+    {
+      "symbol": "AGNC",
+      "name": "AGNC Investment Corp. Common Stock",
+      "marketCap": 10114016797
+    },
+    {
+      "symbol": "STLA",
+      "name": "Stellantis N.V. Common Shares",
+      "marketCap": 10112216354
+    },
+    {
+      "symbol": "FHN",
+      "name": "First Horizon Corporation Common Stock",
+      "marketCap": 10104736933
+    },
+    {
+      "symbol": "BXP",
+      "name": "BXP Inc. Common Stock",
+      "marketCap": 10098669683
+    },
+    {
+      "symbol": "TTC",
+      "name": "Toro Company (The) Common Stock",
+      "marketCap": 10090169461
+    },
+    {
+      "symbol": "AM",
+      "name": "Antero Midstream Corporation Common Stock",
+      "marketCap": 10082225370
+    },
+    {
+      "symbol": "SF",
+      "name": "Stifel Financial Corporation Common Stock",
+      "marketCap": 10079454012
+    },
+    {
+      "symbol": "STN",
+      "name": "Stantec Inc Common Stock",
+      "marketCap": 10064918546
+    },
+    {
+      "symbol": "CUBE",
+      "name": "CubeSmart Common Shares",
+      "marketCap": 10037482727
+    },
+    {
+      "symbol": "SCI",
+      "name": "Service Corporation International Common Stock",
+      "marketCap": 10021807473
+    }
+  ],
+  "lastUniverseSync": "2026-12-06T00:31:32.825Z",
+  "lastScanTime": "2026-12-05 18:31:31 CT",
+  "lastScanNote": "Scanned 7/125 companies · 0 new flow rows · 25 active contracts (baselineRun=false)",
+  "totalScanCount": 1,
+  "baselineDate": null,
+  "baselineTime": null,
+  "baselineCoverage": null,
+  "priorityPins": [
+    "NVDA",
+    "TSLA",
+    "AAPL",
+    "AMZN",
+    "AMD",
+    "MU"
+  ],
+  "priorityRemoved": [],
+  "prioritySet": [
+    {
+      "symbol": "NVDA",
+      "source": "pin"
+    },
+    {
+      "symbol": "TSLA",
+      "source": "pin"
+    },
+    {
+      "symbol": "AAPL",
+      "source": "pin"
+    },
+    {
+      "symbol": "AMZN",
+      "source": "pin"
+    },
+    {
+      "symbol": "AMD",
+      "source": "pin"
+    },
+    {
+      "symbol": "MU",
+      "source": "pin"
+    }
+  ],
+  "trackedTrades": [],
+  "wheelPositions": [],
+  "alertHistory": [],
+  "lastAccumulationTickers": [],
+  "recap1450Contracts": [],
+  "recap1450Accum": [],
+  "lastRecap1450": "2026-12-05"
+}
