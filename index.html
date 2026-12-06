@@ -3,158 +3,313 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Options Flow Scanner — Hosted & Static Hybrid</title>
+<title>Options Flow — Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0e14;
-    --bg-panel: #121722;
-    --bg-card: #161c2a;
-    --bg-hover: #1d2536;
-    --border: #252f44;
-    --text: #e2e8f0;
-    --text-muted: #8b9bb4;
-    --green: #10b981;
-    --green-bg: rgba(16, 185, 129, 0.14);
-    --red: #ef4444;
-    --red-bg: rgba(239, 68, 68, 0.14);
+    --bg: #080a0f;
+    --bg-elevated: #0d1017;
+    --bg-surface: #11151f;
+    --bg-row-alt: #0b0e15;
+    --bg-hover: #171d2b;
+    --border: #1c2230;
+    --border-subtle: #141923;
+    --text: #e6edf3;
+    --text-dim: #7d8590;
+    --text-muted: #545d68;
+    --bull: #00e676;
+    --bull-dim: rgba(0, 230, 118, 0.12);
+    --bull-border: rgba(0, 230, 118, 0.3);
+    --bear: #ff4d4f;
+    --bear-dim: rgba(255, 77, 79, 0.12);
+    --bear-border: rgba(255, 77, 79, 0.3);
+    --neut: #8b949e;
+    --neut-dim: rgba(139, 148, 158, 0.12);
+    --god: #e040fb;
+    --god-bg: linear-gradient(90deg, rgba(224, 64, 251, 0.14) 0%, rgba(124, 77, 255, 0.06) 100%);
+    --unusual: #9d7bff;
+    --unusual-bg: rgba(157, 123, 255, 0.08);
+    --accent: #38bdf8;
     --amber: #f59e0b;
     --orange: #f97316;
-    --violet: #8b5cf6;
-    --violet-bg: rgba(139, 92, 246, 0.15);
-    --fuchsia: #d946ef;
-    --fuchsia-bg: linear-gradient(90deg, rgba(217, 70, 239, 0.22), rgba(139, 92, 246, 0.18));
-    --cyan: #06b6d4;
+    --red: #ff4d4f;
+    --green: #00e676;
+    --cyan: #38bdf8;
+    --fuchsia: #e040fb;
+    --violet: #9d7bff;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-    font-size: 13px;
-    line-height: 1.45;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a, button { font-family: inherit; cursor: pointer; }
+
+  /* TOP NAVBAR (CheddarFlow / FlowAlgo sleek bar) */
   .header {
-    background: var(--bg-panel);
+    background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 0 18px;
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: 50;
   }
   .header-top {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    height: 50px;
+    gap: 12px;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
   }
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bull);
+    box-shadow: 0 0 8px var(--bull);
+  }
   .brand h1 {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.06em;
     color: #fff;
   }
   .badge-mode {
-    font-size: 11px;
-    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
     border-radius: 4px;
-    background: rgba(6, 182, 212, 0.15);
-    color: var(--cyan);
-    border: 1px solid rgba(6, 182, 212, 0.35);
-    font-weight: 600;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.25);
   }
+
   .nav-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
   }
   .nav-btn {
-    background: var(--bg-card);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 6px;
+    background: transparent;
+    color: var(--text-dim);
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0 12px;
+    height: 50px;
     font-weight: 600;
-    font-size: 12px;
-    transition: 0.15s;
+    font-size: 12.5px;
+    transition: color 0.15s, border-color 0.15s;
   }
-  .nav-btn:hover { background: var(--bg-hover); color: #fff; }
+  .nav-btn:hover { color: #fff; }
   .nav-btn.active {
-    background: var(--violet);
     color: #fff;
-    border-color: var(--violet);
+    border-bottom-color: var(--accent);
   }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* SLIM TELEMETRY STRIP */
   .stats-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    background: var(--bg);
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    padding: 6px 0;
+    border-top: 1px solid var(--border-subtle);
   }
-  .stat-item b { color: #fff; font-weight: 600; }
+  .stat-item b { color: var(--text); font-weight: 600; }
   .wipe-amber { color: var(--amber) !important; font-weight: 700; }
   .wipe-orange { color: var(--orange) !important; font-weight: 700; }
   .wipe-red { color: var(--red) !important; font-weight: 700; }
 
+  /* PRIORITY TICKER RIBBON */
   .priority-bar {
-    background: #101520;
-    border-bottom: 1px solid var(--border);
-    padding: 8px 16px;
+    background: #0a0d14;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 6px 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
+    gap: 6px;
+    font-size: 11px;
   }
   .priority-chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    background: var(--bg-card);
+    gap: 4px;
+    background: var(--bg-surface);
     border: 1px solid var(--border);
-    padding: 2px 8px;
+    padding: 1px 7px;
     border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
     color: #fff;
   }
-  .priority-chip span.src { color: var(--text-muted); font-size: 10.5px; }
+  .priority-chip span.src { color: var(--text-muted); font-size: 10px; font-family: var(--font-sans); }
   .priority-chip button {
     background: none;
     border: none;
-    color: var(--red);
-    font-weight: 700;
+    color: var(--text-dim);
+    font-size: 12px;
     padding: 0 2px;
   }
+  .priority-chip button:hover { color: var(--bear); }
 
-  .container { padding: 14px 16px; max-width: 1680px; margin: 0 auto; }
-  .panel {
-    background: var(--bg-panel);
+  /* MAIN LAYOUT */
+  .container { padding: 14px 18px; max-width: 1760px; margin: 0 auto; }
+
+  /* COMPACT CONTROL BAR (CheddarFlow style) */
+  .toolbar-shell {
+    background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 12px;
+    padding: 10px 14px;
     margin-bottom: 12px;
+  }
+  .toolbar-primary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .toolbar-left, .toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .search-box input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    width: 140px;
+    text-transform: uppercase;
+  }
+  .search-box input:focus, .ctrl-select:focus, .ctrl-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .ctrl-select, .ctrl-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+  .ctrl-select { font-weight: 500; }
+
+  /* TIER PILLS */
+  .tier-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-dim);
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: 0.12s;
+  }
+  .tier-chip:hover { border-color: #303a4f; color: #fff; }
+  .tier-chip.active-god {
+    background: rgba(224, 64, 251, 0.16);
+    border-color: var(--god);
+    color: #f8bbff;
+    box-shadow: 0 0 12px rgba(224, 64, 251, 0.15);
+  }
+  .tier-chip.active-unusual {
+    background: rgba(157, 123, 255, 0.16);
+    border-color: var(--unusual);
+    color: #dcd0ff;
+  }
+  .tier-chip.active-regular {
+    background: rgba(139, 148, 158, 0.16);
+    border-color: #6e7681;
+    color: #fff;
+  }
+
+  /* BUTTONS */
+  .btn {
+    background: var(--bg-surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.12s;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: #2d374d; color: #fff; }
+  .btn-primary {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+  }
+  .btn-primary:hover { background: rgba(56, 189, 248, 0.24); color: #fff; }
+  .btn-green {
+    background: var(--bull-dim);
+    border-color: var(--bull-border);
+    color: var(--bull);
+  }
+  .btn-sm { padding: 3px 8px; font-size: 11px; border-radius: 4px; }
+
+  /* COLLAPSIBLE FILTER DRAWER */
+  .adv-drawer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
   }
   .filters-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 10px;
     align-items: end;
   }
   .field label {
     display: block;
-    font-size: 11px;
-    color: var(--text-muted);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
     margin-bottom: 4px;
+    font-weight: 600;
   }
   .field input, .field select {
     width: 100%;
@@ -165,78 +320,84 @@
     border-radius: 5px;
     font-size: 12px;
   }
-  .btn {
-    background: var(--bg-card);
-    color: #fff;
-    border: 1px solid var(--border);
-    padding: 6px 10px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .btn:hover { background: var(--bg-hover); }
-  .btn-primary { background: var(--violet); border-color: var(--violet); }
-  .btn-green { background: #059669; border-color: #059669; }
-  .btn-sm { padding: 3px 7px; font-size: 11px; }
-
-  .tier-bar {
+  .preset-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    gap: 5px;
     margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
+    align-items: center;
   }
-  .tier-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tier-chip {
-    padding: 5px 10px;
-    border-radius: 5px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .tier-chip.active-god { background: rgba(217, 70, 239, 0.25); border-color: var(--fuchsia); color: #fff; }
-  .tier-chip.active-unusual { background: rgba(139, 92, 246, 0.25); border-color: var(--violet); color: #fff; }
-  .tier-chip.active-regular { background: rgba(148, 163, 184, 0.2); border-color: #64748b; color: #fff; }
-
-  .preset-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
   .preset-btn {
     background: var(--bg);
     border: 1px solid var(--border);
-    color: var(--text-muted);
+    color: var(--text-dim);
     padding: 3px 8px;
     border-radius: 4px;
     font-size: 11px;
+    font-family: var(--font-mono);
   }
-  .preset-btn:hover, .preset-btn.active { border-color: var(--cyan); color: #fff; }
+  .preset-btn:hover { border-color: var(--accent); color: #fff; }
 
+  /* FLOWALGO-STYLE SENTIMENT & METRIC BAR */
   .dir-summary {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px 12px;
     margin-bottom: 12px;
   }
-  .dir-scope {
-    grid-column: 1 / -1;
-    font-size: 11.5px;
-    color: var(--cyan);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
-  }
-  .green { color: var(--green); }
-  .red { color: var(--red); }
-  .amber { color: var(--amber); }
-  .fuchsia { color: var(--fuchsia); }
-  .violet { color: var(--violet); }
+  @media (max-width: 1024px) { .dir-summary { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .dir-summary { grid-template-columns: 1fr; } }
 
+  .metric-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .metric-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .meter-track {
+    height: 5px;
+    background: var(--bear-dim);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 6px;
+    display: flex;
+  }
+  .meter-fill-bull {
+    background: var(--bull);
+    height: 100%;
+    transition: width 0.25s ease;
+  }
+  .dir-scope-line {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* CHEDDARFLOW / FLOWALGO REALTIME TAPE TABLE */
+  .tape-container {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .table-wrap { overflow-x: auto; }
   table.tape {
     width: 100%;
     border-collapse: collapse;
@@ -244,83 +405,150 @@
   }
   table.tape th {
     text-align: left;
-    padding: 8px 6px;
-    background: var(--bg-card);
-    color: var(--text-muted);
+    padding: 9px 10px;
+    background: #0b0e15;
+    color: var(--text-dim);
     border-bottom: 1px solid var(--border);
-    font-size: 11px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     white-space: nowrap;
   }
   table.tape td {
-    padding: 7px 6px;
-    border-bottom: 1px solid rgba(37, 47, 68, 0.6);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-subtle);
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  table.tape.compact td { padding: 4px 6px; font-size: 11.5px; }
+  table.tape.compact td { padding: 5px 10px; font-size: 11.5px; }
+
+  .mono { font-family: var(--font-mono); }
+  .green { color: var(--bull); }
+  .red { color: var(--bear); }
+  .amber { color: var(--amber); }
+  .fuchsia { color: var(--god); }
+  .violet { color: var(--unusual); }
+
+  /* Ticker + Expiry Group Header */
   tr.group-hdr td {
-    background: #141b29;
-    font-weight: 700;
-    color: #fff;
+    background: #0d121c;
+    color: var(--text-dim);
+    font-size: 11.5px;
+    padding: 6px 10px;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
-  tr.row-god { background: var(--fuchsia-bg); }
-  tr.row-unusual { background: var(--violet-bg); }
-  tr.row-regular:nth-child(even) { background: rgba(255, 255, 255, 0.015); }
-  tr.flow-row:hover { filter: brightness(1.15); cursor: pointer; }
-  tr.detail-drawer td {
-    background: #0e131d;
-    white-space: normal;
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
+  tr.group-hdr b { color: #fff; font-family: var(--font-mono); }
+
+  /* Flow Rows with Left Tier Accent Bar */
+  tr.flow-row { transition: background 0.1s; }
+  tr.flow-row:nth-child(even) { background: var(--bg-row-alt); }
+  tr.flow-row:hover { background: var(--bg-hover) !important; cursor: pointer; }
+
+  tr.row-god {
+    background: var(--god-bg) !important;
+    box-shadow: inset 3px 0 0 var(--god);
   }
+  tr.row-unusual {
+    background: var(--unusual-bg) !important;
+    box-shadow: inset 3px 0 0 var(--unusual);
+  }
+  tr.row-regular {
+    box-shadow: inset 3px 0 0 transparent;
+  }
+
+  tr.detail-drawer td {
+    background: #090c12;
+    white-space: normal;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* PILLS & BADGES */
   .badge {
-    display: inline-block;
-    padding: 2px 6px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
     border-radius: 4px;
     font-size: 10.5px;
     font-weight: 700;
+    letter-spacing: 0.03em;
+    font-family: var(--font-mono);
   }
-  .badge-bull { background: var(--green-bg); color: var(--green); }
-  .badge-bear { background: var(--red-bg); color: var(--red); }
-  .badge-neut { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
-  .badge-sus { background: rgba(217, 70, 239, 0.25); color: #f5d0fe; border: 1px solid var(--fuchsia); }
-  .badge-prio { background: rgba(6, 182, 212, 0.18); color: var(--cyan); font-size: 10px; margin-left: 4px; }
+  .badge-bull { background: var(--bull-dim); color: var(--bull); border: 1px solid var(--bull-border); }
+  .badge-bear { background: var(--bear-dim); color: var(--bear); border: 1px solid var(--bear-border); }
+  .badge-neut { background: var(--neut-dim); color: var(--neut); border: 1px solid rgba(139, 148, 158, 0.25); }
+  .badge-sus { background: rgba(224, 64, 251, 0.16); color: #f5b8ff; border: 1px solid rgba(224, 64, 251, 0.45); }
+  .badge-prio {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+  }
+
+  .prem-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .prem-bull { background: var(--bull-dim); color: var(--bull); }
+  .prem-bear { background: var(--bear-dim); color: var(--bear); }
+  .prem-neut { background: var(--neut-dim); color: var(--text); }
 
   .ticker-link {
     color: #fff;
+    font-family: var(--font-mono);
     font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    text-decoration: none;
   }
-  .ticker-link:hover { color: var(--cyan); }
+  .ticker-link:hover { color: var(--accent); text-decoration: underline; }
 
+  /* CARDS FOR RUNDOWN / ALERTS / ACCUMULATION / MY TRADES */
+  .panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: 12px;
   }
   .card {
-    background: var(--bg-card);
+    background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 12px;
+    padding: 14px;
+    transition: border-color 0.15s;
   }
+  .card:hover { border-color: #2b354b; }
   .disclaimer-box {
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    color: #fde68a;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: #fcd34d;
     padding: 8px 12px;
     border-radius: 6px;
     font-size: 12px;
     margin-bottom: 12px;
   }
   .hidden { display: none !important; }
-  .table-wrap { overflow-x: auto; }
 
   @media (max-width: 820px) {
     .desktop-only { display: none !important; }
     .mobile-cards { display: block !important; }
+    .header-top { height: auto; padding: 10px 0; }
+    .nav-btn { height: 34px; padding: 0 8px; }
   }
   @media (min-width: 821px) {
     .mobile-cards { display: none !important; }
@@ -332,131 +560,111 @@
 <header class="header">
   <div class="header-top">
     <div class="brand">
-      <h1>OPTIONS FLOW SCANNER</h1>
+      <span class="brand-dot"></span>
+      <h1>FLOW TERMINAL</h1>
       <span id="modeBadge" class="badge-mode">Loading...</span>
     </div>
     <nav class="nav-tabs" id="navTabs">
-      <button class="nav-btn active" data-view="tape">Flow Tape</button>
+      <button class="nav-btn active" data-view="tape">Live Tape</button>
       <button class="nav-btn" data-view="rundown">Daily Rundown</button>
       <button class="nav-btn" data-view="wheel">Wheel / Income</button>
       <button class="nav-btn" data-view="alerts">Alerts</button>
       <button class="nav-btn" data-view="accumulation">Accumulation</button>
       <button class="nav-btn" data-view="trades">My Trades</button>
     </nav>
-    <div style="display:flex;gap:6px;align-items:center;">
-      <button class="btn btn-primary" id="btnBrowserScan" title="Run an immediate live browser scan against Yahoo Finance">Scan Now (Live Browser)</button>
-      <button class="btn" id="btnExportOldest">Export Oldest Day</button>
-      <button class="btn" id="btnExportAll">Export Full History</button>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="btnBrowserScan" title="Run an immediate live browser scan">Scan Now</button>
+      <button class="btn" id="btnExportOldest" title="Export oldest stored day CSV">Export Oldest</button>
+      <button class="btn" id="btnExportAll" title="Export full 90-day historian CSV">Export CSV</button>
     </div>
   </div>
   <div class="stats-strip" id="statsStrip"></div>
 </header>
 
-<div id="wipeWarningBanner" class="disclaimer-box hidden" style="margin:10px 16px 0;"></div>
-
+<div id="wipeWarningBanner" class="disclaimer-box hidden" style="margin:10px 18px 0;"></div>
 <div class="priority-bar" id="priorityBar"></div>
 
 <main class="container">
   <!-- VIEW 1: FLOW TAPE -->
   <section id="view-tape">
-    <div class="panel">
-      <div class="filters-grid">
-        <div class="field">
-          <label>Day Picker (Trade Date CT)</label>
-          <select id="fDay"></select>
-        </div>
-        <div class="field">
-          <label>Ticker Search</label>
-          <input type="text" id="fTicker" placeholder="e.g. NVDA, MU, APP" />
-        </div>
-        <div class="field">
-          <label>Call / Put</label>
-          <select id="fCP">
-            <option value="ALL">All (Calls & Puts)</option>
+    <div class="toolbar-shell">
+      <div class="toolbar-primary">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <input type="text" id="fTicker" placeholder="TICKER..." />
+          </div>
+          <select class="ctrl-select" id="fDay"></select>
+          <select class="ctrl-select" id="fCP">
+            <option value="ALL">Calls & Puts</option>
             <option value="Call">Calls Only</option>
             <option value="Put">Puts Only</option>
           </select>
-        </div>
-        <div class="field">
-          <label>Sentiment</label>
-          <select id="fSentiment">
-            <option value="ALL">All Sentiments</option>
+          <select class="ctrl-select" id="fSentiment">
+            <option value="ALL">All Flow</option>
             <option value="BULLISH">Bullish</option>
             <option value="BEARISH">Bearish</option>
-            <option value="NEUTRAL">Neutral (Mid)</option>
+            <option value="NEUTRAL">Neutral</option>
           </select>
+          <input class="ctrl-input mono" type="number" id="fMinPrem" value="10000" step="5000" style="width:110px;" title="Minimum Premium ($)" />
         </div>
-        <div class="field">
-          <label>Min Premium ($)</label>
-          <input type="number" id="fMinPrem" value="10000" step="5000" />
-        </div>
-        <div class="field">
-          <label>Market Cap Universe</label>
-          <select id="fMcap">
-            <option value="10000000000">$10B+</option>
-            <option value="20000000000" selected>$20B+ (Default)</option>
-            <option value="50000000000">$50B+</option>
-            <option value="100000000000">$100B+</option>
-            <option value="250000000000">$250B+</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>DTE Min (0–1,095d)</label>
-          <input type="number" id="fDteMin" value="0" min="0" max="1095" />
-        </div>
-        <div class="field">
-          <label>DTE Max (0–1,095d)</label>
-          <input type="number" id="fDteMax" value="1095" min="0" max="1095" />
-        </div>
-        <div class="field">
-          <label>Min Expiry Date</label>
-          <input type="date" id="fMinExpiry" />
-        </div>
-        <div class="field">
-          <label>CT Window Start</label>
-          <input type="datetime-local" id="fTimeStart" />
-        </div>
-        <div class="field">
-          <label>CT Window End</label>
-          <input type="datetime-local" id="fTimeEnd" />
-        </div>
-        <div class="field" style="display:flex;gap:6px;align-items:center;">
-          <label style="margin:0;"><input type="checkbox" id="fMonthlyOnly" /> Monthly (3rd Fri) Only</label>
+
+        <div class="toolbar-right">
+          <button class="tier-chip" id="chipGod">God Flow <span class="mono" id="cntGod">0</span></button>
+          <button class="tier-chip" id="chipUnusual">Unusual <span class="mono" id="cntUnusual">0</span></button>
+          <button class="tier-chip" id="chipRegular">Regular <span class="mono" id="cntRegular">0</span></button>
+          <button class="btn btn-sm" id="btnAllFlow">Reset Tiers</button>
+          <button class="btn btn-sm" id="btnToggleAdvFilters">Filters ▾</button>
+          <button class="btn btn-sm" id="btnToggleTierSettings">Thresholds</button>
+          <button class="btn btn-sm" id="btnToggleDensity">Compact</button>
         </div>
       </div>
 
-      <div class="preset-row">
-        <span style="color:var(--text-muted);font-size:11px;align-self:center;">DTE Presets:</span>
-        <button class="preset-btn" data-dte="0,0">0DTE</button>
-        <button class="preset-btn" data-dte="0,7">Weeklies (&lt;7d)</button>
-        <button class="preset-btn" data-dte="0,14">&lt;14d</button>
-        <button class="preset-btn" data-dte="0,30">&lt;30d</button>
-        <button class="preset-btn" data-dte="0,45">&lt;45d</button>
-        <button class="preset-btn" data-dte="0,90">&lt;90d</button>
-        <button class="preset-btn" data-dte="0,180">&lt;180d</button>
-        <button class="preset-btn" data-dte="0,365">&lt;365d</button>
-        <button class="preset-btn" data-dte="366,1095">LEAPS (&gt;365d)</button>
-        <button class="preset-btn" data-dte="0,1095">Reset DTE</button>
-        <span style="color:var(--text-muted);font-size:11px;align-self:center;margin-left:8px;">CT Window:</span>
-        <button class="preset-btn" id="btnWinToday">Today</button>
-        <button class="preset-btn" id="btnWinHour">Last Hour</button>
-        <button class="preset-btn" id="btnWinOpen">Market Open to Now</button>
-        <button class="preset-btn" id="btnWinClear">Clear Window</button>
-      </div>
-
-      <div class="tier-bar">
-        <div class="tier-chips">
-          <button class="tier-chip" id="chipGod">God Flow (<span id="cntGod">0</span>)</button>
-          <button class="tier-chip" id="chipUnusual">Unusual (<span id="cntUnusual">0</span>)</button>
-          <button class="tier-chip" id="chipRegular">Regular (<span id="cntRegular">0</span>)</button>
-          <button class="btn btn-sm" id="btnAllFlow">All Flow</button>
-          <button class="btn btn-sm" id="btnToggleTierSettings">Tier Thresholds</button>
-          <button class="btn btn-sm" id="btnToggleDensity">Density: Comfortable</button>
+      <!-- Collapsible Advanced Filters -->
+      <div id="advFiltersDrawer" class="adv-drawer hidden">
+        <div class="filters-grid">
+          <div class="field">
+            <label>Market Cap Universe</label>
+            <select id="fMcap">
+              <option value="10000000000">$10B+</option>
+              <option value="20000000000" selected>$20B+ (Default)</option>
+              <option value="50000000000">$50B+</option>
+              <option value="100000000000">$100B+</option>
+              <option value="250000000000">$250B+</option>
+            </select>
+          </div>
+          <div class="field"><label>DTE Min (0–1,095d)</label><input type="number" id="fDteMin" value="0" min="0" max="1095" /></div>
+          <div class="field"><label>DTE Max (0–1,095d)</label><input type="number" id="fDteMax" value="1095" min="0" max="1095" /></div>
+          <div class="field"><label>Min Expiry Date</label><input type="date" id="fMinExpiry" /></div>
+          <div class="field"><label>CT Window Start</label><input type="datetime-local" id="fTimeStart" /></div>
+          <div class="field"><label>CT Window End</label><input type="datetime-local" id="fTimeEnd" /></div>
+          <div class="field" style="padding-bottom:6px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="fMonthlyOnly" style="width:auto;" /> Monthly (3rd Fri) Only
+            </label>
+          </div>
         </div>
-        <div style="font-size:12px;color:var(--text-muted);" id="showingCount">Showing 0 of 0 rows</div>
+        <div class="preset-row">
+          <span style="color:var(--text-dim);font-size:11px;">DTE:</span>
+          <button class="preset-btn" data-dte="0,0">0DTE</button>
+          <button class="preset-btn" data-dte="0,7">&lt;7d</button>
+          <button class="preset-btn" data-dte="0,14">&lt;14d</button>
+          <button class="preset-btn" data-dte="0,30">&lt;30d</button>
+          <button class="preset-btn" data-dte="0,45">&lt;45d</button>
+          <button class="preset-btn" data-dte="0,90">&lt;90d</button>
+          <button class="preset-btn" data-dte="0,180">&lt;180d</button>
+          <button class="preset-btn" data-dte="0,365">&lt;365d</button>
+          <button class="preset-btn" data-dte="366,1095">LEAPS (&gt;365d)</button>
+          <button class="preset-btn" data-dte="0,1095">All DTE</button>
+          <span style="color:var(--text-dim);font-size:11px;margin-left:8px;">Window:</span>
+          <button class="preset-btn" id="btnWinToday">Today</button>
+          <button class="preset-btn" id="btnWinHour">Last 1h</button>
+          <button class="preset-btn" id="btnWinOpen">Open → Now</button>
+          <button class="preset-btn" id="btnWinClear">Clear</button>
+        </div>
       </div>
 
-      <div id="tierSettingsPanel" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+      <!-- Tier Settings Drawer -->
+      <div id="tierSettingsPanel" class="adv-drawer hidden">
         <div class="filters-grid">
           <div class="field"><label>Unusual Prem ($)</label><input type="number" id="tsUnusualPrem" value="100000" /></div>
           <div class="field"><label>Unusual Vol/OI</label><input type="number" id="tsUnusualVolOi" value="1.5" step="0.1" /></div>
@@ -470,41 +678,49 @@
       </div>
     </div>
 
-    <div class="dir-summary" id="dirSummary"></div>
+    <!-- FlowAlgo-Style Sentiment Gauges -->
+    <div id="dirSummary"></div>
 
-    <div class="panel table-wrap desktop-only">
-      <table class="tape" id="tapeTable">
-        <thead>
-          <tr>
-            <th>Time (CT)</th>
-            <th>Ticker</th>
-            <th>Expiry</th>
-            <th>Strike</th>
-            <th>C/P</th>
-            <th>Side</th>
-            <th>Buy/Sell</th>
-            <th>Spot</th>
-            <th>Size</th>
-            <th>Price</th>
-            <th>Premium</th>
-            <th>Type</th>
-            <th>Vol/OI</th>
-            <th>Sentiment</th>
-            <th>Tier & Reason</th>
-          </tr>
-        </thead>
-        <tbody id="tapeBody"></tbody>
-      </table>
-      <div style="margin-top:10px;text-align:center;">
+    <!-- Main Tape -->
+    <div class="tape-container desktop-only">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border-subtle);background:#0b0e15;">
+        <span style="font-size:11px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.05em;">Options Order Flow Tape (15m Delayed Snapshot Diff)</span>
+        <span class="mono" style="font-size:11px;color:var(--text-dim);" id="showingCount">Showing 0 of 0 rows</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tape" id="tapeTable">
+          <thead>
+            <tr>
+              <th>Time (CT)</th>
+              <th>Ticker</th>
+              <th>Expiry</th>
+              <th>Strike</th>
+              <th>C/P</th>
+              <th>Side</th>
+              <th>Action</th>
+              <th>Spot</th>
+              <th>Size</th>
+              <th>Price</th>
+              <th>Premium</th>
+              <th>Type</th>
+              <th>Vol/OI</th>
+              <th>Sentiment</th>
+              <th>Tier & Signal</th>
+            </tr>
+          </thead>
+          <tbody id="tapeBody"></tbody>
+        </table>
+      </div>
+      <div style="padding:10px;text-align:center;border-top:1px solid var(--border-subtle);">
         <button class="btn hidden" id="btnLoadMore">Load More Rows</button>
       </div>
     </div>
 
     <div class="mobile-cards" id="mobileTapeCards"></div>
 
-    <div class="panel" style="font-size:11.5px;color:var(--text-muted);">
-      <strong style="color:#fff;">Methodology & Honest Data Limits:</strong>
-      15-minute delayed data derived from Yahoo Finance delayed option chain snapshots and Nasdaq screener ($20B+ companies only; ETFs/trusts/indexes excluded). Not an OPRA per-print tape: no exchange sweep/split/floor conditions are claimed; side (Ask/Bid/Mid) and BUY/SELL are inferred from last price vs bid/ask; Mid prints are always NEUTRAL. Every row splits <b>Chain as-of</b> (underlying chain update time) from <b>Detected</b> (scanner detection time); spot is only a chain price recorded on the row's own trade day or "—". Hosted GitHub Actions runs establish a once-daily market-open baseline with counter-day snapshot diffing plus 15-minute priority checks for hot tickers alongside the ~75-minute full-universe rotation. Daily Rundown excludes 0DTE contracts upstream. Rolling 90-day retention window with no backfill. Not financial advice.
+    <div class="panel" style="font-size:11px;color:var(--text-dim);">
+      <strong style="color:var(--text);">Data & Methodology:</strong>
+      15-minute delayed data derived from Yahoo Finance delayed option chain snapshots and Nasdaq screener ($20B+ companies only; ETFs/trusts/indexes excluded). Not an OPRA per-print tape: no exchange sweep/split/floor conditions are claimed; side (Ask/Bid/Mid) and BUY/SELL are inferred from last price vs bid/ask; Mid prints are always NEUTRAL. Every row splits <b>Chain as-of</b> from <b>Detected</b>; spot is only a chain price recorded on the row's own trade day or "—". Hosted GitHub Actions runs establish a once-daily market-open baseline with counter-day snapshot diffing plus 15-minute priority checks alongside the ~75-minute rotation. Daily Rundown excludes 0DTE contracts upstream. Rolling 90-day retention window with no backfill. Not financial advice.
     </div>
   </section>
 
@@ -514,7 +730,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Daily Rundown — Top 10 Sus Stocks (0DTE Excluded Upstream)</h2>
-          <p style="font-size:11.5px;color:var(--text-muted);">Ranked by Sus Premium (God Flow + Unusual combined), tie-broken by God Flow count, total premium, and ticker A–Z. Stock price is the last corrected chain as-of spot stored on that day's rows (not an official exchange close).</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Ranked by Sus Premium (God Flow + Unusual combined), tie-broken by God Flow count, total premium, and ticker A–Z. Stock price is the last corrected chain as-of spot stored on that day's rows (not an official exchange close).</p>
         </div>
         <div class="field" style="min-width:220px;">
           <label>Rundown Day (excl. 0DTE)</label>
@@ -536,9 +752,9 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Wheel / Income · CSP & Covered Calls (Live-Only Screener)</h2>
-          <p style="font-size:11.5px;color:var(--text-muted);">Screens current delayed chains only (no historical date toggle). Delta and IV are Black-Scholes <b>estimated</b> values. Confidence % is a model score, not a probability of profit.</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Screens current delayed chains only (no historical date toggle). Delta and IV are Black-Scholes <b>estimated</b> values. Confidence % is a model score, not a probability of profit.</p>
         </div>
-        <button class="btn btn-primary" onclick="switchView('trades')">Open Unified My Trades List →</button>
+        <button class="btn btn-primary" onclick="switchView('trades')">Open Unified My Trades →</button>
       </div>
       <div class="filters-grid">
         <div class="field">
@@ -548,14 +764,8 @@
             <option value="CC">Covered Calls (30–45 DTE)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Delta Min (Estimated)</label>
-          <input type="number" id="wheelDeltaMin" value="0.20" step="0.01" min="0.05" max="0.50" />
-        </div>
-        <div class="field">
-          <label>Delta Max (Estimated)</label>
-          <input type="number" id="wheelDeltaMax" value="0.30" step="0.01" min="0.05" max="0.50" />
-        </div>
+        <div class="field"><label>Delta Min (Estimated)</label><input type="number" id="wheelDeltaMin" value="0.20" step="0.01" min="0.05" max="0.50" /></div>
+        <div class="field"><label>Delta Max (Estimated)</label><input type="number" id="wheelDeltaMax" value="0.30" step="0.01" min="0.05" max="0.50" /></div>
         <div class="field">
           <label>Sort By</label>
           <select id="wheelSort">
@@ -565,29 +775,31 @@
         </div>
       </div>
     </div>
-    <div class="panel table-wrap">
-      <table class="tape">
-        <thead>
-          <tr>
-            <th>Ticker</th>
-            <th>Strike</th>
-            <th>Expiry (DTE)</th>
-            <th>Spot</th>
-            <th>Dist %</th>
-            <th>Premium</th>
-            <th>Yield (Per Trade Period)</th>
-            <th>Annualized (Note)</th>
-            <th>Per-Wk Eq</th>
-            <th>Est. Delta / IV</th>
-            <th>Earnings</th>
-            <th>Flow Check</th>
-            <th>Confidence %</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="wheelBody"></tbody>
-      </table>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Note: Yield is per trade period (premium ÷ capital). Annualized assumes the exact same return repeats every period with zero assignment losses.</p>
+    <div class="tape-container">
+      <div class="table-wrap">
+        <table class="tape">
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Strike</th>
+              <th>Expiry (DTE)</th>
+              <th>Spot</th>
+              <th>Dist %</th>
+              <th>Premium</th>
+              <th>Yield (Per Trade Period)</th>
+              <th>Annualized (Note)</th>
+              <th>Per-Wk Eq</th>
+              <th>Est. Delta / IV</th>
+              <th>Earnings</th>
+              <th>Flow Check</th>
+              <th>Confidence %</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="wheelBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);padding:10px;">Note: Yield is per trade period (premium ÷ capital). Annualized assumes the exact same return repeats every period with zero assignment losses.</p>
     </div>
     <div class="panel">
       <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Top 10 Naked Calls / Puts by Confidence % (Model Score)</h3>
@@ -604,7 +816,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Alerts — APP/ANT Setups & Sus Alerts</h2>
-          <p style="font-size:11.5px;color:var(--text-muted);">Chat alerts are delivered via the combined 2:50 PM CT and 8:00 PM CT recaps in the hosted GitHub Actions workflow. Static browser mode stores alert history locally in IndexedDB.</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Chat alerts are delivered via the combined 2:50 PM CT and 8:00 PM CT recaps in the hosted GitHub Actions workflow. Static browser mode stores alert history locally in IndexedDB.</p>
         </div>
         <div class="field" style="min-width:200px;">
           <label>View alerts for:</label>
@@ -612,7 +824,7 @@
         </div>
       </div>
       <details style="margin-top:8px;">
-        <summary style="cursor:pointer;color:var(--cyan);font-weight:600;">Current Set Alerts — Rule Thresholds & Status (Persisted)</summary>
+        <summary style="cursor:pointer;color:var(--accent);font-weight:600;">Current Set Alerts — Rule Thresholds & Status (Persisted)</summary>
         <div class="filters-grid" style="margin-top:10px;">
           <div class="field"><label>Alert Rule Enabled</label><select id="alEnabled"><option value="true">Active (ON)</option><option value="false">Paused (OFF)</option></select></div>
           <div class="field"><label>Min Aggregated Prem ($)</label><input type="number" id="alMinPrem" value="2000000" /></div>
@@ -639,13 +851,10 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Multi-Day Swing Accumulation Tracker</h2>
-          <p style="font-size:11.5px;color:var(--text-muted);">Same contract active 2+ days in a 2–5 trading day window, $5M+ total ($1M+/day), 90%+ same buy-side direction, 7–45 DTE, 0–15% OTM, 2x+ Vol/OI.</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Same contract active 2+ days in a 2–5 trading day window, $5M+ total ($1M+/day), 90%+ same buy-side direction, 7–45 DTE, 0–15% OTM, 2x+ Vol/OI.</p>
         </div>
         <div style="display:flex;gap:10px;">
-          <div class="field">
-            <label>Anchor Day</label>
-            <select id="accumDaySelect"></select>
-          </div>
+          <div class="field"><label>Anchor Day</label><select id="accumDaySelect"></select></div>
           <div class="field">
             <label>Window (Days)</label>
             <select id="accumWindowSelect">
@@ -671,11 +880,11 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">My Trades — Unified Flow & Wheel Tracker</h2>
-          <p style="font-size:11.5px;color:var(--text-muted);">Single unified list merging FLOW (debit P/L vs whale average fill) and WHEEL CSP / WHEEL CC (credit / premium-kept P/L). Persisted in IndexedDB locally (and synced from hosted state when available).</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Single unified list merging FLOW (debit P/L vs whale average fill) and WHEEL CSP / WHEEL CC (credit / premium-kept P/L). Persisted in IndexedDB locally.</p>
         </div>
         <button class="btn btn-green" id="btnShowManualTrade">+ Add Trade Manually</button>
       </div>
-      <div id="manualTradeForm" class="hidden" style="background:var(--bg-card);padding:10px;border-radius:6px;border:1px solid var(--border);margin-bottom:10px;">
+      <div id="manualTradeForm" class="hidden" style="background:var(--bg);padding:12px;border-radius:6px;border:1px solid var(--border);margin-bottom:10px;">
         <div class="filters-grid">
           <div class="field"><label>Kind</label><select id="mtKind"><option value="FLOW">FLOW (Long)</option><option value="WHEEL CSP">WHEEL CSP</option><option value="WHEEL CC">WHEEL CC</option></select></div>
           <div class="field"><label>Ticker</label><input type="text" id="mtTicker" placeholder="CIEN" /></div>
@@ -687,7 +896,7 @@
           <div class="field"><label>Entry Date</label><input type="date" id="mtDate" /></div>
           <div class="field"><label>Notes</label><input type="text" id="mtNotes" placeholder="Swing setup..." /></div>
         </div>
-        <div style="margin-top:8px;display:flex;gap:8px;">
+        <div style="margin-top:10px;display:flex;gap:8px;">
           <button class="btn btn-primary" id="btnSaveManualTrade">Save Trade</button>
           <button class="btn" id="btnCancelManualTrade">Cancel</button>
         </div>
@@ -701,9 +910,9 @@
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <button class="btn" id="btnBackToTape">← Back to Tape</button>
-        <div id="tickerHeaderMeta" style="font-size:12px;color:var(--text-muted);"></div>
+        <div id="tickerHeaderMeta" style="font-size:12px;color:var(--text-dim);"></div>
       </div>
-      <h2 id="tickerDetailTitle" style="font-size:18px;color:#fff;margin-bottom:6px;"></h2>
+      <h2 id="tickerDetailTitle" style="font-size:18px;color:#fff;margin-bottom:8px;"></h2>
       <div id="tickerOverallRollup" class="dir-summary"></div>
     </div>
     <div class="panel">
@@ -723,7 +932,6 @@
     </div>
   </section>
 </main>
-
 <script>
 // ============================================================================
 // 1. SEEDED VERIFICATION DATASET (Nov 25 – Dec 2, 2026) & UNIVERSE
@@ -1264,14 +1472,40 @@ function renderTape() {
   const dteMax = document.getElementById('fDteMax').value;
   const tiersScope = APP.selectedTiers.size ? [...APP.selectedTiers].join(' + ') : 'All Tiers';
 
+  const dirTotal = bullPrem + bearPrem;
+  const bullSharePct = dirTotal > 0 ? ((bullPrem / dirTotal) * 100).toFixed(1) : '50.0';
+  const cpTotal = callPrem + putPrem;
+  const callSharePct = cpTotal > 0 ? ((callPrem / cpTotal) * 100).toFixed(1) : '50.0';
+
   document.getElementById('dirSummary').innerHTML = `
-    <div class="dir-scope">
-      <b>Filtered Scope:</b> ${tickerScope} · ${tiersScope} · ${document.getElementById('fCP').value} · ${document.getElementById('fSentiment').value} · Min ${fmtMoney(Number(document.getElementById('fMinPrem').value))} · DTE ${dteMin}–${dteMax}d · Day ${APP.selectedDay}
+    <div class="dir-scope-line">
+      <span><strong style="color:var(--accent);">Active Scope:</strong> ${tickerScope} · ${tiersScope} · ${document.getElementById('fCP').value} · ${document.getElementById('fSentiment').value} · Min ${fmtMoney(Number(document.getElementById('fMinPrem').value))} · DTE ${dteMin}–${dteMax}d · ${APP.selectedDay}</span>
     </div>
-    <div><span style="color:var(--text-muted);font-size:11px;">Buy vs Sell Depth</span><br><b class="green">Buy ${fmtMoney(buyPrem)} (${buyPct}%, ${buyCnt})</b> vs <b class="red">Sell ${fmtMoney(sellPrem)} (${sellPct}%, ${sellCnt})</b></div>
-    <div><span style="color:var(--text-muted);font-size:11px;">Net Premium (Buy − Sell)</span><br><b class="${netPrem >= 0 ? 'green' : 'red'}">${fmtMoney(netPrem)}</b> · ${getBuySellPivotLabel(buyPrem, sellPrem)}</div>
-    <div><span style="color:var(--text-muted);font-size:11px;">Call vs Put Premium</span><br><b class="green">Calls ${fmtMoney(callPrem)}</b> vs <b class="red">Puts ${fmtMoney(putPrem)}</b></div>
-    <div><span style="color:var(--text-muted);font-size:11px;">Directional Sentiment (Excl. Mid ${fmtMoney(neutPrem)})</span><br><b class="green">Bull ${fmtMoney(bullPrem)}</b> vs <b class="red">Bear ${fmtMoney(bearPrem)}</b> · <b>${getDominantLabel(bullPrem, bearPrem)}</b></div>
+    <div class="dir-summary">
+      <div class="metric-card">
+        <div class="metric-label">Bullish vs Bearish Flow</div>
+        <div class="metric-val"><span class="green">${fmtMoney(bullPrem)}</span> <span style="color:var(--text-dim);">/</span> <span class="red">${fmtMoney(bearPrem)}</span></div>
+        <div class="meter-track"><div class="meter-fill-bull" style="width:${bullSharePct}%"></div></div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">${getDominantLabel(bullPrem, bearPrem)} · Mid ${fmtMoney(neutPrem)}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Call vs Put Volume ($)</div>
+        <div class="metric-val"><span class="green">${fmtMoney(callPrem)}</span> <span style="color:var(--text-dim);">/</span> <span class="red">${fmtMoney(putPrem)}</span></div>
+        <div class="meter-track"><div class="meter-fill-bull" style="width:${callSharePct}%"></div></div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">${callSharePct}% Calls · ${(100 - Number(callSharePct)).toFixed(1)}% Puts</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Buy vs Sell Side</div>
+        <div class="metric-val"><span class="green">${fmtMoney(buyPrem)} (${buyPct}%)</span> <span style="color:var(--text-dim);">/</span> <span class="red">${fmtMoney(sellPrem)}</span></div>
+        <div class="meter-track"><div class="meter-fill-bull" style="width:${buyPct}%"></div></div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:4px;">${buyCnt} Buys · ${sellCnt} Sells · ${getBuySellPivotLabel(buyPrem, sellPrem)}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Net Order Flow (Buy − Sell)</div>
+        <div class="metric-val ${netPrem >= 0 ? 'green' : 'red'}" style="font-size:15px;">${fmtMoney(netPrem)}</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:11px;">Total Filtered: <b style="color:#fff;">${fmtMoney(bsTotal)}</b> (${rows.length} prints)</div>
+      </div>
+    </div>
   `;
 
   const slice = rows.slice(0, APP.pageLimit);
@@ -1317,22 +1551,23 @@ function renderTape() {
       const dte = calcDTE(r.expiry, r.tradeDate);
       const isExpanded = APP.expandedRowIds.has(r.id);
 
+      const premPillCls = r.sentiment === 'BULLISH' ? 'prem-bull' : (r.sentiment === 'BEARISH' ? 'prem-bear' : 'prem-neut');
       html += `<tr class="flow-row ${rowCls}" onclick="toggleRowDetail('${r.id}')">
-        <td>${timeShort} CT</td>
+        <td class="mono" style="color:var(--text-dim);">${timeShort}</td>
         <td><a class="ticker-link" onclick="event.stopPropagation();openTickerDetail('${r.ticker}')">${r.ticker}</a></td>
-        <td>${r.expiry}</td>
-        <td>$${r.strike}</td>
-        <td class="${cpCls}"><b>${r.cp}</b></td>
-        <td>${r.side}</td>
+        <td class="mono">${r.expiry}</td>
+        <td class="mono"><b>$${r.strike}</b></td>
+        <td class="${cpCls}"><b>${r.cp.toUpperCase()}</b></td>
+        <td class="mono">${r.side}</td>
         <td class="${dirCls}"><b>${r.direction}</b></td>
-        <td>${spotText}</td>
-        <td>${r.size.toLocaleString()}</td>
-        <td>$${r.price.toFixed(2)}</td>
-        <td class="${premCls}"><b>${fmtMoney(r.premium)}</b></td>
-        <td>${r.type}</td>
-        <td>${r.volOi.toFixed(2)}×</td>
+        <td class="mono" style="color:var(--text-dim);">${spotText}</td>
+        <td class="mono">${r.size.toLocaleString()}</td>
+        <td class="mono">$${r.price.toFixed(2)}</td>
+        <td><span class="prem-pill ${premPillCls}">${fmtMoney(r.premium)}</span></td>
+        <td class="mono" style="color:var(--text-dim);">${r.type}</td>
+        <td class="mono">${r.volOi.toFixed(2)}×</td>
         <td><span class="badge ${sentBadge}">${r.sentiment}</span></td>
-        <td><b>${r.tier}</b> · <span style="color:var(--text-muted);">${r.tierReason}</span></td>
+        <td><b>${r.tier}</b> <span style="color:var(--text-dim);">· ${r.tierReason}</span></td>
       </tr>`;
 
       if (isExpanded) {
@@ -2344,13 +2579,16 @@ async function init() {
   document.getElementById('chipRegular').addEventListener('click', () => toggleTier('Regular'));
   document.getElementById('btnAllFlow').addEventListener('click', () => { APP.selectedTiers.clear(); renderTape(); });
 
+  document.getElementById('btnToggleAdvFilters').addEventListener('click', () => {
+    document.getElementById('advFiltersDrawer').classList.toggle('hidden');
+  });
   document.getElementById('btnToggleTierSettings').addEventListener('click', () => {
     document.getElementById('tierSettingsPanel').classList.toggle('hidden');
   });
   document.getElementById('btnToggleDensity').addEventListener('click', (e) => {
     APP.compactDensity = !APP.compactDensity;
     document.getElementById('tapeTable').classList.toggle('compact', APP.compactDensity);
-    e.target.textContent = `Density: ${APP.compactDensity ? 'Compact' : 'Comfortable'}`;
+    e.target.textContent = APP.compactDensity ? 'Comfortable' : 'Compact';
   });
   document.getElementById('btnLoadMore').addEventListener('click', () => { APP.pageLimit += 130; renderTape(); });
 
