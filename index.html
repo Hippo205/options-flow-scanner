@@ -730,7 +730,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Daily Rundown — Top 10 Sus Stocks (0DTE Excluded Upstream)</h2>
-          <p style="font-size:11.5px;color:var(--text-dim);">Ranked by Sus Premium (God Flow + Unusual combined), tie-broken by God Flow count, total premium, and ticker A–Z. Stock price is the last corrected chain as-of spot stored on that day's rows (not an official exchange close).</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">0DTE excluded upstream · Ranked by God Flow + Unusual premium · Spot is last chain as-of recorded that day.</p>
         </div>
         <div class="field" style="min-width:220px;">
           <label>Rundown Day (excl. 0DTE)</label>
@@ -751,17 +751,21 @@
     <div class="panel">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
         <div>
-          <h2 style="font-size:15px;color:#fff;">Wheel / Income · CSP & Covered Calls (Live-Only Screener)</h2>
-          <p style="font-size:11.5px;color:var(--text-dim);">Screens current delayed chains only (no historical date toggle). Delta and IV are Black-Scholes <b>estimated</b> values. Confidence % is a model score, not a probability of profit.</p>
+          <h2 style="font-size:15px;color:#fff;">Wheel / Income · CSP & Covered Calls</h2>
+          <p style="font-size:11.5px;color:var(--text-dim);">Live-only delayed chains · OTM only · IV ≤ 200% · Estimated delta/IV & model Confidence % (not profit probability).</p>
         </div>
-        <button class="btn btn-primary" onclick="switchView('trades')">Open Unified My Trades →</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="wheelScreenedAt" class="mono" style="font-size:11px;color:var(--text-dim);"></span>
+          <button class="btn btn-sm" id="btnRescreenWheel">Re-screen now</button>
+          <button class="btn btn-primary btn-sm" onclick="switchView('trades')">My Trades →</button>
+        </div>
       </div>
       <div class="filters-grid">
         <div class="field">
           <label>Strategy</label>
           <select id="wheelKind">
-            <option value="CSP">Cash-Secured Puts (5–45 DTE)</option>
-            <option value="CC">Covered Calls (30–45 DTE)</option>
+            <option value="CSP">Cash-Secured Puts (5–45 DTE, Strike &lt; Spot)</option>
+            <option value="CC">Covered Calls (30–45 DTE, Strike &gt; Spot)</option>
           </select>
         </div>
         <div class="field"><label>Delta Min (Estimated)</label><input type="number" id="wheelDeltaMin" value="0.20" step="0.01" min="0.05" max="0.50" /></div>
@@ -775,32 +779,8 @@
         </div>
       </div>
     </div>
-    <div class="tape-container">
-      <div class="table-wrap">
-        <table class="tape">
-          <thead>
-            <tr>
-              <th>Ticker</th>
-              <th>Strike</th>
-              <th>Expiry (DTE)</th>
-              <th>Spot</th>
-              <th>Dist %</th>
-              <th>Premium</th>
-              <th>Yield (Per Trade Period)</th>
-              <th>Annualized (Note)</th>
-              <th>Per-Wk Eq</th>
-              <th>Est. Delta / IV</th>
-              <th>Earnings</th>
-              <th>Flow Check</th>
-              <th>Confidence %</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="wheelBody"></tbody>
-        </table>
-      </div>
-      <p style="font-size:11px;color:var(--text-dim);padding:10px;">Note: Yield is per trade period (premium ÷ capital). Annualized assumes the exact same return repeats every period with zero assignment losses.</p>
-    </div>
+    <div id="wheelCardsGrid" class="card-grid" style="margin-bottom:14px;"></div>
+    <p style="font-size:11px;color:var(--text-dim);margin-bottom:14px;">Note: Annualized assumes the same return repeats every period with zero assignment losses.</p>
     <div class="panel">
       <h3 style="font-size:14px;color:#fff;margin-bottom:8px;">Top 10 Naked Calls / Puts by Confidence % (Model Score)</h3>
       <div id="wheelNakedGrid" class="card-grid"></div>
@@ -816,7 +796,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Alerts — APP/ANT Setups & Sus Alerts</h2>
-          <p style="font-size:11.5px;color:var(--text-dim);">Chat alerts are delivered via the combined 2:50 PM CT and 8:00 PM CT recaps in the hosted GitHub Actions workflow. Static browser mode stores alert history locally in IndexedDB.</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">OTM 1–14 DTE setups ($2M+, 3+ prints, 90%+ buy-side) · Chat recaps at 2:50 PM & 8:00 PM CT only.</p>
         </div>
         <div class="field" style="min-width:200px;">
           <label>View alerts for:</label>
@@ -851,7 +831,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">Multi-Day Swing Accumulation Tracker</h2>
-          <p style="font-size:11.5px;color:var(--text-dim);">Same contract active 2+ days in a 2–5 trading day window, $5M+ total ($1M+/day), 90%+ same buy-side direction, 7–45 DTE, 0–15% OTM, 2x+ Vol/OI.</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Multi-day swing positioning (2+ days in window, $5M+ total, $1M+/day, 7–45 DTE, 0–15% OTM).</p>
         </div>
         <div style="display:flex;gap:10px;">
           <div class="field"><label>Anchor Day</label><select id="accumDaySelect"></select></div>
@@ -880,7 +860,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
         <div>
           <h2 style="font-size:15px;color:#fff;">My Trades — Unified Flow & Wheel Tracker</h2>
-          <p style="font-size:11.5px;color:var(--text-dim);">Single unified list merging FLOW (debit P/L vs whale average fill) and WHEEL CSP / WHEEL CC (credit / premium-kept P/L). Persisted in IndexedDB locally.</p>
+          <p style="font-size:11.5px;color:var(--text-dim);">Unified FLOW & Wheel tracker · Active positions first, Closed below · Assigned CSPs stay Active.</p>
         </div>
         <button class="btn btn-green" id="btnShowManualTrade">+ Add Trade Manually</button>
       </div>
@@ -952,7 +932,10 @@ const SEED_UNIVERSE = [
   { symbol: 'NSC', name: 'Norfolk Southern Corporation', marketCap: 74000000000 },
   { symbol: 'CIEN', name: 'Ciena Corporation', marketCap: 39000000000 },
   { symbol: 'SNDK', name: 'SanDisk Corp.', marketCap: 28000000000 },
-  { symbol: 'BE', name: 'Bloom Energy Corporation', marketCap: 22000000000 }
+  { symbol: 'BE', name: 'Bloom Energy Corporation', marketCap: 22000000000 },
+  { symbol: 'MSTR', name: 'MicroStrategy Incorporated', marketCap: 42000000000 },
+  { symbol: 'CPAY', name: 'Corpay, Inc.', marketCap: 33000000000 },
+  { symbol: 'SMMT', name: 'Summit Therapeutics Inc.', marketCap: 21500000000 }
 ];
 
 const SEED_ROWS = [
@@ -992,7 +975,10 @@ const SEED_ROWS = [
   { id:'s25', contractSymbol:'NVDA261218C00155000', ticker:'NVDA', companyName:'NVIDIA Corporation', expiry:'2026-12-18', strike:155, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:151.40, size:1500, price:4.20, premium:630000, type:'Unusual', cumVol:3800, oi:2500, volOi:1.52, lastTradeTime:'2026-11-27 11:30:00 CT', chainAsOf:'2026-11-27 11:30:00 CT', detectedTime:'2026-11-27 11:45:00 CT', tradeDate:'2026-11-27' },
 
   // Nov 25, 2026 (SNDK counter-example: deep ITM puts excluded from APP/ANT alerts)
-  { id:'s26', contractSymbol:'SNDK270115P00120000', ticker:'SNDK', companyName:'SanDisk Corp.', expiry:'2027-01-15', strike:120, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:73.61, size:3000, price:47.00, premium:14100000, type:'Block', cumVol:6500, oi:1200, volOi:5.42, lastTradeTime:'2026-11-25 14:10:00 CT', chainAsOf:'2026-11-25 14:10:00 CT', detectedTime:'2026-11-25 14:25:00 CT', tradeDate:'2026-11-25' }
+  { id:'s26', contractSymbol:'SNDK270115P00120000', ticker:'SNDK', companyName:'SanDisk Corp.', expiry:'2027-01-15', strike:120, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:73.61, size:3000, price:47.00, premium:14100000, type:'Block', cumVol:6500, oi:1200, volOi:5.42, lastTradeTime:'2026-11-25 14:10:00 CT', chainAsOf:'2026-11-25 14:10:00 CT', detectedTime:'2026-11-25 14:25:00 CT', tradeDate:'2026-11-25' },
+  // Dec 4, 2026 MSTR whale detail for Wheel card flow support line
+  { id:'s27', contractSymbol:'MSTR261204C00030000', ticker:'MSTR', companyName:'MicroStrategy Incorporated', expiry:'2026-12-04', strike:30, cp:'Call', side:'Ask', direction:'BUY', sentiment:'BULLISH', spot:64.40, size:6200, price:34.32, premium:21280000, type:'Block', cumVol:7100, oi:1200, volOi:5.92, lastTradeTime:'2026-12-04 14:10:00 CT', chainAsOf:'2026-12-04 14:10:00 CT', detectedTime:'2026-12-04 14:25:00 CT', tradeDate:'2026-12-04' },
+  { id:'s28', contractSymbol:'MSTR261204P00077000', ticker:'MSTR', companyName:'MicroStrategy Incorporated', expiry:'2026-12-04', strike:77, cp:'Put', side:'Ask', direction:'BUY', sentiment:'BEARISH', spot:64.40, size:4800, price:12.81, premium:6150000, type:'Block', cumVol:5400, oi:1100, volOi:4.91, lastTradeTime:'2026-12-04 14:15:00 CT', chainAsOf:'2026-12-04 14:15:00 CT', detectedTime:'2026-12-04 14:30:00 CT', tradeDate:'2026-12-04' }
 ];
 
 // ============================================================================
@@ -1579,7 +1565,10 @@ function renderTape() {
               <b>DTE:</b> ${dte}d (${isThirdFriday(r.expiry) ? 'Monthly' : 'Non-monthly'}) ·
               <b>Chain as-of:</b> ${r.chainAsOf || r.lastTradeTime} · <b>Detected:</b> ${r.detectedTime}
             </div>
-            <button class="btn btn-primary btn-sm" onclick="openTickerDetail('${r.ticker}')">Open ${r.ticker} Full Chain & History →</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-green btn-sm" onclick='trackRawFlowRow(${JSON.stringify({ticker:r.ticker,strike:r.strike,cp:r.cp,expiry:r.expiry,price:r.price,spot:r.spot,premium:r.premium,tradeDate:r.tradeDate})})'>Track this trade</button>
+              <button class="btn btn-primary btn-sm" onclick="openTickerDetail('${r.ticker}')">Open ${r.ticker} Full Chain →</button>
+            </div>
           </div>
         </td></tr>`;
       }
@@ -1725,7 +1714,10 @@ function renderRundown() {
       <div style="border-top:1px solid var(--border);padding-top:6px;font-size:11.5px;">
         <b>Top Contracts:</b>
         ${top3.map(c => `<div style="margin-top:4px;padding:4px 6px;background:var(--bg);border-radius:4px;">
-          <b>$${c.strike} ${c.cp}</b> exp ${c.expiry} · ${fmtMoney(c.premium)} (${c.size}@$${c.price.toFixed(2)}, Vol/OI ${c.volOi.toFixed(2)}×) · ${c.cp} ${c.direction} at ${c.side} — ${c.sentiment.toLowerCase()} · <b>${c.tier}</b>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span><b>$${c.strike} ${c.cp}</b> exp ${c.expiry} · ${fmtMoney(c.premium)} (${c.size}@$${c.price.toFixed(2)}, Vol/OI ${c.volOi.toFixed(2)}×) · ${c.cp} ${c.direction} at ${c.side} — ${c.sentiment.toLowerCase()} · <b>${c.tier}</b></span>
+          <button class="btn btn-sm" onclick='trackRawFlowRow(${JSON.stringify({ticker:c.ticker,strike:c.strike,cp:c.cp,expiry:c.expiry,price:c.price,spot:c.spot,premium:c.premium,tradeDate:c.tradeDate})})'>Track</button>
+        </div>
         </div>`).join('')}
       </div>
     </div>`;
@@ -1752,44 +1744,117 @@ function renderRundown() {
 }
 
 // ============================================================================
-// 8. WHEEL / INCOME & CONFIDENCE % MODEL SCORING
+// 8. WHEEL / INCOME — DEC 6 ITM/IV GUARDS, CACHE & "WHY THIS ONE" CARDS
 // ============================================================================
+function getTickerFlowSupport(ticker) {
+  const tRows = classifyRowsWithTiers(APP.allRows.filter(r => r.ticker === ticker), APP.selectedDay);
+  if (!tRows.length) {
+    return { summary: 'No recent directional flow.', whales: [] };
+  }
+  const days = [...new Set(tRows.map(r => r.tradeDate))].sort().reverse();
+  const latestDay = days[0];
+  const dayRows = tRows.filter(r => r.tradeDate === latestDay);
+  let bull = 0, bear = 0;
+  for (const r of dayRows) {
+    if (r.sentiment === 'BULLISH') bull += r.premium;
+    else if (r.sentiment === 'BEARISH') bear += r.premium;
+  }
+  const dirTot = bull + bear;
+  const bullPct = dirTot > 0 ? Math.round((bull / dirTot) * 100) : 50;
+  let stance = 'mixed';
+  if (dirTot === 0) stance = 'neutral';
+  else if (bullPct >= 55) stance = 'backs it';
+  else if (bullPct <= 45) stance = 'against';
+
+  const summary = dirTot > 0
+    ? `${stance} — ${bullPct}% bullish premium on ${latestDay}`
+    : `neutral — all Mid prints on ${latestDay}`;
+
+  // Up to 2 recent whale/God Flow contract-days, most recent day first, largest premium first
+  const godRows = tRows.filter(r => r.tier === 'God Flow');
+  const aggMap = new Map();
+  for (const r of godRows) {
+    const k = `${r.tradeDate}|${r.contractSymbol}`;
+    if (!aggMap.has(k)) {
+      aggMap.set(k, {
+        tradeDate: r.tradeDate, ticker: r.ticker, strike: r.strike, cp: r.cp, expiry: r.expiry,
+        sentiment: r.sentiment, aggPrem: 0
+      });
+    }
+    aggMap.get(k).aggPrem += r.premium;
+  }
+  const whales = [...aggMap.values()]
+    .sort((a, b) => b.tradeDate.localeCompare(a.tradeDate) || b.aggPrem - a.aggPrem)
+    .slice(0, 2);
+
+  return { summary, whales };
+}
+
 function buildWheelCandidates(refDay = APP.selectedDay) {
   const kind = document.getElementById('wheelKind')?.value || 'CSP';
   const dMin = Number(document.getElementById('wheelDeltaMin')?.value || 0.20);
   const dMax = Number(document.getElementById('wheelDeltaMax')?.value || 0.30);
 
-  // Representative live/delayed contracts + worked ANT reference example
   const baseSpots = new Map();
   for (const r of APP.allRows) {
     if (r.spot > 0 && !baseSpots.has(r.ticker)) baseSpots.set(r.ticker, r.spot);
   }
 
-  const samples = [
-    { ticker: 'ANT', strike: 100, expiry: '2027-01-08', dte: 38, spot: 110.76, prem: 6.10, estDelta: 0.25, estIv: 46.2, vol: 1420, oi: 3100, earnings: 'Unknown — not in feed', flowDir: 'Bullish-leaning', baseConf: 69 },
-    { ticker: 'ANT', strike: 91, expiry: '2027-01-08', dte: 31, spot: 103.40, prem: 5.28, estDelta: 0.22, estIv: 44.8, vol: 980, oi: 2400, earnings: 'Unknown — not in feed', flowDir: 'Bullish-leaning', baseConf: 74 },
-    { ticker: 'NVDA', strike: 145, expiry: '2027-01-15', dte: 41, spot: baseSpots.get('NVDA') || 158.10, prem: 4.35, estDelta: 0.26, estIv: 48.5, vol: 8500, oi: 19200, earnings: 'Unknown — not in feed', flowDir: 'Strongly bullish', baseConf: 86 },
-    { ticker: 'MU', strike: 660, expiry: '2026-12-31', dte: 26, spot: baseSpots.get('MU') || 733.24, prem: 21.50, estDelta: 0.24, estIv: 52.1, vol: 2100, oi: 4500, earnings: 'Flagged: Dec 17 earnings inside window (-5 pts)', flowDir: 'Bullish-leaning', baseConf: 77 },
-    { ticker: 'TSLA', strike: 315, expiry: '2027-01-15', dte: 41, spot: baseSpots.get('TSLA') || 348.20, prem: 11.40, estDelta: 0.27, estIv: 56.0, vol: 6400, oi: 14000, earnings: 'Unknown — not in feed', flowDir: 'Balanced', baseConf: 81 },
-    { ticker: 'AMD', strike: 410, expiry: '2027-01-15', dte: 41, spot: baseSpots.get('AMD') || 463.70, prem: 12.80, estDelta: 0.23, estIv: 49.0, vol: 3900, oi: 8800, earnings: 'Unknown — not in feed', flowDir: 'Bullish-leaning', baseConf: 83 }
+  // Includes verified Dec 6 reference cases + ITM/high-IV SMMT entries to prove the guards filter them out
+  const rawPool = [
+    { ticker: 'CPAY', strike: 350, cp: 'Put', expiry: '2027-01-15', dte: 40, spot: 465.63, prem: 56.00, estDelta: 0.25, estIv: 194.9, vol: 1, oi: 0, spreadPct: 17.9, earnings: 'Unknown — not in feed', baseConf: 66 },
+    { ticker: 'MSTR', strike: 58, cp: 'Put', expiry: '2026-12-11', dte: 7, spot: 64.40, prem: 1.48, estDelta: 0.28, estIv: 183.5, vol: 3917, oi: 289, spreadPct: 7.5, earnings: 'Unknown — not in feed', baseConf: 74 },
+    { ticker: 'ANT', strike: 100, cp: 'Put', expiry: '2027-01-08', dte: 38, spot: 110.76, prem: 6.10, estDelta: 0.25, estIv: 46.2, vol: 1420, oi: 3100, spreadPct: 2.4, earnings: 'Unknown — not in feed', baseConf: 69 },
+    { ticker: 'ANT', strike: 91, cp: 'Put', expiry: '2027-01-08', dte: 31, spot: 103.40, prem: 5.28, estDelta: 0.22, estIv: 44.8, vol: 980, oi: 2400, spreadPct: 3.1, earnings: 'Unknown — not in feed', baseConf: 74 },
+    { ticker: 'NVDA', strike: 145, cp: 'Put', expiry: '2027-01-15', dte: 41, spot: baseSpots.get('NVDA') || 158.10, prem: 4.35, estDelta: 0.26, estIv: 48.5, vol: 8500, oi: 19200, spreadPct: 1.1, earnings: 'Unknown — not in feed', baseConf: 86 },
+    { ticker: 'MU', strike: 660, cp: 'Put', expiry: '2026-12-31', dte: 26, spot: baseSpots.get('MU') || 733.24, prem: 21.50, estDelta: 0.24, estIv: 52.1, vol: 2100, oi: 4500, spreadPct: 2.2, earnings: 'Flagged: Dec 17 earnings inside window (-5 pts)', baseConf: 77 },
+    { ticker: 'TSLA', strike: 315, cp: 'Put', expiry: '2027-01-15', dte: 41, spot: baseSpots.get('TSLA') || 348.20, prem: 11.40, estDelta: 0.27, estIv: 56.0, vol: 6400, oi: 14000, spreadPct: 1.4, earnings: 'Unknown — not in feed', baseConf: 81 },
+    { ticker: 'SMMT', strike: 25, cp: 'Put', expiry: '2027-01-15', dte: 40, spot: 29.05, prem: 1.85, estDelta: 0.25, estIv: 112.0, vol: 140, oi: 320, spreadPct: 5.4, earnings: 'Unknown — not in feed', baseConf: 72 },
+    // Blocked by Dec 6 ITM & >200% IV guards:
+    { ticker: 'SMMT', strike: 45, cp: 'Put', expiry: '2027-01-15', dte: 40, spot: 29.05, prem: 30.00, estDelta: 0.30, estIv: 473.5, vol: 8, oi: 8, spreadPct: 12.7, earnings: 'Unknown — not in feed', baseConf: 40 },
+    { ticker: 'SMMT', strike: 37, cp: 'Put', expiry: '2027-01-15', dte: 40, spot: 29.05, prem: 23.00, estDelta: 0.29, estIv: 466.0, vol: 12, oi: 15, spreadPct: 11.0, earnings: 'Unknown — not in feed', baseConf: 42 },
+    // Covered Call candidates (strike > spot, 30-45 DTE, IV <= 200%)
+    { ticker: 'NVDA', strike: 175, cp: 'Call', expiry: '2027-01-15', dte: 41, spot: baseSpots.get('NVDA') || 158.10, prem: 4.10, estDelta: 0.25, estIv: 47.0, vol: 7200, oi: 15400, spreadPct: 1.2, earnings: 'Unknown — not in feed', baseConf: 85 },
+    { ticker: 'TSLA', strike: 390, cp: 'Call', expiry: '2027-01-15', dte: 41, spot: baseSpots.get('TSLA') || 348.20, prem: 10.90, estDelta: 0.26, estIv: 54.5, vol: 5100, oi: 11200, spreadPct: 1.6, earnings: 'Unknown — not in feed', baseConf: 80 },
+    { ticker: 'SMMT', strike: 38, cp: 'Call', expiry: '2027-01-15', dte: 40, spot: 29.05, prem: 2.10, estDelta: 0.24, estIv: 118.0, vol: 95, oi: 210, spreadPct: 6.1, earnings: 'Unknown — not in feed', baseConf: 71 },
+    // Blocked ITM CC:
+    { ticker: 'SMMT', strike: 25, cp: 'Call', expiry: '2027-01-15', dte: 40, spot: 29.05, prem: 6.50, estDelta: 0.28, estIv: 240.0, vol: 10, oi: 12, spreadPct: 14.0, earnings: 'Unknown — not in feed', baseConf: 35 }
   ];
 
-  return samples
+  return rawPool
+    .filter(s => (kind === 'CSP' ? s.cp === 'Put' : s.cp === 'Call'))
+    // Dec 6 ITM / IV Guards:
+    .filter(s => kind === 'CSP' ? (s.strike < s.spot) : (s.strike > s.spot))
+    .filter(s => s.estIv <= 200)
     .filter(s => s.estDelta >= dMin && s.estDelta <= dMax)
     .filter(s => kind === 'CSP' ? (s.dte >= 5 && s.dte <= 45) : (s.dte >= 30 && s.dte <= 45))
     .map(s => {
-      const strike = kind === 'CSP' ? s.strike : Math.round(s.spot * 1.09);
-      const capital = kind === 'CSP' ? strike * 100 : s.spot * 100;
+      const capital = kind === 'CSP' ? s.strike * 100 : s.spot * 100;
       const premContract = s.prem * 100;
       const periodYield = (premContract / capital) * 100;
       const annualized = periodYield * (365 / s.dte);
-      const perWeek = periodYield / (s.dte / 7);
-      const distPct = Math.abs((s.spot - strike) / s.spot) * 100;
+      const distPct = Math.abs((s.spot - s.strike) / s.spot) * 100;
+      const otmProb = Math.round((1 - s.estDelta) * 100);
       const earningsPenalty = s.earnings.includes('Flagged') ? -5 : 0;
       const breakdown = `Delta/OTM 22/30 · Yield 15/20 · IV 11/15 · Liq 16/20 · Flow 10/15${earningsPenalty ? ' · Earnings -5' : ''}`;
+
+      const ivVerdict = s.estIv >= 100
+        ? `IV ${s.estIv.toFixed(1)}% (est.) — rich volatility premium`
+        : `IV ${s.estIv.toFixed(1)}% (est.) — solid premium for ${s.dte}d`;
+      const liqVerdict = (s.vol >= 100 && s.oi >= 100 && s.spreadPct <= 8)
+        ? `Liquid: Vol ${s.vol.toLocaleString()}, OI ${s.oi.toLocaleString()}, ${s.spreadPct}% spread`
+        : `Thin liquidity: Vol ${s.vol.toLocaleString()}, OI ${s.oi.toLocaleString()}, ${s.spreadPct}% spread`;
+
+      const flowInfo = getTickerFlowSupport(s.ticker);
+      const riskParts = [s.earnings];
+      if (s.estIv > 150) riskParts.push(`very high IV (${s.estIv.toFixed(1)}%)`);
+      if (s.dte <= 7) riskParts.push(`short ${s.dte}d DTE`);
+      if (s.spreadPct > 10 || s.oi < 50) riskParts.push(`wide ${s.spreadPct}% spread / thin OI`);
+
       return {
-        ...s, kind, strike, capital, premContract, periodYield, annualized, perWeek, distPct,
-        confidence: s.baseConf, breakdown
+        ...s, kind, capital, premContract, periodYield, annualized, distPct, otmProb,
+        confidence: s.baseConf, breakdown, ivVerdict, liqVerdict, flowInfo,
+        riskNote: riskParts.join(' · ')
       };
     });
 }
@@ -1802,17 +1867,19 @@ function buildNakedTop10(tieredRows, refDay) {
     if (!map.has(r.contractSymbol)) {
       map.set(r.contractSymbol, {
         contractSymbol: r.contractSymbol, ticker: r.ticker, strike: r.strike, cp: r.cp,
-        expiry: r.expiry, dte, aggPrem: 0, prints: 0, maxVolOi: 0, spot: r.spot
+        expiry: r.expiry, dte, aggPrem: 0, totalSize: 0, prints: 0, maxVolOi: 0, spot: r.spot
       });
     }
     const item = map.get(r.contractSymbol);
     item.aggPrem += r.premium;
+    item.totalSize += r.size;
     item.prints++;
     if (r.volOi > item.maxVolOi) item.maxVolOi = r.volOi;
   }
   return [...map.values()].map(x => {
     const confidence = Math.min(99, Math.round(72 + Math.min(14, x.aggPrem / 1e6 * 2) + Math.min(7, x.prints * 1.5) + Math.min(6, x.maxVolOi)));
-    return { ...x, confidence };
+    const whaleAvgPrice = x.totalSize > 0 ? Number((x.aggPrem / (x.totalSize * 100)).toFixed(2)) : 0;
+    return { ...x, confidence, whaleAvgPrice, tradeDate: refDay };
   }).sort((a, b) => b.confidence - a.confidence || b.aggPrem - a.aggPrem).slice(0, 10);
 }
 
@@ -1825,36 +1892,76 @@ function renderWheel() {
     list = list.sort((a, b) => b.periodYield - a.periodYield || b.annualized - a.annualized);
   }
 
-  document.getElementById('wheelBody').innerHTML = list.map(w => `<tr>
-    <td><a class="ticker-link" onclick="openTickerDetail('${w.ticker}')">${w.ticker}</a></td>
-    <td>$${w.strike} ${w.kind === 'CSP' ? 'Put' : 'Call'}</td>
-    <td>${w.expiry} (${w.dte}d)</td>
-    <td>$${w.spot.toFixed(2)}</td>
-    <td>${w.distPct.toFixed(1)}% ${w.kind === 'CSP' ? 'below' : 'above'}</td>
-    <td>$${w.prem.toFixed(2)} ($${w.premContract.toFixed(0)})</td>
-    <td><b>${w.periodYield.toFixed(2)}%</b> ($${w.premContract.toFixed(0)} ÷ $${w.capital.toLocaleString()})</td>
-    <td><b>${w.annualized.toFixed(2)}%</b></td>
-    <td>≈ ${w.perWeek.toFixed(2)}%/wk</td>
-    <td>Δ ${w.estDelta.toFixed(2)} (est.) · IV ${w.estIv}% (est.)</td>
-    <td>${w.earnings}</td>
-    <td>${w.flowDir}</td>
-    <td><b>${w.confidence}%</b> <span style="font-size:10px;color:var(--text-muted);display:block;">${w.breakdown}</span></td>
-    <td><button class="btn btn-green btn-sm" onclick='pinWheelToMyTrades(${JSON.stringify(w)})'>Pin to My Trades</button></td>
-  </tr>`).join('');
+  const stampEl = document.getElementById('wheelScreenedAt');
+  if (stampEl) {
+    stampEl.textContent = `Screened at ${new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit' })} CT`;
+  }
+
+  document.getElementById('wheelCardsGrid').innerHTML = list.map(w => {
+    const whaleHtml = w.flowInfo.whales.length
+      ? w.flowInfo.whales.map(wh => `<b class="${wh.sentiment === 'BULLISH' ? 'green' : 'red'}">${fmtMoney(wh.aggPrem)} ${wh.sentiment.toLowerCase()}</b> · ${wh.strike}${wh.cp === 'Call' ? 'C' : 'P'} exp ${wh.expiry} · ${wh.tradeDate}`).join(' &nbsp;|&nbsp; ')
+      : `<b>No recent whale flow.</b>`;
+
+    return `<div class="card">
+      <!-- Top line, short: ticker, strike, expiry, DTE, yield -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <div>
+          <a class="ticker-link" style="font-size:15px;" onclick="openTickerDetail('${w.ticker}')">${w.ticker}</a>
+          <b style="font-size:14px;">$${w.strike}${w.cp === 'Put' ? 'P' : 'C'}</b>
+          <span class="mono" style="color:var(--text-dim);">exp ${w.expiry} (${w.dte}d)</span>
+        </div>
+        <span class="prem-pill prem-bull">${w.periodYield.toFixed(2)}% yield</span>
+      </div>
+
+      <!-- Yield, one short line (no boxed breakdown, no per-week figure) -->
+      <div class="mono" style="font-size:11.5px;color:var(--text);margin-bottom:8px;">
+        $${w.premContract.toFixed(0)} ÷ $${Math.round(w.capital).toLocaleString()} = <b>${w.periodYield.toFixed(2)}%</b> over ${w.dte}d, <b>${w.annualized.toFixed(2)}%</b> annualized
+      </div>
+
+      <!-- "Why this one" list — 4 plain reasons -->
+      <div style="font-size:11.5px;margin-bottom:8px;">
+        <div style="color:var(--accent);font-weight:600;margin-bottom:3px;">Why this one:</div>
+        <ul style="padding-left:16px;color:var(--text);">
+          <li><b>${w.distPct.toFixed(1)}% ${w.kind === 'CSP' ? 'below' : 'above'} spot</b> (spot $${w.spot.toFixed(2)})</li>
+          <li><b>≈${w.otmProb}% chance of expiring OTM</b> (|Δ| ${w.estDelta.toFixed(2)} est.)</li>
+          <li>${w.ivVerdict}</li>
+          <li>${w.liqVerdict}</li>
+        </ul>
+      </div>
+
+      <!-- Flow support line + whale/God Flow detail -->
+      <div style="font-size:11.5px;padding:6px 8px;background:var(--bg);border-radius:5px;border:1px solid var(--border-subtle);margin-bottom:6px;">
+        <b>Flow:</b> ${w.flowInfo.summary} · ${whaleHtml}
+      </div>
+
+      <!-- One-line risk note -->
+      <div style="font-size:11px;color:var(--amber);margin-bottom:8px;">
+        <b>Risk:</b> ${w.riskNote}
+      </div>
+
+      <!-- Confidence % model score & Track button -->
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-subtle);padding-top:8px;">
+        <div style="font-size:11px;color:var(--text-dim);">
+          <b style="color:#fff;">Conf ${w.confidence}%</b> (model score) · ${w.breakdown}
+        </div>
+        <button class="btn btn-green btn-sm" onclick='pinWheelToMyTrades(${JSON.stringify({ticker:w.ticker,strike:w.strike,kind:w.kind,expiry:w.expiry,prem:w.prem,capital:w.capital,spot:w.spot,periodYield:w.periodYield})})'>Track</button>
+      </div>
+    </div>`;
+  }).join('') || `<div class="card">No OTM Wheel candidates pass the delta & ≤200% IV filters.</div>`;
 
   const non0 = APP.allRows.filter(r => r.tradeDate === APP.selectedDay && calcDTE(r.expiry, APP.selectedDay) > 0);
   const naked = buildNakedTop10(classifyRowsWithTiers(non0, APP.selectedDay), APP.selectedDay);
   document.getElementById('wheelNakedGrid').innerHTML = naked.map((n, i) => `<div class="card">
-    <div style="display:flex;justify-content:space-between;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
       <b>#${i + 1} ${n.ticker} $${n.strike} ${n.cp} (${n.expiry})</b>
       <span class="badge badge-sus">Conf ${n.confidence}% (Model Score)</span>
     </div>
-    <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">
+    <div style="font-size:11.5px;color:var(--text-dim);margin:5px 0 8px;">
       Aggregated: <b>${fmtMoney(n.aggPrem)}</b> · ${n.prints} prints · Max Vol/OI ${n.maxVolOi.toFixed(2)}× · DTE ${n.dte}d
     </div>
+    <button class="btn btn-primary btn-sm" onclick='trackFlowTrade(${JSON.stringify(n)})'>Track this trade</button>
   </div>`).join('');
 }
-
 // ============================================================================
 // 9. ALERTS (APP/ANT Setups & Sus Alert Tier) & ACCUMULATION TRACKER
 // ============================================================================
@@ -2119,65 +2226,122 @@ window.pinWheelToMyTrades = async (w) => {
   switchView('trades');
 };
 
+window.trackRawFlowRow = (r) => {
+  trackFlowTrade({
+    ticker: r.ticker, strike: r.strike, cp: r.cp, expiry: r.expiry,
+    whaleAvgPrice: r.price, spot: r.spot || 0, aggPrem: r.premium, tradeDate: r.tradeDate
+  });
+};
+
+window.markWheelAssigned = async (id) => {
+  const t = APP.myTrades.find(x => x.id === id);
+  if (!t) return;
+  t.status = 'assigned';
+  t.sharesHeld = t.contracts * 100;
+  await dbPutMany('my_trades', [t]);
+  renderMyTrades();
+};
+
+function renderTradeCard(t, todayStr) {
+  const dte = calcDTE(t.expiry, todayStr);
+  if (t.kind === 'FLOW') {
+    const mark = t.status === 'closed' && t.exitPrice != null ? t.exitPrice : t.currentPrice;
+    const totalPL = (mark - t.myEntryPrice) * 100 * t.contracts;
+    const plPct = t.myEntryPrice > 0 ? ((mark - t.myEntryPrice) / t.myEntryPrice) * 100 : 0;
+    const fillDiff = t.whaleAvgPrice ? (t.myEntryPrice - t.whaleAvgPrice) : 0;
+    const fillDiffPct = t.whaleAvgPrice ? (fillDiff / t.whaleAvgPrice) * 100 : 0;
+
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div><span class="badge badge-bull">FLOW</span> <b style="font-size:14px;">${t.ticker} $${t.strike} ${t.cp}</b> <span class="mono" style="color:var(--text-dim);">exp ${t.expiry} (${dte}d)</span></div>
+        <span class="badge ${t.status === 'open' ? 'badge-sus' : 'badge-neut'}">${t.status.toUpperCase()}</span>
+      </div>
+      <!-- Whale Avg | My Entry | Now/Exit strip -->
+      <div class="mono" style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;background:var(--bg);padding:6px 8px;border-radius:5px;border:1px solid var(--border-subtle);margin-bottom:6px;">
+        ${t.whaleAvgPrice ? `<span>Whale Avg: <b>$${t.whaleAvgPrice.toFixed(2)}</b></span>` : ''}
+        <span>My Entry: <b>$${t.myEntryPrice.toFixed(2)}</b> (${t.contracts} cts)</span>
+        <span>${t.status === 'closed' ? 'Exit' : 'Now'}: <b>$${mark.toFixed(2)}</b></span>
+        <span>Debit P/L: <b class="${totalPL >= 0 ? 'green' : 'red'}">${fmtMoney(totalPL)} (${plPct >= 0 ? '+' : ''}${plPct.toFixed(1)}%)</b></span>
+      </div>
+      ${t.whaleAvgPrice ? `<div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">
+        Fill Diff vs Whale Avg: <b class="${fillDiff <= 0 ? 'green' : 'red'}">${fillDiff >= 0 ? '+' : ''}$${fillDiff.toFixed(2)} (${fillDiffPct >= 0 ? '+' : ''}${fillDiffPct.toFixed(1)}%)</b> · Whale Spot: $${Number(t.whaleSpot || 0).toFixed(2)}
+      </div>` : ''}
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">Entry: ${t.entryDate}${t.closeDate ? ` · Closed: ${t.closeDate}` : ''}${t.notes ? ` · ${t.notes}` : ''}</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" onclick="editTrade('${t.id}')">Edit / Mark</button>
+        ${t.status !== 'closed'
+          ? `<button class="btn btn-sm" onclick="closeTrade('${t.id}')">Close</button>`
+          : `<button class="btn btn-sm" onclick="reopenTrade('${t.id}')">Reopen</button>`}
+        <button class="btn btn-sm" style="color:var(--red);" onclick="deleteTrade('${t.id}')">Delete</button>
+      </div>
+    </div>`;
+  } else {
+    const kept = t.premiumCollected - ((t.buybackPrice || 0) * 100 * t.contracts);
+    const isAssigned = t.status === 'assigned';
+    return `<div class="card" style="${isAssigned ? 'border-color:rgba(245,158,11,0.5);' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div><span class="badge badge-sus">${t.kind}</span> <b style="font-size:14px;">${t.ticker} $${t.strike} ${t.cp}</b> <span class="mono" style="color:var(--text-dim);">exp ${t.expiry} (${dte}d)</span></div>
+        <span class="badge ${t.status === 'closed' ? 'badge-neut' : 'badge-bull'}">${isAssigned ? 'ASSIGNED' : t.status.toUpperCase()}</span>
+      </div>
+      ${isAssigned ? `<div class="disclaimer-box" style="padding:5px 8px;margin-bottom:6px;font-size:11.5px;">
+        <b>Assigned — next: sell covered call</b> · ${t.contracts * 100} shares held · Cost basis: <b>$${(t.costBasisIfAssigned || t.strike).toFixed(2)}/sh</b>
+      </div>` : ''}
+      <div class="mono" style="font-size:11.5px;background:var(--bg);padding:6px 8px;border-radius:5px;border:1px solid var(--border-subtle);margin-bottom:6px;">
+        Premium: <b class="green">${fmtMoney(t.premiumCollected)}</b> · Capital: <b>${fmtMoney(t.capitalRequired)}</b> ·
+        ${t.costBasisIfAssigned ? `Basis: <b>$${t.costBasisIfAssigned.toFixed(2)}</b> · ` : ''}
+        Credit P/L Kept: <b class="${kept >= 0 ? 'green' : 'red'}">${fmtMoney(kept)}</b>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">Entry: ${t.entryDate}${t.notes ? ` · ${t.notes}` : ''}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="btn btn-sm" onclick="editTrade('${t.id}')">Edit</button>
+        ${t.kind === 'WHEEL CSP' && t.status === 'open' ? `<button class="btn btn-sm" style="color:var(--amber);" onclick="markWheelAssigned('${t.id}')">Mark Assigned</button>` : ''}
+        ${t.status !== 'closed'
+          ? `<button class="btn btn-sm" onclick="closeTrade('${t.id}')">Close (Buyback)</button>`
+          : `<button class="btn btn-sm" onclick="reopenTrade('${t.id}')">Reopen</button>`}
+        <button class="btn btn-sm" style="color:var(--red);" onclick="deleteTrade('${t.id}')">Delete</button>
+      </div>
+    </div>`;
+  }
+}
+
+function calcTradePL(t) {
+  if (t.kind === 'FLOW') {
+    const mark = t.status === 'closed' && t.exitPrice != null ? t.exitPrice : t.currentPrice;
+    return (mark - t.myEntryPrice) * 100 * t.contracts;
+  }
+  return t.premiumCollected - ((t.buybackPrice || 0) * 100 * t.contracts);
+}
+
 function renderMyTrades() {
   const todayStr = new Date().toISOString().slice(0, 10);
-  document.getElementById('myTradesList').innerHTML = APP.myTrades.map(t => {
-    const dte = calcDTE(t.expiry, todayStr);
-    if (t.kind === 'FLOW') {
-      const mark = t.status === 'closed' && t.exitPrice != null ? t.exitPrice : t.currentPrice;
-      const plPerContract = (mark - t.myEntryPrice) * 100;
-      const totalPL = plPerContract * t.contracts;
-      const plPct = t.myEntryPrice > 0 ? ((mark - t.myEntryPrice) / t.myEntryPrice) * 100 : 0;
-      const fillDiff = t.whaleAvgPrice ? (t.myEntryPrice - t.whaleAvgPrice) : 0;
-      const fillDiffPct = t.whaleAvgPrice ? (fillDiff / t.whaleAvgPrice) * 100 : 0;
+  // Active includes open flow, open wheel, AND assigned wheel CSPs
+  const activeTrades = APP.myTrades.filter(t => t.status === 'open' || t.status === 'assigned');
+  const closedTrades = APP.myTrades.filter(t => t.status === 'closed');
 
-      return `<div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div><span class="badge badge-bull">FLOW</span> <b style="font-size:14px;">${t.ticker} $${t.strike} ${t.cp}</b> exp ${t.expiry} (${dte}d)</div>
-          <span class="badge ${t.status === 'open' ? 'badge-sus' : 'badge-neut'}">${t.status.toUpperCase()}</span>
-        </div>
-        <div style="margin:6px 0;font-size:12px;">
-          My Entry: <b>$${t.myEntryPrice.toFixed(2)}</b> (${t.contracts} cts) · Current/Exit: <b>$${mark.toFixed(2)}</b> ·
-          Debit P/L: <b class="${totalPL >= 0 ? 'green' : 'red'}">${fmtMoney(totalPL)} (${plPct >= 0 ? '+' : ''}${plPct.toFixed(1)}%)</b>
-        </div>
-        ${t.whaleAvgPrice ? `<div style="font-size:11.5px;background:var(--bg);padding:6px;border-radius:4px;margin-bottom:6px;">
-          <b>Whale Avg (Average Fill):</b> $${t.whaleAvgPrice.toFixed(2)} vs <b>My Entry:</b> $${t.myEntryPrice.toFixed(2)} ·
-          Fill Diff: <b class="${fillDiff <= 0 ? 'green' : 'red'}">${fillDiff >= 0 ? '+' : ''}$${fillDiff.toFixed(2)} (${fillDiffPct >= 0 ? '+' : ''}${fillDiffPct.toFixed(1)}%)</b> ·
-          Whale Spot: $${Number(t.whaleSpot || 0).toFixed(2)}
-        </div>` : ''}
-        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Entry: ${t.entryDate} ${t.notes ? `· ${t.notes}` : ''}</div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm" onclick="editTrade('${t.id}')">Edit / Mark Price</button>
-          ${t.status === 'open'
-            ? `<button class="btn btn-sm" onclick="closeTrade('${t.id}')">Close</button>`
-            : `<button class="btn btn-sm" onclick="reopenTrade('${t.id}')">Reopen</button>`}
-          <button class="btn btn-sm" style="color:var(--red);" onclick="deleteTrade('${t.id}')">Delete</button>
-        </div>
-      </div>`;
-    } else {
-      // WHEEL CSP / WHEEL CC (credit / premium-kept P/L)
-      const kept = t.premiumCollected - ((t.buybackPrice || 0) * 100 * t.contracts);
-      return `<div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div><span class="badge badge-sus">${t.kind}</span> <b style="font-size:14px;">${t.ticker} $${t.strike} ${t.cp}</b> exp ${t.expiry} (${dte}d)</div>
-          <span class="badge ${t.status === 'open' ? 'badge-bull' : 'badge-neut'}">${t.status.toUpperCase()}</span>
-        </div>
-        <div style="margin:6px 0;font-size:12px;">
-          Premium Collected: <b class="green">${fmtMoney(t.premiumCollected)}</b> · Capital Req: <b>${fmtMoney(t.capitalRequired)}</b> ·
-          ${t.costBasisIfAssigned ? `Cost Basis if Assigned: <b>$${t.costBasisIfAssigned.toFixed(2)}/sh</b> · ` : ''}
-          Credit P/L Kept: <b class="${kept >= 0 ? 'green' : 'red'}">${fmtMoney(kept)}</b>
-        </div>
-        <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Entry: ${t.entryDate} ${t.notes ? `· ${t.notes}` : ''}</div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm" onclick="editTrade('${t.id}')">Edit</button>
-          ${t.status === 'open'
-            ? `<button class="btn btn-sm" onclick="closeTrade('${t.id}')">Close (Buyback)</button>`
-            : `<button class="btn btn-sm" onclick="reopenTrade('${t.id}')">Reopen</button>`}
-          <button class="btn btn-sm" style="color:var(--red);" onclick="deleteTrade('${t.id}')">Delete</button>
-        </div>
-      </div>`;
-    }
-  }).join('') || `<div class="card">No tracked trades yet. Use "Track this trade" on Alerts or Accumulation, "Pin to My Trades" on Wheel, or "+ Add Trade Manually".</div>`;
+  const activePL = activeTrades.reduce((acc, t) => acc + calcTradePL(t), 0);
+  const closedPL = closedTrades.reduce((acc, t) => acc + calcTradePL(t), 0);
+
+  document.getElementById('myTradesList').style.display = 'block';
+  document.getElementById('myTradesList').innerHTML = `
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;">
+        <b style="color:#fff;">Active (${activeTrades.length})</b>
+        <span class="mono" style="font-size:12px;">Active P/L Subtotal: <b class="${activePL >= 0 ? 'green' : 'red'}">${fmtMoney(activePL)}</b></span>
+      </div>
+      <div class="card-grid">
+        ${activeTrades.map(t => renderTradeCard(t, todayStr)).join('') || `<div class="card">No active trades. Track from Tape, Daily Rundown, Alerts, Accumulation, or Wheel.</div>`}
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;">
+        <b style="color:var(--text-dim);">Closed (${closedTrades.length})</b>
+        <span class="mono" style="font-size:12px;">Closed P/L Subtotal: <b class="${closedPL >= 0 ? 'green' : 'red'}">${fmtMoney(closedPL)}</b></span>
+      </div>
+      <div class="card-grid">
+        ${closedTrades.map(t => renderTradeCard(t, todayStr)).join('') || `<div class="card" style="color:var(--text-dim);">No closed trades yet.</div>`}
+      </div>
+    </div>
+  `;
 }
 
 window.editTrade = async (id) => {
@@ -2273,7 +2437,7 @@ window.openTickerDetail = async (symbol) => {
   `;
 
   document.getElementById('tickerPerDayTable').innerHTML = `<table class="tape">
-    <thead><tr><th>Date</th><th>Orders</th><th>Total Prem</th><th>Call / Put</th><th>Bull / Bear / Neutral</th><th>Buy / Sell</th><th>Day Dominant (55% Band)</th></tr></thead>
+    <thead><tr><th>Date</th><th>Orders</th><th>Total Prem</th><th>Call / Put</th><th>Bull / Bear / Neutral</th><th>Buy / Sell</th><th>Day Dominant (55% Band)</th><th>Action</th></tr></thead>
     <tbody>${[...byDay.values()].sort((a, b) => b.date.localeCompare(a.date)).map(d => {
       const dir = d.bull + d.bear;
       const lbl = dir === 0 ? 'None (all Mid)' : ((d.bull / dir) >= 0.55 ? 'Bullish' : ((d.bull / dir) <= 0.45 ? 'Bearish' : 'Balanced'));
@@ -2283,6 +2447,7 @@ window.openTickerDetail = async (symbol) => {
         <td>${fmtMoney(d.bull)} / ${fmtMoney(d.bear)} / ${fmtMoney(d.neut)}</td>
         <td>${fmtMoney(d.buy)} / ${fmtMoney(d.sell)}</td>
         <td><b>${lbl}</b></td>
+        <td><button class="btn btn-sm" onclick="switchView('tape');document.getElementById('fTicker').value='${symbol}';document.getElementById('fDay').value='${d.date}';APP.selectedDay='${d.date}';renderAll();">View Rows</button></td>
       </tr>`;
     }).join('')}</tbody>
   </table>`;
@@ -2615,6 +2780,9 @@ async function init() {
   document.getElementById('rundownDaySelect').addEventListener('change', renderRundown);
   ['wheelKind', 'wheelDeltaMin', 'wheelDeltaMax', 'wheelSort'].forEach(id => {
     document.getElementById(id).addEventListener('change', renderWheel);
+  });
+  document.getElementById('btnRescreenWheel')?.addEventListener('click', () => {
+    renderWheel();
   });
   document.getElementById('alertsDaySelect').addEventListener('change', renderAlerts);
   ['accumDaySelect', 'accumWindowSelect'].forEach(id => {
