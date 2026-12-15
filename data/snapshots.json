@@ -1,480 +1,4 @@
 {
-  "SYF261218C00038000": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 38,
-    "cp": "Call",
-    "cumVol": 20,
-    "counterDay": "2026-11-04",
-    "oi": 0,
-    "last": 36.5,
-    "spot": null,
-    "lastTradeTime": "2026-11-04 13:32:11 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218C00040000": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 40,
-    "cp": "Call",
-    "cumVol": 120,
-    "counterDay": "2026-11-04",
-    "oi": 0,
-    "last": 34.5,
-    "spot": null,
-    "lastTradeTime": "2026-11-04 13:32:11 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218C00047000": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 47,
-    "cp": "Call",
-    "cumVol": 190,
-    "counterDay": "2026-11-04",
-    "oi": 0,
-    "last": 27.5,
-    "spot": null,
-    "lastTradeTime": "2026-11-04 13:32:11 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218C00060000": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 60,
-    "cp": "Call",
-    "cumVol": 20,
-    "counterDay": "2026-09-02",
-    "oi": 0,
-    "last": 19.4,
-    "spot": null,
-    "lastTradeTime": "2026-09-02 09:39:06 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218P00057500": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 57.5,
-    "cp": "Put",
-    "cumVol": 216,
-    "counterDay": "2026-12-08",
-    "oi": 263,
-    "last": 0.01,
-    "spot": null,
-    "lastTradeTime": "2026-12-08 09:09:48 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218P00062500": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 62.5,
-    "cp": "Put",
-    "cumVol": 27,
-    "counterDay": "2026-12-04",
-    "oi": 249,
-    "last": 0.64,
-    "spot": null,
-    "lastTradeTime": "2026-12-04 14:03:29 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218P00067500": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 67.5,
-    "cp": "Put",
-    "cumVol": 217,
-    "counterDay": "2026-12-08",
-    "oi": 1231,
-    "last": 2.41,
-    "spot": null,
-    "lastTradeTime": "2026-12-08 09:09:48 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF261218P00075000": {
-    "ticker": "SYF",
-    "expiry": "2026-12-18",
-    "strike": 75,
-    "cp": "Put",
-    "cumVol": 133,
-    "counterDay": "2026-11-23",
-    "oi": 2543,
-    "last": 7.2,
-    "spot": null,
-    "lastTradeTime": "2026-11-23 14:46:05 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00030000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 30,
-    "cp": "Call",
-    "cumVol": 45,
-    "counterDay": "2026-11-04",
-    "oi": 0,
-    "last": 44.5,
-    "spot": null,
-    "lastTradeTime": "2026-11-04 13:32:11 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00035000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 35,
-    "cp": "Call",
-    "cumVol": 30,
-    "counterDay": "2026-09-03",
-    "oi": 0,
-    "last": 45.3,
-    "spot": null,
-    "lastTradeTime": "2026-09-03 14:28:53 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00040000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 40,
-    "cp": "Call",
-    "cumVol": 100,
-    "counterDay": "2026-06-25",
-    "oi": 147,
-    "last": 40,
-    "spot": null,
-    "lastTradeTime": "2026-06-25 09:25:21 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00043000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 43,
-    "cp": "Call",
-    "cumVol": 24,
-    "counterDay": "2026-11-02",
-    "oi": 44,
-    "last": 33.57,
-    "spot": null,
-    "lastTradeTime": "2026-11-02 13:48:34 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00045000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 45,
-    "cp": "Call",
-    "cumVol": 24,
-    "counterDay": "2026-11-02",
-    "oi": 214,
-    "last": 31.62,
-    "spot": null,
-    "lastTradeTime": "2026-11-02 13:48:34 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00057500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 57.5,
-    "cp": "Call",
-    "cumVol": 22,
-    "counterDay": "2026-06-11",
-    "oi": 41,
-    "last": 15.1,
-    "spot": null,
-    "lastTradeTime": "2026-06-11 09:10:53 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00062500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 62.5,
-    "cp": "Call",
-    "cumVol": 125,
-    "counterDay": "2026-12-09",
-    "oi": 47,
-    "last": 4.7,
-    "spot": null,
-    "lastTradeTime": "2026-12-09 14:30:02 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00067500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 67.5,
-    "cp": "Call",
-    "cumVol": 146,
-    "counterDay": "2026-12-09",
-    "oi": 3067,
-    "last": 2.2,
-    "spot": null,
-    "lastTradeTime": "2026-12-09 12:15:53 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00072500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 72.5,
-    "cp": "Call",
-    "cumVol": 21,
-    "counterDay": "2026-12-08",
-    "oi": 102,
-    "last": 0.85,
-    "spot": null,
-    "lastTradeTime": "2026-12-08 14:38:31 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00075000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 75,
-    "cp": "Call",
-    "cumVol": 35,
-    "counterDay": "2026-12-09",
-    "oi": 488,
-    "last": 0.4,
-    "spot": null,
-    "lastTradeTime": "2026-12-09 13:21:16 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00077500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 77.5,
-    "cp": "Call",
-    "cumVol": 24,
-    "counterDay": "2026-12-08",
-    "oi": 975,
-    "last": 0.3,
-    "spot": null,
-    "lastTradeTime": "2026-12-08 14:10:45 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115C00100000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 100,
-    "cp": "Call",
-    "cumVol": 20,
-    "counterDay": "2026-11-09",
-    "oi": 156,
-    "last": 0.2,
-    "spot": null,
-    "lastTradeTime": "2026-11-09 08:40:05 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115P00050000": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 50,
-    "cp": "Put",
-    "cumVol": 24,
-    "counterDay": "2026-11-27",
-    "oi": 69,
-    "last": 0.15,
-    "spot": null,
-    "lastTradeTime": "2026-11-27 08:57:26 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115P00052500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 52.5,
-    "cp": "Put",
-    "cumVol": 24,
-    "counterDay": "2026-11-27",
-    "oi": 109,
-    "last": 0.21,
-    "spot": null,
-    "lastTradeTime": "2026-11-27 08:57:27 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270115P00072500": {
-    "ticker": "SYF",
-    "expiry": "2027-01-15",
-    "strike": 72.5,
-    "cp": "Put",
-    "cumVol": 22,
-    "counterDay": "2026-12-08",
-    "oi": 237,
-    "last": 7,
-    "spot": null,
-    "lastTradeTime": "2026-12-08 13:37:46 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270319C00065000": {
-    "ticker": "SYF",
-    "expiry": "2027-03-19",
-    "strike": 65,
-    "cp": "Call",
-    "cumVol": 60,
-    "counterDay": "2026-12-09",
-    "oi": 9,
-    "last": 5.2,
-    "spot": null,
-    "lastTradeTime": "2026-12-09 13:37:01 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270319C00072500": {
-    "ticker": "SYF",
-    "expiry": "2027-03-19",
-    "strike": 72.5,
-    "cp": "Call",
-    "cumVol": 31,
-    "counterDay": "2026-12-09",
-    "oi": 83,
-    "last": 2.45,
-    "spot": null,
-    "lastTradeTime": "2026-12-09 09:56:32 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270319C00110000": {
-    "ticker": "SYF",
-    "expiry": "2027-03-19",
-    "strike": 110,
-    "cp": "Call",
-    "cumVol": 58,
-    "counterDay": "2026-11-12",
-    "oi": 68,
-    "last": 0.15,
-    "spot": null,
-    "lastTradeTime": "2026-11-12 10:21:44 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270319P00060000": {
-    "ticker": "SYF",
-    "expiry": "2027-03-19",
-    "strike": 60,
-    "cp": "Put",
-    "cumVol": 22,
-    "counterDay": "2026-12-09",
-    "oi": 412,
-    "last": 2.57,
-    "spot": null,
-    "lastTradeTime": "2026-12-09 14:15:08 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270917P00037500": {
-    "ticker": "SYF",
-    "expiry": "2027-09-17",
-    "strike": 37.5,
-    "cp": "Put",
-    "cumVol": 54,
-    "counterDay": "2026-10-22",
-    "oi": 31,
-    "last": 0.35,
-    "spot": null,
-    "lastTradeTime": "2026-10-22 13:58:54 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270917P00082500": {
-    "ticker": "SYF",
-    "expiry": "2027-09-17",
-    "strike": 82.5,
-    "cp": "Put",
-    "cumVol": 351,
-    "counterDay": "2026-09-04",
-    "oi": 0,
-    "last": 11.1,
-    "spot": null,
-    "lastTradeTime": "2026-09-04 12:24:30 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF270917P00085000": {
-    "ticker": "SYF",
-    "expiry": "2027-09-17",
-    "strike": 85,
-    "cp": "Put",
-    "cumVol": 344,
-    "counterDay": "2026-09-04",
-    "oi": 0,
-    "last": 12.4,
-    "spot": null,
-    "lastTradeTime": "2026-09-04 12:38:40 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF280121C00110000": {
-    "ticker": "SYF",
-    "expiry": "2028-01-21",
-    "strike": 110,
-    "cp": "Call",
-    "cumVol": 25,
-    "counterDay": "2026-11-25",
-    "oi": 74,
-    "last": 1.1,
-    "spot": null,
-    "lastTradeTime": "2026-11-25 08:49:45 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF280121P00047500": {
-    "ticker": "SYF",
-    "expiry": "2028-01-21",
-    "strike": 47.5,
-    "cp": "Put",
-    "cumVol": 32,
-    "counterDay": "2026-10-07",
-    "oi": 35,
-    "last": 2.45,
-    "spot": null,
-    "lastTradeTime": "2026-10-07 14:02:33 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF280121P00065000": {
-    "ticker": "SYF",
-    "expiry": "2028-01-21",
-    "strike": 65,
-    "cp": "Put",
-    "cumVol": 315,
-    "counterDay": "2026-10-27",
-    "oi": 302,
-    "last": 5.59,
-    "spot": null,
-    "lastTradeTime": "2026-10-27 14:13:43 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
-  "SYF280121P00077500": {
-    "ticker": "SYF",
-    "expiry": "2028-01-21",
-    "strike": 77.5,
-    "cp": "Put",
-    "cumVol": 96,
-    "counterDay": "2026-09-04",
-    "oi": 0,
-    "last": 9.8,
-    "spot": null,
-    "lastTradeTime": "2026-09-04 11:51:12 CT",
-    "lastSeen": "2026-12-10 09:12:10 CT",
-    "scanDate": "2026-12-10"
-  },
   "DD261218C00115000": {
     "ticker": "DD",
     "expiry": "2026-12-18",
@@ -486,8 +10,8 @@
     "last": 40.9,
     "spot": null,
     "lastTradeTime": "2026-11-27 11:13:39 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD261218C00120000": {
     "ticker": "DD",
@@ -500,22 +24,8 @@
     "last": 35.8,
     "spot": null,
     "lastTradeTime": "2026-11-27 11:13:39 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
-  },
-  "DD261218C00130000": {
-    "ticker": "DD",
-    "expiry": "2026-12-18",
-    "strike": 130,
-    "cp": "Call",
-    "cumVol": 105,
-    "counterDay": "2026-11-27",
-    "oi": 0,
-    "last": 25.9,
-    "spot": null,
-    "lastTradeTime": "2026-11-27 11:13:39 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD261218C00200000": {
     "ticker": "DD",
@@ -524,12 +34,12 @@
     "cp": "Call",
     "cumVol": 21,
     "counterDay": "2026-12-09",
-    "oi": 0,
+    "oi": 9,
     "last": 0.05,
     "spot": null,
     "lastTradeTime": "2026-12-09 11:15:55 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD261218P00090000": {
     "ticker": "DD",
@@ -542,8 +52,8 @@
     "last": 0.35,
     "spot": null,
     "lastTradeTime": "2026-09-03 08:46:38 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD261218P00105000": {
     "ticker": "DD",
@@ -556,8 +66,8 @@
     "last": 0.5,
     "spot": null,
     "lastTradeTime": "2026-10-19 10:30:28 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00040000": {
     "ticker": "DD",
@@ -570,8 +80,8 @@
     "last": 10.53,
     "spot": null,
     "lastTradeTime": "2026-06-01 09:01:58 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00057500": {
     "ticker": "DD",
@@ -584,8 +94,8 @@
     "last": 2.2,
     "spot": null,
     "lastTradeTime": "2026-06-22 08:56:55 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00072500": {
     "ticker": "DD",
@@ -598,8 +108,8 @@
     "last": 18.7,
     "spot": null,
     "lastTradeTime": "2025-10-29 10:23:43 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00077500": {
     "ticker": "DD",
@@ -612,8 +122,8 @@
     "last": 15,
     "spot": null,
     "lastTradeTime": "2025-10-30 12:14:53 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00080000": {
     "ticker": "DD",
@@ -626,8 +136,8 @@
     "last": 13.6,
     "spot": null,
     "lastTradeTime": "2025-10-30 13:35:54 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00085000": {
     "ticker": "DD",
@@ -640,8 +150,8 @@
     "last": 49.1,
     "spot": null,
     "lastTradeTime": "2026-10-21 08:30:01 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00087500": {
     "ticker": "DD",
@@ -654,8 +164,8 @@
     "last": 9,
     "spot": null,
     "lastTradeTime": "2025-10-21 10:05:12 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115C00110000": {
     "ticker": "DD",
@@ -668,8 +178,8 @@
     "last": 29.9,
     "spot": null,
     "lastTradeTime": "2026-07-08 10:21:00 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115P00050000": {
     "ticker": "DD",
@@ -682,8 +192,8 @@
     "last": 6,
     "spot": null,
     "lastTradeTime": "2026-06-22 08:31:26 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115P00075000": {
     "ticker": "DD",
@@ -696,8 +206,8 @@
     "last": 0.5,
     "spot": null,
     "lastTradeTime": "2026-08-04 08:33:39 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115P00077500": {
     "ticker": "DD",
@@ -710,8 +220,8 @@
     "last": 8.1,
     "spot": null,
     "lastTradeTime": "2025-10-23 14:42:50 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115P00120000": {
     "ticker": "DD",
@@ -724,8 +234,8 @@
     "last": 0.25,
     "spot": null,
     "lastTradeTime": "2026-11-11 11:52:46 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115P00130000": {
     "ticker": "DD",
@@ -738,8 +248,8 @@
     "last": 1.05,
     "spot": null,
     "lastTradeTime": "2026-11-16 14:48:45 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270115P00160000": {
     "ticker": "DD",
@@ -752,8 +262,8 @@
     "last": 6.02,
     "spot": null,
     "lastTradeTime": "2026-12-07 12:51:32 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270219P00155000": {
     "ticker": "DD",
@@ -766,36 +276,8 @@
     "last": 4.8,
     "spot": null,
     "lastTradeTime": "2026-12-04 11:21:43 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
-  },
-  "DD270219P00160000": {
-    "ticker": "DD",
-    "expiry": "2027-02-19",
-    "strike": 160,
-    "cp": "Put",
-    "cumVol": 116,
-    "counterDay": "2026-12-10",
-    "oi": 33,
-    "last": 10.8,
-    "spot": null,
-    "lastTradeTime": "2026-12-10 12:20:57 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
-  },
-  "DD270219P00165000": {
-    "ticker": "DD",
-    "expiry": "2027-02-19",
-    "strike": 165,
-    "cp": "Put",
-    "cumVol": 137,
-    "counterDay": "2026-12-10",
-    "oi": 39,
-    "last": 13.9,
-    "spot": null,
-    "lastTradeTime": "2026-12-10 12:20:57 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270319C00165000": {
     "ticker": "DD",
@@ -804,12 +286,12 @@
     "cp": "Call",
     "cumVol": 144,
     "counterDay": "2026-12-09",
-    "oi": 243,
+    "oi": 344,
     "last": 7.1,
     "spot": null,
     "lastTradeTime": "2026-12-09 14:31:21 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270319C00170000": {
     "ticker": "DD",
@@ -822,8 +304,8 @@
     "last": 4.5,
     "spot": null,
     "lastTradeTime": "2026-12-08 12:53:43 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270319P00110000": {
     "ticker": "DD",
@@ -836,22 +318,8 @@
     "last": 1.45,
     "spot": null,
     "lastTradeTime": "2026-11-02 11:48:49 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
-  },
-  "DD270319P00140000": {
-    "ticker": "DD",
-    "expiry": "2027-03-19",
-    "strike": 140,
-    "cp": "Put",
-    "cumVol": 102,
-    "counterDay": "2026-12-10",
-    "oi": 21,
-    "last": 3.9,
-    "spot": null,
-    "lastTradeTime": "2026-12-10 10:54:10 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270416C00140000": {
     "ticker": "DD",
@@ -864,8 +332,8 @@
     "last": 21.6,
     "spot": null,
     "lastTradeTime": "2026-11-03 14:41:10 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD270716C00140000": {
     "ticker": "DD",
@@ -878,22 +346,8 @@
     "last": 25.95,
     "spot": null,
     "lastTradeTime": "2026-11-30 13:18:27 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
-  },
-  "DD270917P00090000": {
-    "ticker": "DD",
-    "expiry": "2027-09-17",
-    "strike": 90,
-    "cp": "Put",
-    "cumVol": 29,
-    "counterDay": "2026-12-10",
-    "oi": 1,
-    "last": 0.45,
-    "spot": null,
-    "lastTradeTime": "2026-12-10 08:30:01 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD280121C00150000": {
     "ticker": "DD",
@@ -906,8 +360,8 @@
     "last": 24.82,
     "spot": null,
     "lastTradeTime": "2026-12-10 12:41:08 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD280121C00155000": {
     "ticker": "DD",
@@ -920,8 +374,8 @@
     "last": 24.36,
     "spot": null,
     "lastTradeTime": "2026-12-02 14:21:48 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD280121C00170000": {
     "ticker": "DD",
@@ -934,8 +388,8 @@
     "last": 17.64,
     "spot": null,
     "lastTradeTime": "2026-12-01 11:41:18 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD280121P00045000": {
     "ticker": "DD",
@@ -948,8 +402,8 @@
     "last": 6.5,
     "spot": null,
     "lastTradeTime": "2026-05-20 08:52:10 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD280121P00160000": {
     "ticker": "DD",
@@ -962,8 +416,8 @@
     "last": 20.22,
     "spot": null,
     "lastTradeTime": "2026-12-10 12:47:47 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   },
   "DD280121P00170000": {
     "ticker": "DD",
@@ -976,7 +430,63 @@
     "last": 24,
     "spot": null,
     "lastTradeTime": "2026-12-08 13:06:21 CT",
-    "lastSeen": "2026-12-11 10:14:21 CT",
-    "scanDate": "2026-12-11"
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
+  },
+  "DD261218C00140000": {
+    "ticker": "DD",
+    "expiry": "2026-12-18",
+    "strike": 140,
+    "cp": "Call",
+    "cumVol": 20,
+    "counterDay": "2026-12-14",
+    "oi": 142,
+    "last": 11.56,
+    "spot": null,
+    "lastTradeTime": "2026-12-14 14:12:38 CT",
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
+  },
+  "DD270115P00140000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 140,
+    "cp": "Put",
+    "cumVol": 169,
+    "counterDay": "2026-12-14",
+    "oi": 165,
+    "last": 1.39,
+    "spot": null,
+    "lastTradeTime": "2026-12-14 14:32:48 CT",
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
+  },
+  "DD270416P00155000": {
+    "ticker": "DD",
+    "expiry": "2027-04-16",
+    "strike": 155,
+    "cp": "Put",
+    "cumVol": 23,
+    "counterDay": "2026-12-11",
+    "oi": 41,
+    "last": 10.5,
+    "spot": null,
+    "lastTradeTime": "2026-12-11 14:15:15 CT",
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
+  },
+  "DD280121P00155000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 155,
+    "cp": "Put",
+    "cumVol": 22,
+    "counterDay": "2026-12-14",
+    "oi": 52,
+    "last": 18.89,
+    "spot": null,
+    "lastTradeTime": "2026-12-14 14:31:10 CT",
+    "lastSeen": "2026-12-15 08:50:47 CT",
+    "scanDate": "2026-12-15"
   }
 }
