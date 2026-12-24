@@ -1214,8 +1214,8 @@
     "last": 55.7,
     "spot": null,
     "lastTradeTime": "2026-09-14 14:55:00 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270115C00105000": {
     "ticker": "TROW",
@@ -1242,8 +1242,8 @@
     "last": 1.03,
     "spot": null,
     "lastTradeTime": "2026-06-29 08:35:02 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270115C00180000": {
     "ticker": "TROW",
@@ -1256,8 +1256,8 @@
     "last": 0.19,
     "spot": null,
     "lastTradeTime": "2026-06-29 08:36:20 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270115P00080000": {
     "ticker": "TROW",
@@ -1292,14 +1292,14 @@
     "expiry": "2027-01-15",
     "strike": 90,
     "cp": "Put",
-    "cumVol": 30,
-    "counterDay": "2026-12-23",
+    "cumVol": 52,
+    "counterDay": "2026-12-24",
     "oi": 677,
-    "last": 0.9,
-    "spot": 93.59,
-    "lastTradeTime": "2026-12-23 13:05:08 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "last": 0.6,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 11:00:53 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270115P00110000": {
     "ticker": "TROW",
@@ -1312,8 +1312,8 @@
     "last": 17.7,
     "spot": null,
     "lastTradeTime": "2026-12-17 14:12:58 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270115P00115000": {
     "ticker": "TROW",
@@ -1326,8 +1326,8 @@
     "last": 22.4,
     "spot": null,
     "lastTradeTime": "2026-12-16 14:02:37 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270219P00090000": {
     "ticker": "TROW",
@@ -1362,14 +1362,14 @@
     "expiry": "2027-03-19",
     "strike": 90,
     "cp": "Put",
-    "cumVol": 22,
-    "counterDay": "2026-12-23",
+    "cumVol": 54,
+    "counterDay": "2026-12-24",
     "oi": 352,
-    "last": 3.5,
-    "spot": 93.59,
-    "lastTradeTime": "2026-12-23 12:43:10 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "last": 3,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 11:30:36 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270319P00110000": {
     "ticker": "TROW",
@@ -1382,8 +1382,8 @@
     "last": 15.81,
     "spot": null,
     "lastTradeTime": "2026-12-14 10:15:09 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270416C00100000": {
     "ticker": "TROW",
@@ -1396,8 +1396,8 @@
     "last": 3.13,
     "spot": null,
     "lastTradeTime": "2026-12-22 12:37:35 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270416C00115000": {
     "ticker": "TROW",
@@ -1410,8 +1410,8 @@
     "last": 0.64,
     "spot": null,
     "lastTradeTime": "2026-12-22 11:44:52 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270416P00090000": {
     "ticker": "TROW",
@@ -1424,8 +1424,8 @@
     "last": 4.5,
     "spot": null,
     "lastTradeTime": "2026-12-18 09:36:51 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270416P00100000": {
     "ticker": "TROW",
@@ -1438,8 +1438,8 @@
     "last": 9.86,
     "spot": null,
     "lastTradeTime": "2026-12-14 14:11:30 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270716C00105000": {
     "ticker": "TROW",
@@ -1452,8 +1452,8 @@
     "last": 3.55,
     "spot": null,
     "lastTradeTime": "2026-12-22 12:40:54 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW270716P00055000": {
     "ticker": "TROW",
@@ -1466,8 +1466,8 @@
     "last": 0.3,
     "spot": null,
     "lastTradeTime": "2026-12-11 13:02:52 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW271217C00115000": {
     "ticker": "TROW",
@@ -1480,8 +1480,8 @@
     "last": 3.9,
     "spot": null,
     "lastTradeTime": "2026-12-17 12:44:46 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW280121C00105000": {
     "ticker": "TROW",
@@ -1494,8 +1494,8 @@
     "last": 8.3,
     "spot": null,
     "lastTradeTime": "2026-12-11 11:58:49 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   },
   "TROW280121C00115000": {
     "ticker": "TROW",
@@ -1522,7 +1522,469 @@
     "last": 2.25,
     "spot": null,
     "lastTradeTime": "2026-11-04 11:23:27 CT",
-    "lastSeen": "2026-12-23 13:31:35 CT",
-    "scanDate": "2026-12-23"
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00040000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 40,
+    "cp": "Call",
+    "cumVol": 30,
+    "counterDay": "2026-06-01",
+    "oi": 62,
+    "last": 10.53,
+    "spot": null,
+    "lastTradeTime": "2026-06-01 09:01:58 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00057500": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 57.5,
+    "cp": "Call",
+    "cumVol": 250,
+    "counterDay": "2026-06-22",
+    "oi": 257,
+    "last": 2.2,
+    "spot": null,
+    "lastTradeTime": "2026-06-22 08:56:55 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00072500": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 72.5,
+    "cp": "Call",
+    "cumVol": 87,
+    "counterDay": "2025-10-29",
+    "oi": 1191,
+    "last": 18.7,
+    "spot": null,
+    "lastTradeTime": "2025-10-29 10:23:43 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00077500": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 77.5,
+    "cp": "Call",
+    "cumVol": 199,
+    "counterDay": "2025-10-30",
+    "oi": 467,
+    "last": 15,
+    "spot": null,
+    "lastTradeTime": "2025-10-30 12:14:53 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00080000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 80,
+    "cp": "Call",
+    "cumVol": 218,
+    "counterDay": "2025-10-30",
+    "oi": 638,
+    "last": 13.6,
+    "spot": null,
+    "lastTradeTime": "2025-10-30 13:35:54 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00085000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 85,
+    "cp": "Call",
+    "cumVol": 204,
+    "counterDay": "2026-10-21",
+    "oi": 0,
+    "last": 49.1,
+    "spot": null,
+    "lastTradeTime": "2026-10-21 08:30:01 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115C00087500": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 87.5,
+    "cp": "Call",
+    "cumVol": 66,
+    "counterDay": "2025-10-21",
+    "oi": 103,
+    "last": 9,
+    "spot": null,
+    "lastTradeTime": "2025-10-21 10:05:12 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115P00050000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 50,
+    "cp": "Put",
+    "cumVol": 42,
+    "counterDay": "2026-06-22",
+    "oi": 43,
+    "last": 6,
+    "spot": null,
+    "lastTradeTime": "2026-06-22 08:31:26 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115P00075000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 75,
+    "cp": "Put",
+    "cumVol": 108,
+    "counterDay": "2026-08-04",
+    "oi": 1,
+    "last": 0.5,
+    "spot": null,
+    "lastTradeTime": "2026-08-04 08:33:39 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115P00077500": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 77.5,
+    "cp": "Put",
+    "cumVol": 88,
+    "counterDay": "2025-10-23",
+    "oi": 106,
+    "last": 8.1,
+    "spot": null,
+    "lastTradeTime": "2025-10-23 14:42:50 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115P00120000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 120,
+    "cp": "Put",
+    "cumVol": 21,
+    "counterDay": "2026-11-11",
+    "oi": 93,
+    "last": 0.25,
+    "spot": null,
+    "lastTradeTime": "2026-11-11 11:52:46 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270115P00140000": {
+    "ticker": "DD",
+    "expiry": "2027-01-15",
+    "strike": 140,
+    "cp": "Put",
+    "cumVol": 30,
+    "counterDay": "2026-12-24",
+    "oi": 177,
+    "last": 0.43,
+    "spot": 151.87,
+    "lastTradeTime": "2026-12-24 11:49:47 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270219P00150000": {
+    "ticker": "DD",
+    "expiry": "2027-02-19",
+    "strike": 150,
+    "cp": "Put",
+    "cumVol": 158,
+    "counterDay": "2026-12-22",
+    "oi": 218,
+    "last": 6.8,
+    "spot": null,
+    "lastTradeTime": "2026-12-22 09:55:23 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270319C00170000": {
+    "ticker": "DD",
+    "expiry": "2027-03-19",
+    "strike": 170,
+    "cp": "Call",
+    "cumVol": 20,
+    "counterDay": "2026-12-22",
+    "oi": 248,
+    "last": 2.2,
+    "spot": null,
+    "lastTradeTime": "2026-12-22 09:56:42 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270319P00110000": {
+    "ticker": "DD",
+    "expiry": "2027-03-19",
+    "strike": 110,
+    "cp": "Put",
+    "cumVol": 20,
+    "counterDay": "2026-11-02",
+    "oi": 52,
+    "last": 1.45,
+    "spot": null,
+    "lastTradeTime": "2026-11-02 11:48:49 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270416C00140000": {
+    "ticker": "DD",
+    "expiry": "2027-04-16",
+    "strike": 140,
+    "cp": "Call",
+    "cumVol": 97,
+    "counterDay": "2026-11-03",
+    "oi": 91,
+    "last": 21.6,
+    "spot": null,
+    "lastTradeTime": "2026-11-03 14:41:10 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270416P00135000": {
+    "ticker": "DD",
+    "expiry": "2027-04-16",
+    "strike": 135,
+    "cp": "Put",
+    "cumVol": 48,
+    "counterDay": "2026-12-24",
+    "oi": 14,
+    "last": 3.1,
+    "spot": 151.87,
+    "lastTradeTime": "2026-12-24 09:45:44 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270716C00140000": {
+    "ticker": "DD",
+    "expiry": "2027-07-16",
+    "strike": 140,
+    "cp": "Call",
+    "cumVol": 32,
+    "counterDay": "2026-11-30",
+    "oi": 15,
+    "last": 25.95,
+    "spot": null,
+    "lastTradeTime": "2026-11-30 13:18:27 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD270917P00090000": {
+    "ticker": "DD",
+    "expiry": "2027-09-17",
+    "strike": 90,
+    "cp": "Put",
+    "cumVol": 22,
+    "counterDay": "2026-12-22",
+    "oi": 76,
+    "last": 1.05,
+    "spot": null,
+    "lastTradeTime": "2026-12-22 12:17:45 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121C00120000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 120,
+    "cp": "Call",
+    "cumVol": 24,
+    "counterDay": "2026-12-23",
+    "oi": 73,
+    "last": 40.6,
+    "spot": null,
+    "lastTradeTime": "2026-12-23 13:47:16 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121C00150000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 150,
+    "cp": "Call",
+    "cumVol": 22,
+    "counterDay": "2026-12-23",
+    "oi": 141,
+    "last": 22.28,
+    "spot": null,
+    "lastTradeTime": "2026-12-23 10:21:28 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121C00155000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 155,
+    "cp": "Call",
+    "cumVol": 54,
+    "counterDay": "2026-12-22",
+    "oi": 81,
+    "last": 19.3,
+    "spot": null,
+    "lastTradeTime": "2026-12-22 13:22:19 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121C00165000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 165,
+    "cp": "Call",
+    "cumVol": 22,
+    "counterDay": "2026-12-21",
+    "oi": 15,
+    "last": 15.68,
+    "spot": null,
+    "lastTradeTime": "2026-12-21 11:55:50 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121C00170000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 170,
+    "cp": "Call",
+    "cumVol": 32,
+    "counterDay": "2026-12-01",
+    "oi": 55,
+    "last": 17.64,
+    "spot": null,
+    "lastTradeTime": "2026-12-01 11:41:18 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121P00045000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 45,
+    "cp": "Put",
+    "cumVol": 50,
+    "counterDay": "2026-05-20",
+    "oi": 57,
+    "last": 6.5,
+    "spot": null,
+    "lastTradeTime": "2026-05-20 08:52:10 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "DD280121P00160000": {
+    "ticker": "DD",
+    "expiry": "2028-01-21",
+    "strike": 160,
+    "cp": "Put",
+    "cumVol": 130,
+    "counterDay": "2026-12-23",
+    "oi": 101,
+    "last": 20.9,
+    "spot": null,
+    "lastTradeTime": "2026-12-23 14:58:59 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW270115C00100000": {
+    "ticker": "TROW",
+    "expiry": "2027-01-15",
+    "strike": 100,
+    "cp": "Call",
+    "cumVol": 36,
+    "counterDay": "2026-12-24",
+    "oi": 502,
+    "last": 0.55,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 11:55:00 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW270219C00100000": {
+    "ticker": "TROW",
+    "expiry": "2027-02-19",
+    "strike": 100,
+    "cp": "Call",
+    "cumVol": 22,
+    "counterDay": "2026-12-24",
+    "oi": 191,
+    "last": 2.28,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 11:34:26 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW270219C00105000": {
+    "ticker": "TROW",
+    "expiry": "2027-02-19",
+    "strike": 105,
+    "cp": "Call",
+    "cumVol": 24,
+    "counterDay": "2026-12-24",
+    "oi": 0,
+    "last": 0.96,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 11:58:01 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW270716C00110000": {
+    "ticker": "TROW",
+    "expiry": "2027-07-16",
+    "strike": 110,
+    "cp": "Call",
+    "cumVol": 40,
+    "counterDay": "2026-12-24",
+    "oi": 95,
+    "last": 2.65,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 10:36:39 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW280121C00070000": {
+    "ticker": "TROW",
+    "expiry": "2028-01-21",
+    "strike": 70,
+    "cp": "Call",
+    "cumVol": 28,
+    "counterDay": "2026-12-24",
+    "oi": 0,
+    "last": 27.7,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 10:52:57 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW280121C00085000": {
+    "ticker": "TROW",
+    "expiry": "2028-01-21",
+    "strike": 85,
+    "cp": "Call",
+    "cumVol": 20,
+    "counterDay": "2026-12-23",
+    "oi": 44,
+    "last": 15.66,
+    "spot": null,
+    "lastTradeTime": "2026-12-23 14:47:40 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
+  },
+  "TROW280121C00140000": {
+    "ticker": "TROW",
+    "expiry": "2028-01-21",
+    "strike": 140,
+    "cp": "Call",
+    "cumVol": 100,
+    "counterDay": "2026-12-24",
+    "oi": 45,
+    "last": 1,
+    "spot": 95.12,
+    "lastTradeTime": "2026-12-24 11:34:25 CT",
+    "lastSeen": "2026-12-24 13:28:40 CT",
+    "scanDate": "2026-12-24"
   }
 }
