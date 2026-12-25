@@ -4820,12 +4820,12 @@
     }
   ],
   "lastUniverseSync": "2026-12-24T19:28:41.086Z",
-  "lastScanTime": "2026-12-24 13:28:40 CT",
-  "lastScanNote": "Market closed — scan skipped (2026-12-25 01:31:27 CT)",
-  "totalScanCount": 11,
-  "baselineDate": "2026-12-24",
-  "baselineTime": "2026-12-24 13:28:40 CT",
-  "baselineCoverage": "9 / 619 companies (50 contracts)",
+  "lastScanTime": "2026-12-25 13:16:16 CT",
+  "lastScanNote": "Scanned 31/619 companies · 0 new flow rows · 11 active contracts (baselineRun=true)",
+  "totalScanCount": 12,
+  "baselineDate": "2026-12-25",
+  "baselineTime": "2026-12-25 13:16:16 CT",
+  "baselineCoverage": "31 / 619 companies (11 contracts)",
   "priorityPins": [
     "NVDA",
     "TSLA",
