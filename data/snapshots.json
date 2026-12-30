@@ -1,1 +1,44 @@
-{}
+{
+  "SBAC270115C00200000": {
+    "ticker": "SBAC",
+    "expiry": "2027-01-15",
+    "strike": 200,
+    "cp": "Call",
+    "cumVol": 89,
+    "counterDay": "2026-12-30",
+    "oi": 78,
+    "last": 0.45,
+    "spot": 185.39,
+    "lastTradeTime": "2026-12-30 10:37:12 CT",
+    "lastSeen": "2026-12-30 14:10:22 CT",
+    "scanDate": "2026-12-30"
+  },
+  "SBAC270319C00220000": {
+    "ticker": "SBAC",
+    "expiry": "2027-03-19",
+    "strike": 220,
+    "cp": "Call",
+    "cumVol": 21,
+    "counterDay": "2026-12-29",
+    "oi": 64,
+    "last": 2,
+    "spot": null,
+    "lastTradeTime": "2026-12-29 13:26:52 CT",
+    "lastSeen": "2026-12-30 14:10:22 CT",
+    "scanDate": "2026-12-30"
+  },
+  "SBAC270319P00190000": {
+    "ticker": "SBAC",
+    "expiry": "2027-03-19",
+    "strike": 190,
+    "cp": "Put",
+    "cumVol": 66,
+    "counterDay": "2026-12-28",
+    "oi": 45,
+    "last": 9,
+    "spot": null,
+    "lastTradeTime": "2026-12-28 11:57:13 CT",
+    "lastSeen": "2026-12-30 14:10:22 CT",
+    "scanDate": "2026-12-30"
+  }
+}
